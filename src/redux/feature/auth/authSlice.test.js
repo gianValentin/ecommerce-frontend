@@ -6,7 +6,7 @@ import authReducer, {
 import { IDLE } from '@/constans/status'
 
 describe('authSlice', () => {
-  it('stores credentials and clears them on logout', () => {
+  it('stores the access token without storing the HttpOnly refresh token', () => {
     const authenticated = authReducer(
       undefined,
       setCredentials({ access_token: 'access', refresh_token: 'refresh' })
@@ -14,12 +14,9 @@ describe('authSlice', () => {
 
     expect(authenticated).toMatchObject({
       access_token: 'access',
-      refresh_token: 'refresh',
     })
-    expect(authReducer(authenticated, logOut())).toMatchObject({
-      access_token: null,
-      refresh_token: null,
-    })
+    expect(authenticated).not.toHaveProperty('refresh_token')
+    expect(authReducer(authenticated, logOut()).access_token).toBeNull()
   })
 
   it('updates the auth modal status', () => {

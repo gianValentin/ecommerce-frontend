@@ -6,7 +6,7 @@ import { useLoginMutation, useRegisterMutation } from "@/redux/feature/auth/auth
 import { useDispatch, useSelector } from "react-redux";
 import { selectModalAuthStatus, setCredentials, setModalAuthStatus } from "@/redux/feature/auth/authSlice";
 import { selectCart, setCart } from "@/redux/feature/cart/cartSlice";
-import { useLazyGetSingleCartQuery } from "@/redux/feature/cart/cartApiSlice";
+import { NEW_CART_SESSION_ID, useLazyGetSingleCartQuery } from "@/redux/feature/cart/cartApiSlice";
 import { Dialog } from "@headlessui/react";
 import { OPEN_LOGIN, OPEN_REGISTER, SUCCESS_AUTH } from "@/constans/status";
 import { useLazyGetSessionUserQuery } from "@/redux/feature/user/userApiSlice";
@@ -62,7 +62,7 @@ export default function ModalAuth() {
 
             dispatch(setCredentials({ ...resAuth }))
 
-            const resGetSimgleCart = await triggerGetSingelCart(cart?.id).unwrap()
+            const resGetSimgleCart = await triggerGetSingelCart(cart?.id ?? NEW_CART_SESSION_ID).unwrap()
             dispatch(setCart(resGetSimgleCart))
 
             const resGetSessionUser = await triggerGetSessionUser().unwrap()

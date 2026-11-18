@@ -5,6 +5,9 @@ const cartsAdapter = createEntityAdapter({})
 
 const initialState = cartsAdapter.getInitialState()
 
+// The backend treats a non-UUID cart key as a request to create/load the session cart.
+export const NEW_CART_SESSION_ID = 'new'
+
 export const cartsApiSlice = apiSlice.injectEndpoints({
     endpoints: builder => ({
         getCarts: builder.query({

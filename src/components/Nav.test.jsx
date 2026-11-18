@@ -1,7 +1,7 @@
-import { screen } from '@testing-library/react'
+import { act, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import Nav from './Nav'
-import { useLazyLogoutQuery } from '@/redux/feature/auth/authApiSlice'
+import { useLogoutMutation } from '@/redux/feature/auth/authApiSlice'
 import { usePathname, useRouter } from 'next/navigation'
 import { renderWithProviders } from '@/test-utils/renderWithProviders'
 
@@ -16,7 +16,7 @@ jest.mock('next/image', () => ({
 }))
 
 jest.mock('@/redux/feature/auth/authApiSlice', () => ({
-  useLazyLogoutQuery: jest.fn(),
+  useLogoutMutation: jest.fn(),
 }))
 
 jest.mock('next/navigation', () => ({
@@ -56,10 +56,11 @@ jest.mock('@headlessui/react', () => {
 
 describe('Nav profile navigation', () => {
   const mockPush = jest.fn()
+  const mockLogout = jest.fn(() => ({ unwrap: () => Promise.resolve() }))
 
   beforeEach(() => {
     jest.clearAllMocks()
-    useLazyLogoutQuery.mockReturnValue([jest.fn()])
+    useLogoutMutation.mockReturnValue([mockLogout])
     usePathname.mockReturnValue('/')
     useRouter.mockReturnValue({ push: mockPush })
   })
@@ -75,5 +76,27 @@ describe('Nav profile navigation', () => {
     await user.click(screen.getByRole('menuitem', { name: 'Perfil' }))
 
     expect(mockPush).toHaveBeenCalledWith('/profile')
+  })
+
+  it('revokes the server session before clearing the local account', async () => {
+    const user = userEvent.setup()
+    const { store } = renderWithProviders(
+      <Nav />,
+      {
+        preloadedState: {
+          auth: { access_token: 'access', username: 'Ada', role: 'USER', modal_auth_status: 'idle' },
+          user: { userSession: { firstname: 'Ada' }, status: 'idle' },
+        },
+      }
+    )
+
+    await act(async () => {
+      await user.click(screen.getByRole('button', { name: 'Open user menu' }))
+      await user.click(screen.getByRole('menuitem', { name: 'Cerrar Sesión' }))
+    })
+
+    await waitFor(() => expect(store.getState().auth.access_token).toBeNull())
+    expect(mockLogout).toHaveBeenCalledTimes(1)
+    expect(store.getState().user.userSession).toBeNull()
   })
 })

@@ -8,13 +8,17 @@ import Reviews from '@/components/pdp/Reviews';
 import Count from '@/components/pdp/Count';
 import Descriptions from '@/components/pdp/Descriptions';
 import { useDispatch, useSelector } from 'react-redux';
+import { useRef, useState } from 'react';
 import { useGetSingleProductQuery } from '@/redux/feature/product/productApiSlice';
-import { useAddToCartMutation } from '@/redux/feature/cart/cartApiSlice';
+import { NEW_CART_SESSION_ID, useAddToCartMutation, useLazyGetSingleCartQuery } from '@/redux/feature/cart/cartApiSlice';
 import { selectAmount, selectCart, setCart } from '@/redux/feature/cart/cartSlice';
 
 export default function Pdp() {
   const params = useParams()
   const dispatch = useDispatch()
+  const cartInitialization = useRef(null)
+  const [isInitializingCart, setIsInitializingCart] = useState(false)
+  const [cartError, setCartError] = useState('')
 
   const amount = useSelector(selectAmount)
   const cart = useSelector(selectCart)
@@ -27,15 +31,42 @@ export default function Pdp() {
     error
   } = useGetSingleProductQuery(params.productId);
   const [addToCart, { isLoading: isLoadingCart }] = useAddToCartMutation()
+  const [triggerGetSingleCart] = useLazyGetSingleCartQuery()
+
+  const getActiveCart = async () => {
+    if (cart?.id) return cart
+
+    if (!cartInitialization.current) {
+      setIsInitializingCart(true)
+      cartInitialization.current = triggerGetSingleCart(NEW_CART_SESSION_ID)
+        .unwrap()
+        .then((newCart) => {
+          dispatch(setCart(newCart))
+          return newCart
+        })
+        .finally(() => {
+          cartInitialization.current = null
+          setIsInitializingCart(false)
+        })
+    }
+
+    return cartInitialization.current
+  }
 
   const onAddToCartClick = async (productCode) => {
-    if (!productCode) console.error("Product code not Found");
+    if (!productCode) {
+      setCartError('No se encontró el código del producto.')
+      return
+    }
 
+    setCartError('')
     try {
-      const res = await addToCart({ amount: amount, productCode: productCode, cartId: cart?.id }).unwrap()
+      const activeCart = await getActiveCart()
+      const res = await addToCart({ amount, productCode, cartId: activeCart.id }).unwrap()
       dispatch(setCart(res))
     } catch (error) {
       console.error("Error add to cart", error);
+      setCartError('No se pudo agregar el producto. Inténtalo nuevamente.')
     }
   }
 
@@ -78,6 +109,8 @@ export default function Pdp() {
 
                 <button
                   type="button"
+                  disabled={isInitializingCart || isLoadingCart}
+                  aria-busy={isInitializingCart || isLoadingCart}
                   className="
                     mt-10
                     flex w-full
@@ -100,8 +133,9 @@ export default function Pdp() {
                   /* onClick={e => onAddToCartClick(product.code)} */
                   onClick={e => onAddToCartClick(product.code)}
                 >
-                  Agregar
+                  {isInitializingCart || isLoadingCart ? 'Agregando…' : 'Agregar'}
                 </button>
+                {cartError && <p role="alert" className="mt-3 text-sm text-red-600">{cartError}</p>}
               </form>
             </div>
 

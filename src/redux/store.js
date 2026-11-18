@@ -7,11 +7,14 @@ import storage from "redux-persist/lib/storage";
 import { persistReducer, FLUSH, PAUSE, PERSIST, PURGE, REGISTER, REHYDRATE } from "redux-persist";
 import persistStore from "redux-persist/es/persistStore";
 import { setupListeners } from "@reduxjs/toolkit/query";
+import { migratePersistedState } from './persistMigrations';
 
 const persistConfig = {
     key: 'ecommerce',
+    version: 1,
+    migrate: migratePersistedState,
     storage: storage,
-    blacklist: [apiSlice.reducerPath]
+    whitelist: ['cart']
 }
 
 export const rootReducers = combineReducers({

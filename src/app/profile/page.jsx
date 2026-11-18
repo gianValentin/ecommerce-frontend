@@ -6,7 +6,7 @@ import { useRouter } from 'next/navigation';
 import { useDispatch, useSelector } from 'react-redux';
 import { OPEN_LOGIN } from '@/constans/status';
 import { logOut, setModalAuthStatus } from '@/redux/feature/auth/authSlice';
-import { useLazyLogoutQuery } from '@/redux/feature/auth/authApiSlice';
+import { useLogoutMutation } from '@/redux/feature/auth/authApiSlice';
 import { removeCart } from '@/redux/feature/cart/cartSlice';
 import { removeUserSession, selectUserSession } from '@/redux/feature/user/userSlice';
 
@@ -87,7 +87,7 @@ export default function ProfilePage() {
   const dispatch = useDispatch();
   const router = useRouter();
   const userSession = useSelector(selectUserSession);
-  const [triggerLogout] = useLazyLogoutQuery();
+  const [logout] = useLogoutMutation();
   const [activeSection, setActiveSection] = useState('profile');
   const [profile, setProfile] = useState({ firstname: '', lastname: '', email: '' });
   const [password, setPassword] = useState({ current: '', next: '', confirm: '' });
@@ -105,12 +105,17 @@ export default function ProfilePage() {
     }
   }, [userSession]);
 
-  const onLogout = () => {
-    triggerLogout();
-    dispatch(logOut());
-    dispatch(removeUserSession());
-    dispatch(removeCart());
-    router.push('/');
+  const onLogout = async () => {
+    try {
+      await logout().unwrap();
+    } catch (error) {
+      console.error('Logout request failed', error);
+    } finally {
+      dispatch(logOut());
+      dispatch(removeUserSession());
+      dispatch(removeCart());
+      router.push('/');
+    }
   };
 
   const onProfileSubmit = (event) => {

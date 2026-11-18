@@ -16,11 +16,16 @@ export const authApiSlice = apiSlice.injectEndpoints({
                 body: { ...data}
             })
         }),
-        logout: builder.query({            
-            query: data => ({
+        refreshSession: builder.mutation({
+            query: () => ({
+                url: 'auth/refresh-token',
+                method: 'POST'
+            })
+        }),
+        logout: builder.mutation({
+            query: () => ({
                 url: 'auth/logout',
-                method: 'POST',
-                body: { ...data }
+                method: 'POST'
             })
         }),
     })
@@ -29,5 +34,6 @@ export const authApiSlice = apiSlice.injectEndpoints({
 export const {
     useLoginMutation,
     useRegisterMutation,
-    useLazyLogoutQuery
+    useRefreshSessionMutation,
+    useLogoutMutation
 } = authApiSlice

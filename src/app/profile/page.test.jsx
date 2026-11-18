@@ -1,7 +1,7 @@
 import { act, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import ProfilePage from './page'
-import { useLazyLogoutQuery } from '@/redux/feature/auth/authApiSlice'
+import { useLogoutMutation } from '@/redux/feature/auth/authApiSlice'
 import { useRouter } from 'next/navigation'
 import { renderWithProviders } from '@/test-utils/renderWithProviders'
 
@@ -11,7 +11,7 @@ jest.mock('next/link', () => ({
 }))
 
 jest.mock('@/redux/feature/auth/authApiSlice', () => ({
-  useLazyLogoutQuery: jest.fn(),
+  useLogoutMutation: jest.fn(),
 }))
 
 jest.mock('next/navigation', () => ({
@@ -31,10 +31,11 @@ const userSession = {
 
 describe('ProfilePage', () => {
   const mockPush = jest.fn()
+  const mockLogout = jest.fn(() => ({ unwrap: () => Promise.resolve() }))
 
   beforeEach(() => {
     jest.clearAllMocks()
-    useLazyLogoutQuery.mockReturnValue([jest.fn()])
+    useLogoutMutation.mockReturnValue([mockLogout])
     useRouter.mockReturnValue({ push: mockPush })
   })
 
@@ -89,6 +90,7 @@ describe('ProfilePage', () => {
 
     expect(store.getState().user.userSession).toBeNull()
     expect(store.getState().auth.access_token).toBeNull()
+    expect(mockLogout).toHaveBeenCalledTimes(1)
     expect(mockPush).toHaveBeenCalledWith('/')
   })
 })

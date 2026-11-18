@@ -12,7 +12,7 @@ import { usePathname, useRouter } from 'next/navigation';
 import { logOut, setModalAuthStatus } from '@/redux/feature/auth/authSlice';
 import { ALL_CATEGORIES, LOGOUT, OPEN_LOGIN, OPEN_REGISTER, OPTION_ORDER, OPTION_PROFILE } from '@/constans/status';
 import { removeUserSession, selectUserSession } from '@/redux/feature/user/userSlice';
-import { useLazyLogoutQuery } from '@/redux/feature/auth/authApiSlice';
+import { useLogoutMutation } from '@/redux/feature/auth/authApiSlice';
 
 const menuItemProfile = [
     [
@@ -39,7 +39,7 @@ function Nav() {
     const pathname = usePathname()
     const router = useRouter()
 
-    const [triggerLogout] = useLazyLogoutQuery()
+    const [logout] = useLogoutMutation()
 
     const userSession = useSelector(selectUserSession)
 
@@ -51,14 +51,19 @@ function Nav() {
         }
     }
 
-    const onMenuItemProfileClick = (option) => {
+    const onMenuItemProfileClick = async (option) => {
         if (option === OPEN_LOGIN || option === OPEN_REGISTER) {
             dispatch(setModalAuthStatus(option))
         } else if (option === LOGOUT) {
-            triggerLogout()
-            dispatch(logOut())
-            dispatch(removeUserSession())
-            dispatch(removeCart())
+            try {
+                await logout().unwrap()
+            } catch (error) {
+                console.error('Logout request failed', error)
+            } finally {
+                dispatch(logOut())
+                dispatch(removeUserSession())
+                dispatch(removeCart())
+            }
         }else if( option === OPTION_ORDER){
             router.push('/orders')
         } else if (option === OPTION_PROFILE) {
