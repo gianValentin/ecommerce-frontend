@@ -13,6 +13,7 @@ const PaymentDetails = () => {
 
     const errRef = useRef(null)
     const [errMsg, setErrMsg] = useState('')
+    const [stockConflict, setStockConflict] = useState(false)
 
     const [email, setEmail] = useState('')
     const [cardHolder, setCardHolder] = useState('')
@@ -32,6 +33,7 @@ const PaymentDetails = () => {
 
     useEffect(() => {
         setErrMsg('')
+        setStockConflict(false)
     }, [email, cardHolder, cardNumber, cardDateExpiry, cvc, state, zipCode])
 
     useEffect(() => {
@@ -63,14 +65,21 @@ const PaymentDetails = () => {
             dispatch(removeCart())                        
         } catch (err) {
             console.error("Place Order: ", err);
-            if (!err?.status) {
+            if (err?.status === 409) {
+                setStockConflict(true)
+                setErrMsg('El stock cambió mientras preparabas la compra. Revisa tu carrito y vuelve a intentarlo.')
+            } else if (!err?.status) {
                 // isLoading: true until timeout occurs
+                setStockConflict(false)
                 setErrMsg('No Server Response');
             } else if (err.status === 400) {
+                setStockConflict(false)
                 setErrMsg('Credenciales incorrectas');
             } else if (err.status === 401) {
+                setStockConflict(false)
                 setErrMsg('Unauthorized');
             } else {
+                setStockConflict(false)
                 setErrMsg('Login Failed');
             }
             errRef.current?.focus();
@@ -217,7 +226,16 @@ const PaymentDetails = () => {
                     <p className="text-sm font-medium text-gray-900">Total</p>
                     <p className="text-2xl font-semibold text-gray-900">{`S/. ${cart?.total ?? '00.00'}`}</p>
                 </div>
-                <p ref={errRef} className={errMsg ? "text-center text-red-500 errmsg" : "offscreen"} aria-live="assertive">{errMsg}</p>
+                <p ref={errRef} role={errMsg ? "alert" : undefined} className={errMsg ? "text-center text-red-500 errmsg" : "offscreen"} aria-live="assertive">{errMsg}</p>
+                {stockConflict && (
+                    <button
+                        type="button"
+                        onClick={() => router.push('/cart')}
+                        className="mt-2 w-full text-center text-sm font-medium text-indigo-600 hover:text-indigo-500"
+                    >
+                        Revisar carrito
+                    </button>
+                )}
                 <button className="mt-4 mb-8 w-full rounded-md bg-indigo-600 hover:bg-indigo-700 px-6 py-3 font-medium text-white">Realizar Pedido</button>
             </form>
         </>

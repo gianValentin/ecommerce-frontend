@@ -1,5 +1,6 @@
 import Image from "next/image"
 import Link from "next/link";
+import StockAvailability from "@/components/product/StockAvailability";
 
 export default function Carousel({ products, title }) {  
   return (
@@ -21,6 +22,7 @@ export default function Carousel({ products, title }) {
               </div>
               <h3 className="mt-4 text-sm text-gray-700">{product.name}</h3>
               <p className="mt-1 text-lg font-medium text-gray-900">{`S/. ${product.price?.price}`}</p>
+              <StockAvailability availableStock={product.availableStock} className="mt-2" />
             </Link>
           ))}
         </div>

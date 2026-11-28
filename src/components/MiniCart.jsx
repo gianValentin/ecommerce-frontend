@@ -68,6 +68,16 @@ export default function MiniCart({ }) {
               <p className="ml-4">{`S/. ${entrie?.total ?? '00.00'}`}</p>
             </div>
             <p className="mt-1 text-sm text-gray-500">{entrie.product?.color ?? 'Unico'}</p>
+            {Number.isFinite(entrie.product?.availableStock) && entrie.product.availableStock <= 0 && (
+              <p role="alert" className="mt-2 text-xs font-medium text-red-600">Agotado</p>
+            )}
+            {Number.isFinite(entrie.product?.availableStock) &&
+              entrie.product.availableStock > 0 &&
+              entrie.amount > entrie.product.availableStock && (
+                <p role="alert" className="mt-2 text-xs text-amber-700">
+                  Stock actual: {entrie.product.availableStock}
+                </p>
+              )}
           </div>
 
           <div className="flex flex-1 items-end justify-between text-sm">

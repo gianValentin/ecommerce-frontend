@@ -7,6 +7,7 @@ import Price from '@/components/pdp/Price';
 import Reviews from '@/components/pdp/Reviews';
 import Count from '@/components/pdp/Count';
 import Descriptions from '@/components/pdp/Descriptions';
+import StockAvailability from '@/components/product/StockAvailability';
 import { useDispatch, useSelector } from 'react-redux';
 import { useRef, useState } from 'react';
 import { useGetSingleProductQuery } from '@/redux/feature/product/productApiSlice';
@@ -30,6 +31,9 @@ export default function Pdp() {
     isError,
     error
   } = useGetSingleProductQuery(params.productId);
+  const hasStockInformation = Number.isFinite(product?.availableStock)
+  const productOutOfStock = hasStockInformation && product.availableStock <= 0
+  const requestedAmountExceedsStock = hasStockInformation && amount > product.availableStock
   const [addToCart, { isLoading: isLoadingCart }] = useAddToCartMutation()
   const [triggerGetSingleCart] = useLazyGetSingleCartQuery()
 
@@ -58,6 +62,14 @@ export default function Pdp() {
       setCartError('No se encontró el código del producto.')
       return
     }
+    if (productOutOfStock) {
+      setCartError('Este producto está agotado.')
+      return
+    }
+    if (requestedAmountExceedsStock) {
+      setCartError(`Solo quedan ${product.availableStock} unidades disponibles.`)
+      return
+    }
 
     setCartError('')
     try {
@@ -66,7 +78,9 @@ export default function Pdp() {
       dispatch(setCart(res))
     } catch (error) {
       console.error("Error add to cart", error);
-      setCartError('No se pudo agregar el producto. Inténtalo nuevamente.')
+      setCartError(error?.status === 409
+        ? 'El stock cambió. Revisa la disponibilidad antes de volver a intentarlo.'
+        : 'No se pudo agregar el producto. Inténtalo nuevamente.')
     }
   }
 
@@ -88,6 +102,7 @@ export default function Pdp() {
           <div className="mx-auto max-w-2xl px-4 pb-16 pt-10 sm:px-6 lg:grid lg:max-w-7xl lg:grid-cols-3 lg:grid-rows-[auto,auto,1fr] lg:gap-x-8 lg:px-8 lg:pb-24 lg:pt-16">
             <div className="lg:col-span-2 lg:border-r lg:border-gray-200 lg:pr-8">
               <h1 className="text-2xl font-bold tracking-tight text-gray-900 sm:text-3xl">{product.name}</h1>
+              <StockAvailability availableStock={product.availableStock} className="mt-3" />
             </div>
 
             {/* Options */}
@@ -106,10 +121,15 @@ export default function Pdp() {
 
                 {/* Count */}
                 <Count product={product} />
+                {requestedAmountExceedsStock && (
+                  <p role="alert" className="mt-3 text-sm text-amber-700">
+                    Solo quedan {product.availableStock} unidades disponibles.
+                  </p>
+                )}
 
                 <button
                   type="button"
-                  disabled={isInitializingCart || isLoadingCart}
+                  disabled={isInitializingCart || isLoadingCart || productOutOfStock || requestedAmountExceedsStock}
                   aria-busy={isInitializingCart || isLoadingCart}
                   className="
                     mt-10

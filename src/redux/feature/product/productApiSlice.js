@@ -20,7 +20,7 @@ export const productsApiSlice = apiSlice.injectEndpoints({
         }),
         getSingleProduct: builder.query({
             query: productId => `/product/${productId}`,
-
+            providesTags: (result, error, productId) => [{ type: 'Product', id: productId }],
         })
     })
 })

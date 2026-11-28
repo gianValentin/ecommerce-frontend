@@ -58,6 +58,35 @@ describe('CartPage', () => {
     expect(screen.getByRole('link', { name: 'Continuar con el checkout' })).toHaveAttribute('href', '/checkout')
   })
 
+  it('warns when a cart line exceeds the latest known availability', () => {
+    const cartWithStaleStock = {
+      ...cart,
+      entries: [{
+        ...cart.entries[0],
+        amount: 4,
+        product: { ...cart.entries[0].product, availableStock: 2 },
+      }],
+    }
+
+    renderWithProviders(<CartPage />, { preloadedState: createPreloadedState(cartWithStaleStock) })
+
+    expect(screen.getByRole('alert')).toHaveTextContent('Solicitaste 4; solo hay 2 unidades disponibles.')
+  })
+
+  it('marks an unavailable cart product so the customer can remove it', () => {
+    const cartWithUnavailableProduct = {
+      ...cart,
+      entries: [{
+        ...cart.entries[0],
+        product: { ...cart.entries[0].product, availableStock: 0 },
+      }],
+    }
+
+    renderWithProviders(<CartPage />, { preloadedState: createPreloadedState(cartWithUnavailableProduct) })
+
+    expect(screen.getByRole('alert')).toHaveTextContent('Este producto está agotado.')
+  })
+
   it('removes an item and leaves the mini-cart status closed', async () => {
     const user = userEvent.setup()
     const updatedCart = { ...cart, entries: [] }

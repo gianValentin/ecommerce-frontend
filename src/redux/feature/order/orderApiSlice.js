@@ -25,8 +25,9 @@ export const ordersApiSlice = apiSlice.injectEndpoints({
                 url: `/order/placeOrder`,
                 method: 'POST'
             }),
-            invalidatesTags: [
-                { type: 'Order', id: "LIST" }
+            invalidatesTags: (result, error) => error ? [] : [
+                { type: 'Order', id: 'LIST' },
+                { type: 'Product' },
             ]
         })
     })

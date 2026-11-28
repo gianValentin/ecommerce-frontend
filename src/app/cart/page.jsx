@@ -88,6 +88,18 @@ export default function CartPage() {
                               <p className="mt-1 text-sm text-gray-500">Color: {entry.product.color}</p>
                             )}
                             <p className="mt-2 text-sm text-gray-500">Cantidad: {entry.amount}</p>
+                            {Number.isFinite(entry.product?.availableStock) && entry.product.availableStock <= 0 && (
+                              <p role="alert" className="mt-2 text-sm font-medium text-red-600">
+                                Este producto está agotado.
+                              </p>
+                            )}
+                            {Number.isFinite(entry.product?.availableStock) &&
+                              entry.product.availableStock > 0 &&
+                              entry.amount > entry.product.availableStock && (
+                                <p role="alert" className="mt-2 text-sm text-amber-700">
+                                  Solicitaste {entry.amount}; solo hay {entry.product.availableStock} unidades disponibles.
+                                </p>
+                              )}
                           </div>
                           <p className="whitespace-nowrap font-medium text-gray-900">
                             S/. {entry.total ?? '00.00'}

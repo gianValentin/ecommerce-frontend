@@ -4,6 +4,7 @@ import { useGetProductsQuery } from "@/redux/feature/product/productApiSlice";
 import Image from "next/image";
 import Link from "next/link";
 import { useParams } from "next/navigation";
+import StockAvailability from "@/components/product/StockAvailability";
 
 const Product = () => {
     const params = useParams()
@@ -40,6 +41,7 @@ const Product = () => {
                                 {entities[id].name}
                             </h3>
                             <p className="mt-1 text-sm text-gray-500">{entities[id].color ?? 'Negro'}</p>
+                            <StockAvailability availableStock={entities[id].availableStock} className="mt-2" />
                         </div>
                         <p className="text-sm font-medium text-gray-900">{`S/. ${entities[id].price.price}`}</p>
                     </div>

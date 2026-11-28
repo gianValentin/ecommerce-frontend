@@ -4,15 +4,14 @@ import Pdp from './page'
 import { renderWithProviders } from '@/test-utils/renderWithProviders'
 import { useAddToCartMutation, useLazyGetSingleCartQuery } from '@/redux/feature/cart/cartApiSlice'
 
+var mockProduct
+
 jest.mock('next/navigation', () => ({
   useParams: () => ({ productId: 'product-1' }),
 }))
 
 jest.mock('@/redux/feature/product/productApiSlice', () => ({
-  useGetSingleProductQuery: () => ({
-    data: { id: 'product-1', code: 'SKU-001', name: 'Producto de prueba', images: [] },
-    isSuccess: true,
-  }),
+  useGetSingleProductQuery: () => ({ data: mockProduct, isSuccess: true }),
 }))
 
 jest.mock('@/redux/feature/cart/cartApiSlice', () => ({
@@ -34,6 +33,13 @@ describe('product detail cart flow', () => {
 
   beforeEach(() => {
     jest.clearAllMocks()
+    mockProduct = {
+      id: 'product-1',
+      code: 'SKU-001',
+      name: 'Producto de prueba',
+      images: [],
+      availableStock: 10,
+    }
     useAddToCartMutation.mockReturnValue([addToCart, { isLoading: false }])
     useLazyGetSingleCartQuery.mockReturnValue([initializeCart, { isLoading: false }])
   })
@@ -73,5 +79,25 @@ describe('product detail cart flow', () => {
 
     expect(initializeCart).not.toHaveBeenCalled()
     expect(addToCart).toHaveBeenCalledWith(expect.objectContaining({ cartId: 'cart-existing' }))
+  })
+
+  it('disables adding and displays an unavailable state when stock is zero', () => {
+    mockProduct = { ...mockProduct, availableStock: 0 }
+
+    renderWithProviders(<Pdp />)
+
+    expect(screen.getByText('Agotado')).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Agregar' })).toBeDisabled()
+  })
+
+  it('prevents adding a quantity greater than available stock', () => {
+    mockProduct = { ...mockProduct, availableStock: 2 }
+
+    renderWithProviders(<Pdp />, {
+      preloadedState: { cart: { amount: 3, cart: { id: 'cart-existing' }, status: 'idle' } },
+    })
+
+    expect(screen.getByText('Solo quedan 2 unidades disponibles.')).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Agregar' })).toBeDisabled()
   })
 })
