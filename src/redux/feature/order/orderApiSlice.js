@@ -10,7 +10,7 @@ const initialState = ordersAdapter.getInitialState()
 export const ordersApiSlice = apiSlice.injectEndpoints({
     endpoints: builder => ({
         getOrders: builder.query({
-            query: () => '/order',
+            query: () => '/order/session',
             transformResponse: responseData => ordersAdapter.setAll(initialState, responseData),
             providesTags: (result, error, arg) => [
                 { type: 'Order', id: 'LIST' },
@@ -18,7 +18,7 @@ export const ordersApiSlice = apiSlice.injectEndpoints({
             ]
         }),
         getSingleOrder: builder.query({
-            query: data => `/order/${data}`
+            query: data => `/order/session/${data}`
         }),
         placeOrder: builder.mutation({
             query: () => ({
