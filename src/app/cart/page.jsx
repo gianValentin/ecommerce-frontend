@@ -6,15 +6,19 @@ import Link from 'next/link';
 import { useDispatch, useSelector } from 'react-redux';
 import { TrashIcon } from '@heroicons/react/24/outline';
 import { ALL_CATEGORIES } from '@/constans/status';
-import { useRemoveEntryMutation } from '@/redux/feature/cart/cartApiSlice';
+import { useRemoveEntryMutation, useUpdateEntryQuantityMutation } from '@/redux/feature/cart/cartApiSlice';
 import { selectCart, setCart, setStatusCart } from '@/redux/feature/cart/cartSlice';
+import CartQuantityControl from '@/components/CartQuantityControl';
 
 export default function CartPage() {
   const dispatch = useDispatch();
   const cart = useSelector(selectCart);
   const entries = cart?.entries ?? [];
   const [removeEntry, { isLoading: isRemoving }] = useRemoveEntryMutation();
+  const [updateEntryQuantity] = useUpdateEntryQuantityMutation();
   const [removeError, setRemoveError] = useState('');
+  const [quantityError, setQuantityError] = useState('');
+  const [updatingEntryId, setUpdatingEntryId] = useState(null);
 
   const onRemoveEntry = async (entryId) => {
     setRemoveError('');
@@ -26,6 +30,27 @@ export default function CartPage() {
     } catch (error) {
       setRemoveError('No se pudo quitar el producto. Inténtalo nuevamente.');
       console.error('Error removing cart entry', error);
+    }
+  };
+
+  const onUpdateEntryQuantity = async (entry, amount) => {
+    if (!cart?.id || !entry?.id || updatingEntryId !== null) return;
+
+    setQuantityError('');
+    setUpdatingEntryId(entry.id);
+    try {
+      const updatedCart = await updateEntryQuantity({
+        cartId: cart.id,
+        entryId: entry.id,
+        amount,
+      }).unwrap();
+      dispatch(setCart(updatedCart));
+      dispatch(setStatusCart('closed'));
+    } catch (error) {
+      setQuantityError('No se pudo actualizar la cantidad. El stock puede haber cambiado; inténtalo nuevamente.');
+      console.error('Error updating cart entry quantity', error);
+    } finally {
+      setUpdatingEntryId(null);
     }
   };
 
@@ -87,7 +112,13 @@ export default function CartPage() {
                             {entry.product?.color && (
                               <p className="mt-1 text-sm text-gray-500">Color: {entry.product.color}</p>
                             )}
-                            <p className="mt-2 text-sm text-gray-500">Cantidad: {entry.amount}</p>
+                            <CartQuantityControl
+                              amount={entry.amount}
+                              availableStock={entry.product?.availableStock}
+                              productName={entry.product?.name ?? 'Producto'}
+                              disabled={updatingEntryId !== null}
+                              onChange={(amount) => onUpdateEntryQuantity(entry, amount)}
+                            />
                             {Number.isFinite(entry.product?.availableStock) && entry.product.availableStock <= 0 && (
                               <p role="alert" className="mt-2 text-sm font-medium text-red-600">
                                 Este producto está agotado.
@@ -120,6 +151,11 @@ export default function CartPage() {
                   );
                 })}
               </ul>
+              {quantityError && (
+                <p role="alert" className="mt-4 text-sm text-red-600">
+                  {quantityError}
+                </p>
+              )}
               {removeError && (
                 <p role="alert" className="mt-4 text-sm text-red-600">
                   {removeError}

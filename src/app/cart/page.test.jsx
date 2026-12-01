@@ -1,7 +1,7 @@
 import { act, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import CartPage from './page'
-import { useRemoveEntryMutation } from '@/redux/feature/cart/cartApiSlice'
+import { useRemoveEntryMutation, useUpdateEntryQuantityMutation } from '@/redux/feature/cart/cartApiSlice'
 import { renderWithProviders } from '@/test-utils/renderWithProviders'
 
 jest.mock('next/link', () => ({
@@ -11,6 +11,7 @@ jest.mock('next/link', () => ({
 
 jest.mock('@/redux/feature/cart/cartApiSlice', () => ({
   useRemoveEntryMutation: jest.fn(),
+  useUpdateEntryQuantityMutation: jest.fn(),
 }))
 
 const cart = {
@@ -20,7 +21,7 @@ const cart = {
       id: 'entry-1',
       amount: 2,
       total: '120.00',
-      product: { name: 'Zapatilla de prueba', color: 'Negro' },
+      product: { name: 'Zapatilla de prueba', color: 'Negro', availableStock: 5 },
     },
   ],
   subTotal: '120.00',
@@ -34,10 +35,12 @@ const createPreloadedState = (cartValue) => ({
 
 describe('CartPage', () => {
   const removeEntry = jest.fn()
+  const updateEntryQuantity = jest.fn()
 
   beforeEach(() => {
     jest.clearAllMocks()
     useRemoveEntryMutation.mockReturnValue([removeEntry, { isLoading: false }])
+    useUpdateEntryQuantityMutation.mockReturnValue([updateEntryQuantity, { isLoading: false }])
   })
 
   it('shows an empty-cart message and a link to continue shopping', () => {
@@ -56,6 +59,62 @@ describe('CartPage', () => {
     expect(screen.getByRole('heading', { name: 'Resumen del pedido' })).toBeInTheDocument()
     expect(screen.getByText('S/. 125.00')).toBeInTheDocument()
     expect(screen.getByRole('link', { name: 'Continuar con el checkout' })).toHaveAttribute('href', '/checkout')
+  })
+
+  it('sends an increment request and replaces the cart with the response', async () => {
+    const user = userEvent.setup()
+    const updatedCart = {
+      ...cart,
+      entries: [{ ...cart.entries[0], amount: 3, total: '180.00' }],
+    }
+    updateEntryQuantity.mockReturnValue({ unwrap: () => Promise.resolve(updatedCart) })
+    const { store } = renderWithProviders(<CartPage />, { preloadedState: createPreloadedState(cart) })
+
+    await act(async () => {
+      await user.click(screen.getByRole('button', { name: 'Aumentar cantidad de Zapatilla de prueba' }))
+    })
+
+    expect(updateEntryQuantity).toHaveBeenCalledWith({ cartId: 'cart-1', entryId: 'entry-1', amount: 3 })
+    expect(store.getState().cart.cart).toEqual(updatedCart)
+  })
+
+  it('sends a decrement request for one unit', async () => {
+    const user = userEvent.setup()
+    const updatedCart = {
+      ...cart,
+      entries: [{ ...cart.entries[0], amount: 1, total: '60.00' }],
+    }
+    updateEntryQuantity.mockReturnValue({ unwrap: () => Promise.resolve(updatedCart) })
+    renderWithProviders(<CartPage />, { preloadedState: createPreloadedState(cart) })
+
+    await act(async () => {
+      await user.click(screen.getByRole('button', { name: 'Disminuir cantidad de Zapatilla de prueba' }))
+    })
+
+    expect(updateEntryQuantity).toHaveBeenCalledWith({ cartId: 'cart-1', entryId: 'entry-1', amount: 1 })
+  })
+
+  it('disables quantity buttons at the minimum and available-stock limits', () => {
+    const cartAtStockLimit = {
+      ...cart,
+      entries: [{
+        ...cart.entries[0],
+        amount: 2,
+        product: { ...cart.entries[0].product, availableStock: 2 },
+      }],
+    }
+    renderWithProviders(<CartPage />, { preloadedState: createPreloadedState(cartAtStockLimit) })
+
+    expect(screen.getByRole('button', { name: 'Disminuir cantidad de Zapatilla de prueba' })).toBeEnabled()
+    expect(screen.getByRole('button', { name: 'Aumentar cantidad de Zapatilla de prueba' })).toBeDisabled()
+
+    const cartAtMinimum = {
+      ...cart,
+      entries: [{ ...cart.entries[0], amount: 1 }],
+    }
+    renderWithProviders(<CartPage />, { preloadedState: createPreloadedState(cartAtMinimum) })
+
+    expect(screen.getAllByRole('button', { name: 'Disminuir cantidad de Zapatilla de prueba' })[1]).toBeDisabled()
   })
 
   it('warns when a cart line exceeds the latest known availability', () => {

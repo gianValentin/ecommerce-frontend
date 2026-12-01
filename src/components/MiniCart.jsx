@@ -4,20 +4,24 @@ import { Dialog, Transition } from '@headlessui/react';
 import { XMarkIcon } from '@heroicons/react/24/outline';
 import { selectCart, selectStatus, setCart, setStatusCart } from '@/redux/feature/cart/cartSlice';
 import { useDispatch, useSelector } from 'react-redux';
-import { useRemoveEntryMutation } from '@/redux/feature/cart/cartApiSlice';
+import { useRemoveEntryMutation, useUpdateEntryQuantityMutation } from '@/redux/feature/cart/cartApiSlice';
 import Image from 'next/image';
 import { useRouter } from 'next/navigation';
+import CartQuantityControl from '@/components/CartQuantityControl';
 
 export default function MiniCart({ }) {
   const dispatch = useDispatch()
   const router = useRouter()
 
   const [open, setOpen] = useState(false)
+  const [quantityError, setQuantityError] = useState('')
+  const [updatingEntryId, setUpdatingEntryId] = useState(null)
 
   const cart = useSelector(selectCart)
   const status = useSelector(selectStatus)
 
   const [removeEntry, { isLoading: isLoadingCart }] = useRemoveEntryMutation()
+  const [updateEntryQuantity] = useUpdateEntryQuantityMutation()
 
   const valid = [cart, cart?.entries?.length > 0].every(Boolean)
 
@@ -36,6 +40,27 @@ export default function MiniCart({ }) {
       dispatch(setCart(res))
     } catch (error) {
       console.error("Error add to cart", error);
+    }
+  }
+
+  const onUpdateEntryQuantity = async (entry, amount) => {
+    if (!cart?.id || !entry?.id || updatingEntryId !== null) return
+
+    setQuantityError('')
+    setUpdatingEntryId(entry.id)
+    try {
+      const updatedCart = await updateEntryQuantity({
+        cartId: cart.id,
+        entryId: entry.id,
+        amount,
+      }).unwrap()
+      dispatch(setCart(updatedCart))
+      dispatch(setStatusCart('closed'))
+    } catch (error) {
+      setQuantityError('No se pudo actualizar la cantidad. El stock puede haber cambiado; inténtalo nuevamente.')
+      console.error('Error updating cart entry quantity', error)
+    } finally {
+      setUpdatingEntryId(null)
     }
   }
 
@@ -82,7 +107,14 @@ export default function MiniCart({ }) {
 
           <div className="flex flex-1 items-end justify-between text-sm">
             {/* quantity */}
-            <p className="text-gray-500">Qty {entrie.amount}</p>
+            <CartQuantityControl
+              amount={entrie.amount}
+              availableStock={entrie.product?.availableStock}
+              productName={entrie.product?.name ?? 'Producto'}
+              label="Qty"
+              disabled={updatingEntryId !== null}
+              onChange={(amount) => onUpdateEntryQuantity(entrie, amount)}
+            />
             {/* Remove */}
             <div className="flex">
               <button
@@ -147,9 +179,10 @@ export default function MiniCart({ }) {
 
                       <div className="mt-8">
                         <div className="flow-root">
-                          <ul role="list" className="-my-6 divide-y divide-gray-200">
-                            {listEntries(cart?.entries)}
-                          </ul>
+                           <ul role="list" className="-my-6 divide-y divide-gray-200">
+                             {listEntries(cart?.entries)}
+                           </ul>
+                           {quantityError && <p role="alert" className="mt-4 text-sm text-red-600">{quantityError}</p>}
                         </div>
                       </div>
                     </div>
