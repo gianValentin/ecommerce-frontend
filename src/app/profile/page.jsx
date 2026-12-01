@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useState } from 'react';
-import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useDispatch, useSelector } from 'react-redux';
 import { OPEN_LOGIN } from '@/constans/status';
@@ -9,10 +8,11 @@ import { logOut, setModalAuthStatus } from '@/redux/feature/auth/authSlice';
 import { useLogoutMutation } from '@/redux/feature/auth/authApiSlice';
 import { removeCart } from '@/redux/feature/cart/cartSlice';
 import { removeUserSession, selectUserSession } from '@/redux/feature/user/userSlice';
+import OrdersPanel from '@/components/order/OrdersPanel';
 
 const navigationItems = [
   { id: 'profile', label: 'Mi perfil' },
-  { id: 'orders', label: 'Mis pedidos', href: '/orders' },
+  { id: 'orders', label: 'Mis pedidos' },
   { id: 'addresses', label: 'Direcciones' },
   { id: 'favorites', label: 'Favoritos' },
   { id: 'preferences', label: 'Preferencias' },
@@ -161,29 +161,19 @@ export default function ProfilePage() {
           <aside>
             <nav aria-label="Navegación del perfil" className="space-y-1">
               {navigationItems.map((item) => (
-                item.href ? (
-                  <Link
-                    key={item.id}
-                    href={item.href}
-                    className="block rounded-md px-3 py-2 text-sm font-medium text-gray-600 hover:bg-gray-50 hover:text-gray-900"
-                  >
-                    {item.label}
-                  </Link>
-                ) : (
-                  <button
-                    key={item.id}
-                    type="button"
-                    onClick={() => setActiveSection(item.id)}
-                    aria-current={activeSection === item.id ? 'page' : undefined}
-                    className={`block w-full rounded-md px-3 py-2 text-left text-sm font-medium ${
-                      activeSection === item.id
-                        ? 'bg-indigo-50 text-indigo-700'
-                        : 'text-gray-600 hover:bg-gray-50 hover:text-gray-900'
-                    }`}
-                  >
-                    {item.label}
-                  </button>
-                )
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() => setActiveSection(item.id)}
+                  aria-current={activeSection === item.id ? 'page' : undefined}
+                  className={`block w-full rounded-md px-3 py-2 text-left text-sm font-medium ${
+                    activeSection === item.id
+                      ? 'bg-indigo-50 text-indigo-700'
+                      : 'text-gray-600 hover:bg-gray-50 hover:text-gray-900'
+                  }`}
+                >
+                  {item.label}
+                </button>
               ))}
               <button
                 type="button"
@@ -306,6 +296,8 @@ export default function ProfilePage() {
                 <AddressCard address={defaultAddress} />
               </section>
             )}
+
+            {activeSection === 'orders' && <OrdersPanel />}
 
             {activeSection === 'favorites' && (
               <section className="rounded-lg border border-gray-200 p-5 sm:p-7">

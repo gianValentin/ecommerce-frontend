@@ -5,13 +5,13 @@ import { useLogoutMutation } from '@/redux/feature/auth/authApiSlice'
 import { useRouter } from 'next/navigation'
 import { renderWithProviders } from '@/test-utils/renderWithProviders'
 
-jest.mock('next/link', () => ({
-  __esModule: true,
-  default: ({ href, children, ...props }) => require('react').createElement('a', { href, ...props }, children),
-}))
-
 jest.mock('@/redux/feature/auth/authApiSlice', () => ({
   useLogoutMutation: jest.fn(),
+}))
+
+jest.mock('@/redux/feature/order/orderApiSlice', () => ({
+  useGetOrdersQuery: () => ({ isSuccess: true, data: { ids: [], entities: {} } }),
+  useGetSingleOrderQuery: () => ({ isLoading: false, isSuccess: false }),
 }))
 
 jest.mock('next/navigation', () => ({
@@ -69,7 +69,7 @@ describe('ProfilePage', () => {
     expect(screen.getByRole('status')).toHaveTextContent('no coinciden')
   })
 
-  it('navigates between profile sections and links to orders', async () => {
+  it('opens the orders panel inside the profile', async () => {
     const user = userEvent.setup()
     renderProfile()
 
@@ -77,7 +77,15 @@ describe('ProfilePage', () => {
       await user.click(screen.getByRole('button', { name: 'Favoritos' }))
     })
     expect(screen.getByText('No hay productos favoritos disponibles.')).toBeInTheDocument()
-    expect(screen.getByRole('link', { name: 'Mis pedidos' })).toHaveAttribute('href', '/orders')
+
+    await act(async () => {
+      await user.click(screen.getByRole('button', { name: 'Mis pedidos' }))
+    })
+
+    expect(screen.getByRole('heading', { name: 'Mis pedidos' })).toBeInTheDocument()
+    expect(screen.getByText('Aún no tienes pedidos.')).toBeInTheDocument()
+    expect(screen.queryByRole('link', { name: 'Mis pedidos' })).not.toBeInTheDocument()
+    expect(mockPush).not.toHaveBeenCalled()
   })
 
   it('clears the session and returns home on logout', async () => {
