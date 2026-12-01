@@ -43,6 +43,11 @@ describe('CartPage', () => {
     useUpdateEntryQuantityMutation.mockReturnValue([updateEntryQuantity, { isLoading: false }])
   })
 
+  afterEach(() => {
+    jest.useRealTimers()
+    jest.restoreAllMocks()
+  })
+
   it('shows an empty-cart message and a link to continue shopping', () => {
     renderWithProviders(<CartPage />, { preloadedState: createPreloadedState(null) })
 
@@ -62,7 +67,8 @@ describe('CartPage', () => {
   })
 
   it('sends an increment request and replaces the cart with the response', async () => {
-    const user = userEvent.setup()
+    jest.useFakeTimers()
+    const user = userEvent.setup({ advanceTimers: jest.advanceTimersByTime })
     const updatedCart = {
       ...cart,
       entries: [{ ...cart.entries[0], amount: 3, total: '180.00' }],
@@ -74,12 +80,18 @@ describe('CartPage', () => {
       await user.click(screen.getByRole('button', { name: 'Aumentar cantidad de Zapatilla de prueba' }))
     })
 
+    expect(updateEntryQuantity).not.toHaveBeenCalled()
+    await act(async () => {
+      jest.advanceTimersByTime(350)
+    })
+
     expect(updateEntryQuantity).toHaveBeenCalledWith({ cartId: 'cart-1', entryId: 'entry-1', amount: 3 })
     expect(store.getState().cart.cart).toEqual(updatedCart)
   })
 
   it('sends a decrement request for one unit', async () => {
-    const user = userEvent.setup()
+    jest.useFakeTimers()
+    const user = userEvent.setup({ advanceTimers: jest.advanceTimersByTime })
     const updatedCart = {
       ...cart,
       entries: [{ ...cart.entries[0], amount: 1, total: '60.00' }],
@@ -91,7 +103,80 @@ describe('CartPage', () => {
       await user.click(screen.getByRole('button', { name: 'Disminuir cantidad de Zapatilla de prueba' }))
     })
 
+    expect(updateEntryQuantity).not.toHaveBeenCalled()
+    await act(async () => {
+      jest.advanceTimersByTime(350)
+    })
+
     expect(updateEntryQuantity).toHaveBeenCalledWith({ cartId: 'cart-1', entryId: 'entry-1', amount: 1 })
+  })
+
+  it('debounces rapid quantity clicks into one request with the final amount', async () => {
+    jest.useFakeTimers()
+    const user = userEvent.setup({ advanceTimers: jest.advanceTimersByTime })
+    const updatedCart = {
+      ...cart,
+      entries: [{ ...cart.entries[0], amount: 4, total: '240.00' }],
+    }
+    updateEntryQuantity.mockReturnValue({ unwrap: () => Promise.resolve(updatedCart) })
+    const { store } = renderWithProviders(<CartPage />, { preloadedState: createPreloadedState(cart) })
+
+    await act(async () => {
+      await user.click(screen.getByRole('button', { name: 'Aumentar cantidad de Zapatilla de prueba' }))
+    })
+    await act(async () => {
+      await user.click(screen.getByRole('button', { name: 'Aumentar cantidad de Zapatilla de prueba' }))
+    })
+
+    expect(screen.getByText('Cantidad: 4')).toBeInTheDocument()
+    expect(updateEntryQuantity).not.toHaveBeenCalled()
+
+    await act(async () => {
+      jest.advanceTimersByTime(350)
+    })
+
+    expect(updateEntryQuantity).toHaveBeenCalledTimes(1)
+    expect(updateEntryQuantity).toHaveBeenCalledWith({ cartId: 'cart-1', entryId: 'entry-1', amount: 4 })
+    expect(store.getState().cart.cart).toEqual(updatedCart)
+  })
+
+  it('restores the server quantity and shows an error when the debounced request fails', async () => {
+    jest.useFakeTimers()
+    jest.spyOn(console, 'error').mockImplementation(() => {})
+    const user = userEvent.setup({ advanceTimers: jest.advanceTimersByTime })
+    updateEntryQuantity.mockReturnValue({
+      unwrap: () => Promise.reject({ status: 409 }),
+    })
+    renderWithProviders(<CartPage />, { preloadedState: createPreloadedState(cart) })
+
+    await act(async () => {
+      await user.click(screen.getByRole('button', { name: 'Aumentar cantidad de Zapatilla de prueba' }))
+    })
+    expect(screen.getByText('Cantidad: 3')).toBeInTheDocument()
+
+    await act(async () => {
+      jest.advanceTimersByTime(350)
+    })
+
+    expect(screen.getByRole('alert')).toHaveTextContent('No se pudo actualizar la cantidad.')
+    expect(screen.getByText('Cantidad: 2')).toBeInTheDocument()
+  })
+
+  it('cancels a pending quantity request when the cart page unmounts', async () => {
+    jest.useFakeTimers()
+    const user = userEvent.setup({ advanceTimers: jest.advanceTimersByTime })
+    const { unmount } = renderWithProviders(<CartPage />, { preloadedState: createPreloadedState(cart) })
+
+    await act(async () => {
+      await user.click(screen.getByRole('button', { name: 'Aumentar cantidad de Zapatilla de prueba' }))
+    })
+    unmount()
+
+    await act(async () => {
+      jest.advanceTimersByTime(500)
+    })
+
+    expect(updateEntryQuantity).not.toHaveBeenCalled()
   })
 
   it('disables quantity buttons at the minimum and available-stock limits', () => {

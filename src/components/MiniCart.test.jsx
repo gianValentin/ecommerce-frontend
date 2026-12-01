@@ -63,17 +63,22 @@ describe('MiniCart', () => {
     useUpdateEntryQuantityMutation.mockReturnValue([updateEntryQuantity, { isLoading: false }])
   })
 
+  afterEach(() => {
+    jest.useRealTimers()
+  })
+
   it('sends an increment request and updates the shared cart', async () => {
-    const user = userEvent.setup()
+    jest.useFakeTimers()
+    const user = userEvent.setup({ advanceTimers: jest.advanceTimersByTime })
     const updatedCart = {
       ...cart,
-      entries: [{ ...cart.entries[0], amount: 2, total: '120.00' }],
-      subTotal: '120.00',
+      entries: [{ ...cart.entries[0], amount: 3, total: '180.00' }],
+      subTotal: '180.00',
     }
     const cartWithOneLess = {
       ...updatedCart,
-      entries: [{ ...updatedCart.entries[0], amount: 1, total: '60.00' }],
-      subTotal: '60.00',
+      entries: [{ ...updatedCart.entries[0], amount: 2, total: '120.00' }],
+      subTotal: '120.00',
     }
     updateEntryQuantity
       .mockReturnValueOnce({ unwrap: () => Promise.resolve(updatedCart) })
@@ -87,11 +92,22 @@ describe('MiniCart', () => {
     await act(async () => {
       await user.click(await screen.findByRole('button', { name: 'Aumentar cantidad de Producto mini' }))
     })
+    await act(async () => {
+      await user.click(screen.getByRole('button', { name: 'Aumentar cantidad de Producto mini' }))
+    })
 
+    expect(screen.getByText('Qty: 3')).toBeInTheDocument()
+    expect(updateEntryQuantity).not.toHaveBeenCalled()
+
+    await act(async () => {
+      jest.advanceTimersByTime(350)
+    })
+
+    expect(updateEntryQuantity).toHaveBeenCalledTimes(1)
     expect(updateEntryQuantity).toHaveBeenNthCalledWith(1, {
       cartId: 'cart-mini',
       entryId: 'entry-mini',
-      amount: 2,
+      amount: 3,
     })
     expect(store.getState().cart.cart).toEqual(updatedCart)
 
@@ -99,10 +115,15 @@ describe('MiniCart', () => {
       await user.click(screen.getByRole('button', { name: 'Disminuir cantidad de Producto mini' }))
     })
 
+    expect(updateEntryQuantity).toHaveBeenCalledTimes(1)
+    await act(async () => {
+      jest.advanceTimersByTime(350)
+    })
+
     expect(updateEntryQuantity).toHaveBeenNthCalledWith(2, {
       cartId: 'cart-mini',
       entryId: 'entry-mini',
-      amount: 1,
+      amount: 2,
     })
     expect(store.getState().cart.cart).toEqual(cartWithOneLess)
   })

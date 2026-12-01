@@ -6,19 +6,18 @@ import Link from 'next/link';
 import { useDispatch, useSelector } from 'react-redux';
 import { TrashIcon } from '@heroicons/react/24/outline';
 import { ALL_CATEGORIES } from '@/constans/status';
-import { useRemoveEntryMutation, useUpdateEntryQuantityMutation } from '@/redux/feature/cart/cartApiSlice';
+import { useRemoveEntryMutation } from '@/redux/feature/cart/cartApiSlice';
 import { selectCart, setCart, setStatusCart } from '@/redux/feature/cart/cartSlice';
 import CartQuantityControl from '@/components/CartQuantityControl';
+import useDebouncedCartQuantity from '@/hooks/useDebouncedCartQuantity';
 
 export default function CartPage() {
   const dispatch = useDispatch();
   const cart = useSelector(selectCart);
   const entries = cart?.entries ?? [];
   const [removeEntry, { isLoading: isRemoving }] = useRemoveEntryMutation();
-  const [updateEntryQuantity] = useUpdateEntryQuantityMutation();
+  const quantityUpdater = useDebouncedCartQuantity(cart?.id);
   const [removeError, setRemoveError] = useState('');
-  const [quantityError, setQuantityError] = useState('');
-  const [updatingEntryId, setUpdatingEntryId] = useState(null);
 
   const onRemoveEntry = async (entryId) => {
     setRemoveError('');
@@ -30,27 +29,6 @@ export default function CartPage() {
     } catch (error) {
       setRemoveError('No se pudo quitar el producto. Inténtalo nuevamente.');
       console.error('Error removing cart entry', error);
-    }
-  };
-
-  const onUpdateEntryQuantity = async (entry, amount) => {
-    if (!cart?.id || !entry?.id || updatingEntryId !== null) return;
-
-    setQuantityError('');
-    setUpdatingEntryId(entry.id);
-    try {
-      const updatedCart = await updateEntryQuantity({
-        cartId: cart.id,
-        entryId: entry.id,
-        amount,
-      }).unwrap();
-      dispatch(setCart(updatedCart));
-      dispatch(setStatusCart('closed'));
-    } catch (error) {
-      setQuantityError('No se pudo actualizar la cantidad. El stock puede haber cambiado; inténtalo nuevamente.');
-      console.error('Error updating cart entry quantity', error);
-    } finally {
-      setUpdatingEntryId(null);
     }
   };
 
@@ -113,11 +91,11 @@ export default function CartPage() {
                               <p className="mt-1 text-sm text-gray-500">Color: {entry.product.color}</p>
                             )}
                             <CartQuantityControl
-                              amount={entry.amount}
+                              amount={quantityUpdater.getAmount(entry)}
                               availableStock={entry.product?.availableStock}
                               productName={entry.product?.name ?? 'Producto'}
-                              disabled={updatingEntryId !== null}
-                              onChange={(amount) => onUpdateEntryQuantity(entry, amount)}
+                              disabled={quantityUpdater.isEntryDisabled(entry.id)}
+                              onChange={(amount) => quantityUpdater.scheduleUpdate(entry, amount)}
                             />
                             {Number.isFinite(entry.product?.availableStock) && entry.product.availableStock <= 0 && (
                               <p role="alert" className="mt-2 text-sm font-medium text-red-600">
@@ -140,7 +118,7 @@ export default function CartPage() {
                         <button
                           type="button"
                           onClick={() => onRemoveEntry(entry.id)}
-                          disabled={isRemoving}
+                          disabled={isRemoving || quantityUpdater.hasPendingUpdate}
                           className="mt-4 inline-flex w-fit items-center gap-1 text-sm font-medium text-indigo-600 hover:text-indigo-500 disabled:cursor-not-allowed disabled:opacity-50"
                         >
                           <TrashIcon className="h-4 w-4" aria-hidden="true" />
@@ -151,9 +129,9 @@ export default function CartPage() {
                   );
                 })}
               </ul>
-              {quantityError && (
+              {quantityUpdater.error && (
                 <p role="alert" className="mt-4 text-sm text-red-600">
-                  {quantityError}
+                  {quantityUpdater.error}
                 </p>
               )}
               {removeError && (
