@@ -51,6 +51,31 @@ export const userApiSlice = apiSlice.injectEndpoints({
                 { type: 'UserAddress', id: 'LIST' }
             ]
         }),
+        getSessionFavorites: builder.query({
+            query: () => '/user/session/favorites',
+            providesTags: (result = []) => [
+                { type: 'UserFavorite', id: 'LIST' },
+                ...result.map(({ id }) => ({ type: 'UserFavorite', id }))
+            ]
+        }),
+        addSessionFavorite: builder.mutation({
+            query: (productId) => ({
+                url: '/user/session/favorites',
+                method: 'POST',
+                body: { productId }
+            }),
+            invalidatesTags: [{ type: 'UserFavorite', id: 'LIST' }]
+        }),
+        deleteSessionFavorite: builder.mutation({
+            query: (productId) => ({
+                url: `/user/session/favorites/${productId}`,
+                method: 'DELETE'
+            }),
+            invalidatesTags: (result, error, productId) => [
+                { type: 'UserFavorite', id: productId },
+                { type: 'UserFavorite', id: 'LIST' }
+            ]
+        }),
     })
 })
 
@@ -60,5 +85,8 @@ export const {
     useCreateSessionAddressMutation,
     useUpdateSessionAddressMutation,
     useSetSessionDefaultAddressMutation,
-    useDeleteSessionAddressMutation
+    useDeleteSessionAddressMutation,
+    useGetSessionFavoritesQuery,
+    useAddSessionFavoriteMutation,
+    useDeleteSessionFavoriteMutation
 } = userApiSlice

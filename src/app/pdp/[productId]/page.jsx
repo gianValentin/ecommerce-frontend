@@ -13,6 +13,14 @@ import { useRef, useState } from 'react';
 import { useGetSingleProductQuery } from '@/redux/feature/product/productApiSlice';
 import { NEW_CART_SESSION_ID, useAddToCartMutation, useLazyGetSingleCartQuery } from '@/redux/feature/cart/cartApiSlice';
 import { selectAmount, selectCart, replaceCart, setCart } from '@/redux/feature/cart/cartSlice';
+import { selectUserSession } from '@/redux/feature/user/userSlice';
+import {
+  useAddSessionFavoriteMutation,
+  useDeleteSessionFavoriteMutation,
+  useGetSessionFavoritesQuery,
+} from '@/redux/feature/user/userApiSlice';
+import { setModalAuthStatus } from '@/redux/feature/auth/authSlice';
+import { OPEN_LOGIN } from '@/constans/status';
 
 export default function Pdp() {
   const params = useParams()
@@ -23,6 +31,7 @@ export default function Pdp() {
 
   const amount = useSelector(selectAmount)
   const cart = useSelector(selectCart)
+  const userSession = useSelector(selectUserSession)
 
   const {
     data: product,
@@ -36,6 +45,15 @@ export default function Pdp() {
   const requestedAmountExceedsStock = hasStockInformation && amount > product.availableStock
   const [addToCart, { isLoading: isLoadingCart }] = useAddToCartMutation()
   const [triggerGetSingleCart] = useLazyGetSingleCartQuery()
+  const { data: favorites = [], isLoading: isLoadingFavorites } = useGetSessionFavoritesQuery(
+    undefined,
+    { skip: !userSession }
+  )
+  const [addFavorite, { isLoading: isAddingFavorite }] = useAddSessionFavoriteMutation()
+  const [deleteFavorite, { isLoading: isDeletingFavorite }] = useDeleteSessionFavoriteMutation()
+  const [favoriteError, setFavoriteError] = useState('')
+  const isFavorite = favorites.some((favorite) => String(favorite.id) === String(product?.id))
+  const isUpdatingFavorite = isAddingFavorite || isDeletingFavorite
 
   const getActiveCart = async () => {
     if (cart?.id) return cart
@@ -84,6 +102,26 @@ export default function Pdp() {
     }
   }
 
+  const onFavoriteClick = async () => {
+    if (!userSession) {
+      dispatch(setModalAuthStatus(OPEN_LOGIN))
+      return
+    }
+
+    if (!product?.id) return
+
+    setFavoriteError('')
+    try {
+      if (isFavorite) {
+        await deleteFavorite(product.id).unwrap()
+      } else {
+        await addFavorite(product.id).unwrap()
+      }
+    } catch {
+      setFavoriteError('No se pudo actualizar tu lista de favoritos. Inténtalo nuevamente.')
+    }
+  }
+
   let content;
   if (isLoading) {
     content = <p>Cargando...</p>
@@ -102,6 +140,21 @@ export default function Pdp() {
           <div className="mx-auto max-w-2xl px-4 pb-16 pt-10 sm:px-6 lg:grid lg:max-w-7xl lg:grid-cols-3 lg:grid-rows-[auto,auto,1fr] lg:gap-x-8 lg:px-8 lg:pb-24 lg:pt-16">
             <div className="lg:col-span-2 lg:border-r lg:border-gray-200 lg:pr-8">
               <h1 className="text-2xl font-bold tracking-tight text-gray-900 sm:text-3xl">{product.name}</h1>
+              <button
+                type="button"
+                onClick={onFavoriteClick}
+                disabled={isLoadingFavorites || isUpdatingFavorite}
+                aria-pressed={isFavorite}
+                aria-label={isFavorite ? 'Quitar de favoritos' : 'Guardar en favoritos'}
+                className="mt-4 rounded-md border border-gray-300 px-4 py-2 text-sm font-medium text-gray-700 hover:bg-gray-50 disabled:cursor-not-allowed disabled:opacity-60"
+              >
+                {isUpdatingFavorite
+                  ? 'Actualizando…'
+                  : isFavorite
+                    ? '♥ En favoritos'
+                    : '♡ Guardar en favoritos'}
+              </button>
+              {favoriteError && <p role="alert" className="mt-2 text-sm text-red-600">{favoriteError}</p>}
               <StockAvailability availableStock={product.availableStock} className="mt-3" />
             </div>
 

@@ -3,6 +3,11 @@ import userEvent from '@testing-library/user-event'
 import Pdp from './page'
 import { renderWithProviders } from '@/test-utils/renderWithProviders'
 import { useAddToCartMutation, useLazyGetSingleCartQuery } from '@/redux/feature/cart/cartApiSlice'
+import {
+  useAddSessionFavoriteMutation,
+  useDeleteSessionFavoriteMutation,
+  useGetSessionFavoritesQuery,
+} from '@/redux/feature/user/userApiSlice'
 
 var mockProduct
 
@@ -20,6 +25,12 @@ jest.mock('@/redux/feature/cart/cartApiSlice', () => ({
   useLazyGetSingleCartQuery: jest.fn(),
 }))
 
+jest.mock('@/redux/feature/user/userApiSlice', () => ({
+  useAddSessionFavoriteMutation: jest.fn(),
+  useDeleteSessionFavoriteMutation: jest.fn(),
+  useGetSessionFavoritesQuery: jest.fn(),
+}))
+
 jest.mock('@/components/pdp/Galery', () => () => null)
 jest.mock('@/components/pdp/Breadcrumb', () => () => null)
 jest.mock('@/components/pdp/Price', () => () => null)
@@ -30,6 +41,8 @@ jest.mock('@/components/pdp/Descriptions', () => () => null)
 describe('product detail cart flow', () => {
   const addToCart = jest.fn()
   const initializeCart = jest.fn()
+  const addFavorite = jest.fn()
+  const deleteFavorite = jest.fn()
 
   beforeEach(() => {
     jest.clearAllMocks()
@@ -42,6 +55,9 @@ describe('product detail cart flow', () => {
     }
     useAddToCartMutation.mockReturnValue([addToCart, { isLoading: false }])
     useLazyGetSingleCartQuery.mockReturnValue([initializeCart, { isLoading: false }])
+    useGetSessionFavoritesQuery.mockReturnValue({ data: [], isLoading: false })
+    useAddSessionFavoriteMutation.mockReturnValue([addFavorite, { isLoading: false }])
+    useDeleteSessionFavoriteMutation.mockReturnValue([deleteFavorite, { isLoading: false }])
   })
 
   it('creates or loads a cart before adding the first product', async () => {
@@ -99,5 +115,55 @@ describe('product detail cart flow', () => {
 
     expect(screen.getByText('Solo quedan 2 unidades disponibles.')).toBeInTheDocument()
     expect(screen.getByRole('button', { name: 'Agregar' })).toBeDisabled()
+  })
+
+  it('asks the user to sign in before saving a favorite', async () => {
+    const user = userEvent.setup()
+    const { store } = renderWithProviders(<Pdp />)
+
+    await act(async () => {
+      await user.click(screen.getByRole('button', { name: 'Guardar en favoritos' }))
+    })
+
+    expect(store.getState().auth.modal_auth_status).toBe('open_login')
+    expect(addFavorite).not.toHaveBeenCalled()
+  })
+
+  it('adds the product to favorites for a signed-in user', async () => {
+    const user = userEvent.setup()
+    addFavorite.mockReturnValue({ unwrap: () => Promise.resolve({ id: 'product-1' }) })
+
+    renderWithProviders(<Pdp />, {
+      preloadedState: {
+        user: { userSession: { id: 'user-1' }, status: 'idle' },
+      },
+    })
+
+    await act(async () => {
+      await user.click(screen.getByRole('button', { name: 'Guardar en favoritos' }))
+    })
+
+    expect(addFavorite).toHaveBeenCalledWith('product-1')
+  })
+
+  it('reflects a saved favorite and removes it when clicked', async () => {
+    const user = userEvent.setup()
+    useGetSessionFavoritesQuery.mockReturnValue({
+      data: [{ id: 'product-1', name: 'Producto de prueba' }],
+      isLoading: false,
+    })
+    deleteFavorite.mockReturnValue({ unwrap: () => Promise.resolve() })
+
+    renderWithProviders(<Pdp />, {
+      preloadedState: {
+        user: { userSession: { id: 'user-1' }, status: 'idle' },
+      },
+    })
+
+    await act(async () => {
+      await user.click(screen.getByRole('button', { name: 'Quitar de favoritos' }))
+    })
+
+    expect(deleteFavorite).toHaveBeenCalledWith('product-1')
   })
 })

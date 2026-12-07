@@ -11,6 +11,7 @@ import { removeUserSession, selectUserSession } from '@/redux/feature/user/userS
 import { useGetSessionAddressesQuery } from '@/redux/feature/user/userApiSlice';
 import OrdersPanel from '@/components/order/OrdersPanel';
 import AddressManager from '@/components/profile/AddressManager';
+import FavoriteProducts from '@/components/profile/FavoriteProducts';
 
 const navigationItems = [
   { id: 'profile', label: 'Mi perfil' },
@@ -307,12 +308,7 @@ export default function ProfilePage() {
 
             {activeSection === 'orders' && <OrdersPanel />}
 
-            {activeSection === 'favorites' && (
-              <section className="rounded-lg border border-gray-200 p-5 sm:p-7">
-                <h2 className="text-lg font-semibold text-gray-900">Favoritos</h2>
-                <p className="mt-2 text-sm text-gray-500">No hay productos favoritos disponibles.</p>
-              </section>
-            )}
+            {activeSection === 'favorites' && <FavoriteProducts />}
 
             {activeSection === 'preferences' && (
               <section className="rounded-lg border border-gray-200 p-5 sm:p-7">

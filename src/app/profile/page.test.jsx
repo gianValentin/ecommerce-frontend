@@ -8,6 +8,8 @@ import {
   useGetSessionAddressesQuery,
   useSetSessionDefaultAddressMutation,
   useUpdateSessionAddressMutation,
+  useGetSessionFavoritesQuery,
+  useDeleteSessionFavoriteMutation,
 } from '@/redux/feature/user/userApiSlice'
 import { useRouter } from 'next/navigation'
 import { renderWithProviders } from '@/test-utils/renderWithProviders'
@@ -27,6 +29,8 @@ jest.mock('@/redux/feature/user/userApiSlice', () => ({
   useUpdateSessionAddressMutation: jest.fn(),
   useSetSessionDefaultAddressMutation: jest.fn(),
   useDeleteSessionAddressMutation: jest.fn(),
+  useGetSessionFavoritesQuery: jest.fn(),
+  useDeleteSessionFavoriteMutation: jest.fn(),
 }))
 
 jest.mock('@/redux/feature/order/orderApiSlice', () => ({
@@ -58,10 +62,12 @@ describe('ProfilePage', () => {
     useLogoutMutation.mockReturnValue([mockLogout])
     useRouter.mockReturnValue({ push: mockPush })
     useGetSessionAddressesQuery.mockReturnValue({ data: [], isLoading: false, isError: false })
+    useGetSessionFavoritesQuery.mockReturnValue({ data: [], isLoading: false, isError: false })
     mockCreateAddress.mockReturnValue({ unwrap: () => Promise.resolve({}) })
     mockUpdateAddress.mockReturnValue({ unwrap: () => Promise.resolve({}) })
     mockSetDefaultAddress.mockReturnValue({ unwrap: () => Promise.resolve({}) })
     mockDeleteAddress.mockReturnValue({ unwrap: () => Promise.resolve() })
+    useDeleteSessionFavoriteMutation.mockReturnValue([jest.fn(), { isLoading: false }])
     useCreateSessionAddressMutation.mockReturnValue([mockCreateAddress, { isLoading: false }])
     useUpdateSessionAddressMutation.mockReturnValue([mockUpdateAddress, { isLoading: false }])
     useSetSessionDefaultAddressMutation.mockReturnValue([mockSetDefaultAddress, { isLoading: false }])

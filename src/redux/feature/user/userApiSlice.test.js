@@ -74,4 +74,17 @@ describe('user address API contracts', () => {
       method: 'DELETE',
     })
   })
+
+  it('lists, adds, and removes favorites through session-scoped endpoints', () => {
+    expect(endpoints().getSessionFavorites.query()).toBe('/user/session/favorites')
+    expect(endpoints().addSessionFavorite.query(7)).toEqual({
+      url: '/user/session/favorites',
+      method: 'POST',
+      body: { productId: 7 },
+    })
+    expect(endpoints().deleteSessionFavorite.query(7)).toEqual({
+      url: '/user/session/favorites/7',
+      method: 'DELETE',
+    })
+  })
 })
