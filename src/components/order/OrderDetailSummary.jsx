@@ -1,5 +1,11 @@
 import React from 'react'
 
+function formatShippingCost(cost) {
+    if (cost === null || cost === undefined) return 'No disponible'
+    const amount = Number(cost)
+    return amount === 0 ? 'Gratis' : `S/. ${amount.toFixed(2)}`
+}
+
 const OrderDetailSummary = ({order}) => {
     return (
         <div className="flex flex-col px-4 py-6 md:p-6 xl:p-8 w-full bg-gray-50 space-y-6">
@@ -14,8 +20,8 @@ const OrderDetailSummary = ({order}) => {
                     <p className="text-base leading-4 text-gray-600">{`S/. 0.0`}</p>
                 </div>
                 <div className="flex justify-between items-center w-full">
-                    <p className="text-base leading-4 text-gray-800">Envío</p>
-                    <p className="text-base leading-4 text-gray-600">Gratis</p>
+                    <p className="text-base leading-4 text-gray-800">Costo de envío</p>
+                    <p className="text-base leading-4 text-gray-600">{formatShippingCost(order?.shippingCost)}</p>
                 </div>
             </div>
             <div className="flex justify-between items-center w-full">

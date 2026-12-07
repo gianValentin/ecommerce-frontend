@@ -20,6 +20,9 @@ const order = {
   createAt: '2026-01-15T12:00:00.000Z',
   subTotal: 24,
   total: 24,
+  shippingMethodName: 'Recojo en tienda',
+  shippingMethodType: 'PICKUP',
+  shippingCost: 0,
   entries: [],
 }
 
@@ -63,6 +66,8 @@ describe('OrdersPanel', () => {
     expect(useGetSingleOrderQuery).toHaveBeenCalledWith(order.id)
     expect(screen.getByRole('heading', { name: 'Pedido #a1b2c3d4' })).toBeInTheDocument()
     expect(screen.getByRole('heading', { name: 'Resumen' })).toBeInTheDocument()
+    expect(screen.getByText('Recojo en tienda')).toBeInTheDocument()
+    expect(screen.queryByRole('heading', { name: 'Dirección de envío' })).not.toBeInTheDocument()
 
     await act(async () => {
       await user.click(screen.getByRole('button', { name: 'Volver a mis pedidos' }))

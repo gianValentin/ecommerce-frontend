@@ -49,7 +49,7 @@ export default function OrderDetailView({ orderId, onBack }) {
             <OrderDetailEntries order={order} />
             <div className="grid gap-5 md:grid-cols-2">
               <OrderDetailSummary order={order} />
-              <OrderDetailShipping />
+              <OrderDetailShipping order={order} />
             </div>
           </div>
         </>
