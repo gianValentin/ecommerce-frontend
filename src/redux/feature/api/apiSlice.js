@@ -17,6 +17,6 @@ const baseQuery = fetchBaseQuery({
 export const apiSlice = createApi({
     reducerPath: 'api', //optional
     baseQuery: createBaseQueryWithReauth(baseQuery),
-    tagTypes: ['Product', 'Auth', 'Cart', 'User', 'Order', 'Category'],
+    tagTypes: ['Product', 'Auth', 'Cart', 'User', 'Order', 'Category', 'UserAddress'],
     endpoints: builder => ({})
 })

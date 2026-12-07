@@ -8,7 +8,9 @@ import { logOut, setModalAuthStatus } from '@/redux/feature/auth/authSlice';
 import { useLogoutMutation } from '@/redux/feature/auth/authApiSlice';
 import { removeCart } from '@/redux/feature/cart/cartSlice';
 import { removeUserSession, selectUserSession } from '@/redux/feature/user/userSlice';
+import { useGetSessionAddressesQuery } from '@/redux/feature/user/userApiSlice';
 import OrdersPanel from '@/components/order/OrdersPanel';
+import AddressManager from '@/components/profile/AddressManager';
 
 const navigationItems = [
   { id: 'profile', label: 'Mi perfil' },
@@ -42,10 +44,10 @@ function AddressCard({ address }) {
   }
 
   const addressLines = [
-    address.recipient ?? address.fullName ?? address.name,
-    address.street ?? address.addressLine1 ?? address.address,
-    address.addressLine2 ?? address.reference,
-    [address.district, address.city, address.province ?? address.state]
+    address.addressName ?? address.recipient ?? address.fullName ?? address.name,
+    address.address ?? address.street ?? address.addressLine1,
+    address.reference ?? address.addressLine2,
+    [address.district, address.province, address.department, address.city, address.state]
       .filter(Boolean)
       .join(', '),
     [address.postalCode ?? address.zipCode, address.country].filter(Boolean).join(' · '),
@@ -93,7 +95,13 @@ export default function ProfilePage() {
   const [password, setPassword] = useState({ current: '', next: '', confirm: '' });
   const [profileFeedback, setProfileFeedback] = useState('');
   const [passwordFeedback, setPasswordFeedback] = useState('');
-  const defaultAddress = getDefaultAddress(userSession);
+  const {
+    data: sessionAddresses = [],
+    isLoading: isLoadingAddresses,
+    isError: hasAddressLoadError,
+  } = useGetSessionAddressesQuery(undefined, { skip: !userSession });
+  const defaultAddress = sessionAddresses.find((address) => address.isDefault)
+    ?? getDefaultAddress(userSession);
 
   useEffect(() => {
     if (userSession) {
@@ -290,11 +298,11 @@ export default function ProfilePage() {
             )}
 
             {activeSection === 'addresses' && (
-              <section className="rounded-lg border border-gray-200 p-5 sm:p-7">
-                <h2 className="text-lg font-semibold text-gray-900">Direcciones</h2>
-                <p className="mt-1 text-sm text-gray-500">Dirección predeterminada de tu cuenta.</p>
-                <AddressCard address={defaultAddress} />
-              </section>
+              <AddressManager
+                addresses={sessionAddresses}
+                isLoading={isLoadingAddresses}
+                loadError={hasAddressLoadError}
+              />
             )}
 
             {activeSection === 'orders' && <OrdersPanel />}
