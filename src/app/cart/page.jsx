@@ -9,6 +9,7 @@ import { ALL_CATEGORIES } from '@/constans/status';
 import { useRemoveEntryMutation } from '@/redux/feature/cart/cartApiSlice';
 import { selectCart, replaceCart } from '@/redux/feature/cart/cartSlice';
 import CartQuantityControl from '@/components/CartQuantityControl';
+import CartFavoriteProducts from '@/components/cart/CartFavoriteProducts';
 import useDebouncedCartQuantity from '@/hooks/useDebouncedCartQuantity';
 
 export default function CartPage() {
@@ -63,88 +64,91 @@ export default function CartPage() {
           </div>
         ) : (
           <div className="mt-8 grid gap-12 lg:grid-cols-3 lg:items-start">
-            <section className="lg:col-span-2" aria-label="Productos en el carro">
-              <ul className="divide-y divide-gray-200">
-                {entries.map((entry) => {
-                  const image = entry.product?.images?.[0];
+            <div className="lg:col-span-2">
+              <section aria-label="Productos en el carro">
+                <ul className="divide-y divide-gray-200">
+                  {entries.map((entry) => {
+                    const image = entry.product?.images?.[0];
 
-                  return (
-                    <li key={entry.id} className="flex gap-4 py-6 sm:gap-6">
-                      <div className="relative h-28 w-24 flex-shrink-0 overflow-hidden rounded-md bg-gray-100 sm:h-36 sm:w-32">
-                        {image?.url ? (
-                          <Image
-                            src={image.url}
-                            alt={image.name ?? entry.product?.name ?? 'Producto'}
-                            fill
-                            sizes="(max-width: 640px) 96px, 128px"
-                            className="object-cover object-center"
-                          />
-                        ) : (
-                          <div className="flex h-full items-center justify-center px-2 text-center text-xs text-gray-400">
-                            Imagen no disponible
-                          </div>
-                        )}
-                      </div>
-
-                      <div className="flex min-w-0 flex-1 flex-col justify-between">
-                        <div className="flex justify-between gap-4">
-                          <div>
-                            <h2 className="font-semibold text-gray-900">
-                              {entry.product?.name ?? 'Producto'}
-                            </h2>
-                            {entry.product?.color && (
-                              <p className="mt-1 text-sm text-gray-500">Color: {entry.product.color}</p>
-                            )}
-                            <CartQuantityControl
-                              amount={quantityUpdater.getAmount(entry)}
-                              availableStock={entry.product?.availableStock}
-                              productName={entry.product?.name ?? 'Producto'}
-                              disabled={quantityUpdater.isEntryDisabled(entry.id)}
-                              onChange={(amount) => quantityUpdater.scheduleUpdate(entry, amount)}
+                    return (
+                      <li key={entry.id} className="flex gap-4 py-6 sm:gap-6">
+                        <div className="relative h-28 w-24 flex-shrink-0 overflow-hidden rounded-md bg-gray-100 sm:h-36 sm:w-32">
+                          {image?.url ? (
+                            <Image
+                              src={image.url}
+                              alt={image.name ?? entry.product?.name ?? 'Producto'}
+                              fill
+                              sizes="(max-width: 640px) 96px, 128px"
+                              className="object-cover object-center"
                             />
-                            {Number.isFinite(entry.product?.availableStock) && entry.product.availableStock <= 0 && (
-                              <p role="alert" className="mt-2 text-sm font-medium text-red-600">
-                                Este producto está agotado.
-                              </p>
-                            )}
-                            {Number.isFinite(entry.product?.availableStock) &&
-                              entry.product.availableStock > 0 &&
-                              entry.amount > entry.product.availableStock && (
-                                <p role="alert" className="mt-2 text-sm text-amber-700">
-                                  Solicitaste {entry.amount}; solo hay {entry.product.availableStock} unidades disponibles.
-                                </p>
-                              )}
-                          </div>
-                          <p className="whitespace-nowrap font-medium text-gray-900">
-                            S/. {entry.total ?? '00.00'}
-                          </p>
+                          ) : (
+                            <div className="flex h-full items-center justify-center px-2 text-center text-xs text-gray-400">
+                              Imagen no disponible
+                            </div>
+                          )}
                         </div>
 
-                        <button
-                          type="button"
-                          onClick={() => onRemoveEntry(entry.id)}
-                          disabled={isRemoving || quantityUpdater.hasPendingUpdate}
-                          className="mt-4 inline-flex w-fit items-center gap-1 text-sm font-medium text-indigo-600 hover:text-indigo-500 disabled:cursor-not-allowed disabled:opacity-50"
-                        >
-                          <TrashIcon className="h-4 w-4" aria-hidden="true" />
-                          {isRemoving ? 'Quitando…' : 'Quitar'}
-                        </button>
-                      </div>
-                    </li>
-                  );
-                })}
-              </ul>
-              {quantityUpdater.error && (
-                <p role="alert" className="mt-4 text-sm text-red-600">
-                  {quantityUpdater.error}
-                </p>
-              )}
-              {removeError && (
-                <p role="alert" className="mt-4 text-sm text-red-600">
-                  {removeError}
-                </p>
-              )}
-            </section>
+                        <div className="flex min-w-0 flex-1 flex-col justify-between">
+                          <div className="flex justify-between gap-4">
+                            <div>
+                              <h2 className="font-semibold text-gray-900">
+                                {entry.product?.name ?? 'Producto'}
+                              </h2>
+                              {entry.product?.color && (
+                                <p className="mt-1 text-sm text-gray-500">Color: {entry.product.color}</p>
+                              )}
+                              <CartQuantityControl
+                                amount={quantityUpdater.getAmount(entry)}
+                                availableStock={entry.product?.availableStock}
+                                productName={entry.product?.name ?? 'Producto'}
+                                disabled={quantityUpdater.isEntryDisabled(entry.id)}
+                                onChange={(amount) => quantityUpdater.scheduleUpdate(entry, amount)}
+                              />
+                              {Number.isFinite(entry.product?.availableStock) && entry.product.availableStock <= 0 && (
+                                <p role="alert" className="mt-2 text-sm font-medium text-red-600">
+                                  Este producto está agotado.
+                                </p>
+                              )}
+                              {Number.isFinite(entry.product?.availableStock) &&
+                                entry.product.availableStock > 0 &&
+                                entry.amount > entry.product.availableStock && (
+                                  <p role="alert" className="mt-2 text-sm text-amber-700">
+                                    Solicitaste {entry.amount}; solo hay {entry.product.availableStock} unidades disponibles.
+                                  </p>
+                                )}
+                            </div>
+                            <p className="whitespace-nowrap font-medium text-gray-900">
+                              S/. {entry.total ?? '00.00'}
+                            </p>
+                          </div>
+
+                          <button
+                            type="button"
+                            onClick={() => onRemoveEntry(entry.id)}
+                            disabled={isRemoving || quantityUpdater.hasPendingUpdate}
+                            className="mt-4 inline-flex w-fit items-center gap-1 text-sm font-medium text-indigo-600 hover:text-indigo-500 disabled:cursor-not-allowed disabled:opacity-50"
+                          >
+                            <TrashIcon className="h-4 w-4" aria-hidden="true" />
+                            {isRemoving ? 'Quitando…' : 'Quitar'}
+                          </button>
+                        </div>
+                      </li>
+                    );
+                  })}
+                </ul>
+                {quantityUpdater.error && (
+                  <p role="alert" className="mt-4 text-sm text-red-600">
+                    {quantityUpdater.error}
+                  </p>
+                )}
+                {removeError && (
+                  <p role="alert" className="mt-4 text-sm text-red-600">
+                    {removeError}
+                  </p>
+                )}
+              </section>
+              <CartFavoriteProducts cartIsUpdating={isRemoving || quantityUpdater.hasPendingUpdate} />
+            </div>
 
             <aside className="rounded-lg border border-gray-200 bg-gray-50 p-6">
               <h2 className="text-lg font-semibold text-gray-900">Resumen del pedido</h2>
@@ -183,6 +187,9 @@ export default function CartPage() {
               </Link>
             </aside>
           </div>
+        )}
+        {entries.length === 0 && (
+          <CartFavoriteProducts cartIsUpdating={isRemoving || quantityUpdater.hasPendingUpdate} />
         )}
       </div>
     </main>

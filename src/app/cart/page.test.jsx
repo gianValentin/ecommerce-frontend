@@ -1,7 +1,12 @@
 import { act, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import CartPage from './page'
-import { useRemoveEntryMutation, useUpdateEntryQuantityMutation } from '@/redux/feature/cart/cartApiSlice'
+import {
+  useAddToCartMutation,
+  useLazyGetSingleCartQuery,
+  useRemoveEntryMutation,
+  useUpdateEntryQuantityMutation,
+} from '@/redux/feature/cart/cartApiSlice'
 import { renderWithProviders } from '@/test-utils/renderWithProviders'
 
 jest.mock('next/link', () => ({
@@ -10,9 +15,18 @@ jest.mock('next/link', () => ({
 }))
 
 jest.mock('@/redux/feature/cart/cartApiSlice', () => ({
+  NEW_CART_SESSION_ID: 'new',
+  useAddToCartMutation: jest.fn(),
+  useLazyGetSingleCartQuery: jest.fn(),
   useRemoveEntryMutation: jest.fn(),
   useUpdateEntryQuantityMutation: jest.fn(),
 }))
+
+jest.mock('@/redux/feature/user/userApiSlice', () => ({
+  useGetSessionFavoritesQuery: jest.fn(),
+}))
+
+import { useGetSessionFavoritesQuery } from '@/redux/feature/user/userApiSlice'
 
 const cart = {
   id: 'cart-1',
@@ -36,11 +50,16 @@ const createPreloadedState = (cartValue) => ({
 describe('CartPage', () => {
   const removeEntry = jest.fn()
   const updateEntryQuantity = jest.fn()
+  const addToCart = jest.fn()
+  const getSingleCart = jest.fn()
 
   beforeEach(() => {
     jest.clearAllMocks()
     useRemoveEntryMutation.mockReturnValue([removeEntry, { isLoading: false }])
     useUpdateEntryQuantityMutation.mockReturnValue([updateEntryQuantity, { isLoading: false }])
+    useAddToCartMutation.mockReturnValue([addToCart, { isLoading: false }])
+    useLazyGetSingleCartQuery.mockReturnValue([getSingleCart])
+    useGetSessionFavoritesQuery.mockReturnValue({ data: [], isLoading: false, isError: false })
   })
 
   afterEach(() => {
@@ -53,6 +72,7 @@ describe('CartPage', () => {
 
     expect(screen.getByRole('heading', { name: 'Tu carro está vacío' })).toBeInTheDocument()
     expect(screen.getByRole('link', { name: 'Seguir comprando' })).toHaveAttribute('href', '/products/all')
+    expect(screen.getByRole('heading', { name: 'Tus productos favoritos' })).toBeInTheDocument()
   })
 
   it('renders cart items and the order summary', () => {
@@ -64,6 +84,9 @@ describe('CartPage', () => {
     expect(screen.getByRole('heading', { name: 'Resumen del pedido' })).toBeInTheDocument()
     expect(screen.getByText('S/. 125.00')).toBeInTheDocument()
     expect(screen.getByRole('link', { name: 'Continuar con el checkout' })).toHaveAttribute('href', '/checkout')
+    const cartEntries = screen.getByRole('region', { name: 'Productos en el carro' })
+    const favoriteProducts = screen.getByRole('region', { name: 'Productos favoritos' })
+    expect(cartEntries.compareDocumentPosition(favoriteProducts) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
   })
 
   it('sends an increment request and replaces the cart with the response', async () => {
