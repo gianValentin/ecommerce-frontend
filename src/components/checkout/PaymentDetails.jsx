@@ -2,7 +2,6 @@
 import { removeCart, selectCart } from "@/redux/feature/cart/cartSlice";
 import { usePlaceOrderMutation } from "@/redux/feature/order/orderApiSlice";
 import { selectUserSession } from "@/redux/feature/user/userSlice";
-import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
@@ -20,21 +19,20 @@ const PaymentDetails = () => {
     const [cardNumber, setCardNumber] = useState('')
     const [cardDateExpiry, setCardDateExpiry] = useState('')
     const [cvc, setCVC] = useState('')
-    const [billingStreet, setBillingStreet] = useState('')
-    const [state, setState] = useState('')
-    const [zipCode, setZipCode] = useState('')
 
-    const valid = [email, cardHolder, cardNumber, cardDateExpiry, cvc, billingStreet, state, zipCode].every(Boolean)
+    const valid = [email, cardHolder, cardNumber, cardDateExpiry, cvc].every(Boolean)
 
     const userSession = useSelector(selectUserSession)
     const cart = useSelector(selectCart)
+    const hasDeliveryAddress = cart?.shippingMethodType !== 'DELIVERY' || Boolean(cart?.shippingAddressId)
+    const isShippingConfigured = Boolean(cart?.shippingMethodId && hasDeliveryAddress)
 
     const [placeOrder] = usePlaceOrderMutation()
 
     useEffect(() => {
         setErrMsg('')
         setStockConflict(false)
-    }, [email, cardHolder, cardNumber, cardDateExpiry, cvc, state, zipCode])
+    }, [email, cardHolder, cardNumber, cardDateExpiry, cvc])
 
     useEffect(() => {
         if (userSession) {
@@ -43,9 +41,6 @@ const PaymentDetails = () => {
             setCardNumber('2222-2222-2222-2222')
             setCardDateExpiry('01/26')
             setCVC('123')
-            setBillingStreet('av. Javier Prado 123')
-            setState('Arequipa')
-            setZipCode('110404')
         }
     }, [userSession])
 
@@ -53,7 +48,7 @@ const PaymentDetails = () => {
     const onPlaceorderSubmit = async (e) => {
         e.preventDefault()
 
-        if (!valid) {
+        if (!valid || !isShippingConfigured) {
             return;
         }
 
@@ -91,10 +86,6 @@ const PaymentDetails = () => {
     const handleCardNumberInput = (e) => setCardNumber(e.target.value)
     const handleCardDateExpiryInput = (e) => setCardDateExpiry(e.target.value)
     const handleCVCInput = (e) => setCVC(e.target.value)
-    const handleBillingStreetInput = (e) => setBillingStreet(e.target.value)
-    const handleStateInput = (e) => setState(e.target.value)
-    const handleZipCodeInput = (e) => setZipCode(e.target.value)
-
     return (
         <>
             <p className="text-xl font-medium">Detalles de pago</p>
@@ -171,46 +162,24 @@ const PaymentDetails = () => {
                         className="w-1/6 flex-shrink-0 rounded-md border border-gray-200 px-2 py-3 text-sm shadow-sm outline-none focus:z-10 focus:border-blue-500 focus:ring-blue-500"
                         placeholder="CVC" />
                 </div>
-                <label htmlFor="billing-address" className="mt-4 mb-2 block text-sm font-medium">Dirección de Envio</label>
-                <div className="flex flex-col sm:flex-row">
-                    <div className="relative flex-shrink-0 sm:w-7/12">
-                        <input
-                            value={billingStreet}
-                            onChange={handleBillingStreetInput}
-                            required
-                            type="text"
-                            id="billing-address"
-                            name="billing-address"
-                            className="w-full rounded-md border border-gray-200 px-4 py-3 pl-11 text-sm shadow-sm outline-none focus:z-10 focus:border-blue-500 focus:ring-blue-500"
-                            placeholder="Dirección" />
-                        <div className="pointer-events-none absolute inset-y-0 left-0 inline-flex items-center px-3">
-                            <Image
-                                className="h-4 w-4 object-contain"
-                                src="https://flagpack.xyz/_nuxt/b15bfeb63d8381b63973169f3dbaffc3.svg"
-                                alt=""
-                                width={100}
-                                height={100} />
-                        </div>
-                    </div>
-                    <select
-                        value={state}
-                        onChange={handleStateInput}
-                        type="text"
-                        name="billing-state"
-                        className="w-full rounded-md border border-gray-200 px-4 py-3 text-sm shadow-sm outline-none focus:z-10 focus:border-blue-500 focus:ring-blue-500">
-                        <option value="Lima">Lima</option>
-                        <option value="Arequipa">Arequipa</option>
-                        <option value="La Libertad">La Libertad</option>
-                    </select>
-                    <input
-                        value={zipCode}
-                        onChange={handleZipCodeInput}
-                        required
-                        type="text"
-                        name="billing-zip"
-                        className="flex-shrink-0 rounded-md border border-gray-200 px-4 py-3 text-sm shadow-sm outline-none sm:w-1/6 focus:z-10 focus:border-blue-500 focus:ring-blue-500"
-                        placeholder="Cod. Postal" />
-                </div>
+                <section aria-label="Resumen de entrega" className="mt-5 rounded-md bg-gray-50 p-4">
+                    <p className="text-sm font-medium text-gray-900">
+                        {cart?.shippingMethodName ?? 'Selecciona un método de envío'}
+                    </p>
+                    {cart?.shippingMethodType === 'DELIVERY' && cart?.shippingAddressId && (
+                        <address className="mt-2 text-sm not-italic leading-6 text-gray-600">
+                            <p>{cart.shippingAddressName}</p>
+                            <p>{cart.shippingAddress}</p>
+                            <p>{[cart.shippingDistrict, cart.shippingProvince, cart.shippingDepartment].filter(Boolean).join(', ')}</p>
+                            {cart.shippingReference && <p>Referencia: {cart.shippingReference}</p>}
+                        </address>
+                    )}
+                    {!isShippingConfigured && (
+                        <p className="mt-2 text-sm text-amber-700">
+                            Selecciona un método de envío y, para delivery, una dirección antes de realizar el pedido.
+                        </p>
+                    )}
+                </section>
 
                 <div className="mt-6 border-t border-b py-2">
                     <div className="flex items-center justify-between">
@@ -219,7 +188,9 @@ const PaymentDetails = () => {
                     </div>
                     <div className="flex items-center justify-between">
                         <p className="text-sm font-medium text-gray-900">Envío</p>
-                        <p className="font-semibold text-gray-900">{cart?.delivery ? `S/. ${cart?.delivery}` : 'Gratis'}</p>
+                        <p className="font-semibold text-gray-900">
+                            {Number(cart?.shippingCost ?? 0) === 0 ? 'Gratis' : `S/. ${Number(cart.shippingCost).toFixed(2)}`}
+                        </p>
                     </div>
                 </div>
                 <div className="mt-6 flex items-center justify-between">
@@ -236,7 +207,12 @@ const PaymentDetails = () => {
                         Revisar carrito
                     </button>
                 )}
-                <button className="mt-4 mb-8 w-full rounded-md bg-indigo-600 hover:bg-indigo-700 px-6 py-3 font-medium text-white">Realizar Pedido</button>
+                <button
+                    disabled={!isShippingConfigured}
+                    className="mt-4 mb-8 w-full rounded-md bg-indigo-600 px-6 py-3 font-medium text-white hover:bg-indigo-700 disabled:cursor-not-allowed disabled:opacity-50"
+                >
+                    Realizar Pedido
+                </button>
             </form>
         </>
     )

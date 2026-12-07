@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useDispatch } from 'react-redux';
 import { useUpdateEntryQuantityMutation } from '@/redux/feature/cart/cartApiSlice';
-import { setCart, setStatusCart } from '@/redux/feature/cart/cartSlice';
+import { replaceCart } from '@/redux/feature/cart/cartSlice';
 
 export const CART_QUANTITY_DEBOUNCE_MS = 350;
 
@@ -46,8 +46,7 @@ export default function useDebouncedCartQuantity(cartId) {
           entryId: entry.id,
           amount,
         }).unwrap();
-        dispatch(setCart(updatedCart));
-        dispatch(setStatusCart('closed'));
+        dispatch(replaceCart(updatedCart));
       } catch (requestError) {
         if (mountedRef.current) {
           setError('No se pudo actualizar la cantidad. El stock puede haber cambiado; inténtalo nuevamente.');

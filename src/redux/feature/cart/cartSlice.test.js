@@ -6,6 +6,7 @@ import cartReducer, {
   selectStatus,
   setAmount,
   setCart,
+  replaceCart,
   setStatusCart,
 } from './cartSlice'
 
@@ -23,6 +24,16 @@ describe('cartSlice', () => {
       ...initialState,
       cart,
       status: 'added',
+    })
+  })
+
+  it('replaces cart data without signaling that a product was added', () => {
+    const cart = { id: 'cart-1', entries: [{ id: 'entry-1' }] }
+
+    expect(cartReducer({ ...initialState, status: 'opened' }, replaceCart(cart))).toEqual({
+      ...initialState,
+      cart,
+      status: 'closed',
     })
   })
 

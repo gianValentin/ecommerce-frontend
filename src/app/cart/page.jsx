@@ -7,7 +7,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import { TrashIcon } from '@heroicons/react/24/outline';
 import { ALL_CATEGORIES } from '@/constans/status';
 import { useRemoveEntryMutation } from '@/redux/feature/cart/cartApiSlice';
-import { selectCart, setCart, setStatusCart } from '@/redux/feature/cart/cartSlice';
+import { selectCart, replaceCart } from '@/redux/feature/cart/cartSlice';
 import CartQuantityControl from '@/components/CartQuantityControl';
 import useDebouncedCartQuantity from '@/hooks/useDebouncedCartQuantity';
 
@@ -15,6 +15,12 @@ export default function CartPage() {
   const dispatch = useDispatch();
   const cart = useSelector(selectCart);
   const entries = cart?.entries ?? [];
+  let shippingSummary = 'Calculado en el checkout';
+  if (cart?.shippingMethodId) {
+    shippingSummary = Number(cart.shippingCost ?? 0) === 0
+      ? 'Gratis'
+      : `S/. ${Number(cart.shippingCost).toFixed(2)}`;
+  }
   const [removeEntry, { isLoading: isRemoving }] = useRemoveEntryMutation();
   const quantityUpdater = useDebouncedCartQuantity(cart?.id);
   const [removeError, setRemoveError] = useState('');
@@ -24,8 +30,7 @@ export default function CartPage() {
 
     try {
       const updatedCart = await removeEntry({ entryId, cartId: cart?.id }).unwrap();
-      dispatch(setCart(updatedCart));
-      dispatch(setStatusCart('closed'));
+      dispatch(replaceCart(updatedCart));
     } catch (error) {
       setRemoveError('No se pudo quitar el producto. Inténtalo nuevamente.');
       console.error('Error removing cart entry', error);
@@ -151,7 +156,7 @@ export default function CartPage() {
                 <div className="flex justify-between">
                   <dt className="text-gray-600">Envío</dt>
                   <dd className="font-medium text-gray-900">
-                    {cart?.delivery ? `S/. ${cart.delivery}` : 'Calculado en el checkout'}
+                    {shippingSummary}
                   </dd>
                 </div>
                 <div className="flex justify-between border-t border-gray-200 pt-4 text-base">

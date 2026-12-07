@@ -5,7 +5,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import { logOut, setCredentials } from './authSlice';
 import { useLogoutMutation, useRefreshSessionMutation } from './authApiSlice';
 import { NEW_CART_SESSION_ID, useLazyGetSingleCartQuery } from '../cart/cartApiSlice';
-import { selectCart, setCart } from '../cart/cartSlice';
+import { selectCart, replaceCart } from '../cart/cartSlice';
 import { useLazyGetSessionUserQuery } from '../user/userApiSlice';
 import { removeUserSession, setUserSession } from '../user/userSlice';
 
@@ -54,7 +54,7 @@ export default function AuthBootstrap({ children }) {
           dispatch(setUserSession(userResult.value));
         }
         if (cartResult.status === 'fulfilled' && cartResult.value) {
-          dispatch(setCart(cartResult.value));
+          dispatch(replaceCart(cartResult.value));
         }
       } catch {
         if (isMounted) {

@@ -2,7 +2,7 @@
 import { Fragment, useEffect, useState } from 'react';
 import { Dialog, Transition } from '@headlessui/react';
 import { XMarkIcon } from '@heroicons/react/24/outline';
-import { selectCart, selectStatus, setCart, setStatusCart } from '@/redux/feature/cart/cartSlice';
+import { selectCart, selectStatus, replaceCart, setStatusCart } from '@/redux/feature/cart/cartSlice';
 import { useDispatch, useSelector } from 'react-redux';
 import { useRemoveEntryMutation } from '@/redux/feature/cart/cartApiSlice';
 import Image from 'next/image';
@@ -36,7 +36,7 @@ export default function MiniCart({ }) {
 
     try {
       const res = await removeEntry({ entryId, cartId: cart?.id }).unwrap()
-      dispatch(setCart(res))
+      dispatch(replaceCart(res))
     } catch (error) {
       console.error("Error add to cart", error);
     }

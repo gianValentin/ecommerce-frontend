@@ -25,6 +25,10 @@ describe('PaymentDetails stock conflict handling', () => {
     id: 'cart-1',
     subTotal: 120,
     total: 120,
+    shippingMethodId: 'STORE_PICKUP',
+    shippingMethodName: 'Recojo en tienda',
+    shippingMethodType: 'PICKUP',
+    shippingCost: 0,
     entries: [{
       id: 4,
       amount: 3,
@@ -70,5 +74,16 @@ describe('PaymentDetails stock conflict handling', () => {
     })
     expect(mockPush).toHaveBeenCalledWith('/cart')
     expect(store.getState().cart.cart).toEqual(cart)
+  })
+
+  it('prevents placing an order until a shipping method is saved', () => {
+    renderWithProviders(<PaymentDetails />, {
+      preloadedState: {
+        user: { userSession: { email: 'ana@example.com', firstname: 'Ana', lastname: 'Lopez' }, status: 'idle' },
+        cart: { amount: 3, cart: { ...cart, shippingMethodId: null }, status: 'idle' },
+      },
+    })
+
+    expect(screen.getByRole('button', { name: 'Realizar Pedido' })).toBeDisabled()
   })
 })

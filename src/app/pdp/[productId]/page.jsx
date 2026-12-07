@@ -12,7 +12,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import { useRef, useState } from 'react';
 import { useGetSingleProductQuery } from '@/redux/feature/product/productApiSlice';
 import { NEW_CART_SESSION_ID, useAddToCartMutation, useLazyGetSingleCartQuery } from '@/redux/feature/cart/cartApiSlice';
-import { selectAmount, selectCart, setCart } from '@/redux/feature/cart/cartSlice';
+import { selectAmount, selectCart, replaceCart, setCart } from '@/redux/feature/cart/cartSlice';
 
 export default function Pdp() {
   const params = useParams()
@@ -45,7 +45,7 @@ export default function Pdp() {
       cartInitialization.current = triggerGetSingleCart(NEW_CART_SESSION_ID)
         .unwrap()
         .then((newCart) => {
-          dispatch(setCart(newCart))
+          dispatch(replaceCart(newCart))
           return newCart
         })
         .finally(() => {

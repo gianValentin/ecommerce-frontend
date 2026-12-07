@@ -51,6 +51,17 @@ export const cartsApiSlice = apiSlice.injectEndpoints({
                 { type: 'Cart', id: arg.cartId },
                 { type: 'Cart', id: 'LIST' }
             ]
+        }),
+        updateSessionCartShipping: builder.mutation({
+            query: ({ shippingMethodId, addressId }) => ({
+                url: '/user/session/cart/shipping',
+                method: 'PUT',
+                body: {
+                    shippingMethodId,
+                    ...(addressId ? { addressId } : {})
+                }
+            }),
+            invalidatesTags: [{ type: 'Cart', id: 'LIST' }]
         })
     })
 })
@@ -60,7 +71,8 @@ export const {
     useLazyGetSingleCartQuery,
     useAddToCartMutation,
     useRemoveEntryMutation,
-    useUpdateEntryQuantityMutation
+    useUpdateEntryQuantityMutation,
+    useUpdateSessionCartShippingMutation
 } = cartsApiSlice
 
 export const selectCartsResult = cartsApiSlice.endpoints.getCarts.select()

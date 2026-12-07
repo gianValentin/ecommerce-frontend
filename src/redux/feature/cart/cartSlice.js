@@ -18,6 +18,10 @@ const cartSlice = createSlice({
             state.status = 'added'
             state.cart = action.payload
         },
+        replaceCart: (state, action) => {
+            state.status = 'closed'
+            state.cart = action.payload
+        },
         setStatusCart: (state, action) => {
             state.status = action.payload
         },
@@ -27,7 +31,7 @@ const cartSlice = createSlice({
     }
 })
 
-export const { setAmount, setCart, setStatusCart, removeCart } = cartSlice.actions
+export const { setAmount, setCart, replaceCart, setStatusCart, removeCart } = cartSlice.actions
 
 export default cartSlice.reducer
 
