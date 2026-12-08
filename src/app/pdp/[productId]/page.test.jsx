@@ -33,8 +33,31 @@ jest.mock('@/redux/feature/user/userApiSlice', () => ({
 
 jest.mock('@/components/pdp/Galery', () => () => null)
 jest.mock('@/components/pdp/Breadcrumb', () => () => null)
-jest.mock('@/components/pdp/Price', () => () => null)
-jest.mock('@/components/pdp/Reviews', () => () => null)
+jest.mock('@/components/pdp/Price', () => {
+  function ProductPriceMock() {
+    return <div data-testid="product-price" />
+  }
+
+  return ProductPriceMock
+})
+jest.mock('@/components/pdp/ProductRatingSnapshot', () => {
+  function ProductRatingSnapshotMock() {
+    return <div data-testid="product-rating-snapshot" />
+  }
+
+  return ProductRatingSnapshotMock
+})
+jest.mock('@/components/pdp/Reviews', () => {
+  function ProductReviewsMock({ product }) {
+    return (
+      <section data-testid="product-reviews" data-product-id={product.id}>
+        Opiniones de clientes
+      </section>
+    )
+  }
+
+  return ProductReviewsMock
+})
 jest.mock('@/components/pdp/Count', () => () => null)
 jest.mock('@/components/pdp/Descriptions', () => () => null)
 
@@ -115,6 +138,20 @@ describe('product detail cart flow', () => {
 
     expect(screen.getByText('Solo quedan 2 unidades disponibles.')).toBeInTheDocument()
     expect(screen.getByRole('button', { name: 'Agregar' })).toBeDisabled()
+  })
+
+  it('shows the rating snapshot below the price and reviews below the add-to-cart button', () => {
+    renderWithProviders(<Pdp />)
+
+    const price = screen.getByTestId('product-price')
+    const snapshot = screen.getByTestId('product-rating-snapshot')
+    const addButton = screen.getByRole('button', { name: 'Agregar' })
+    const reviews = screen.getByTestId('product-reviews')
+
+    expect(price.compareDocumentPosition(snapshot) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+    expect(snapshot.compareDocumentPosition(addButton) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+    expect(reviews).toHaveAttribute('data-product-id', 'product-1')
+    expect(addButton.compareDocumentPosition(reviews) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
   })
 
   it('asks the user to sign in before saving a favorite', async () => {

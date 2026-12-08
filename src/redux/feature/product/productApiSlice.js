@@ -20,7 +20,27 @@ export const productsApiSlice = apiSlice.injectEndpoints({
         }),
         getSingleProduct: builder.query({
             query: productId => `/product/${productId}`,
-            providesTags: (result, error, productId) => [{ type: 'Product', id: productId }],
+            providesTags: (result, error, productId) => [
+                { type: 'Product', id: result?.id ?? productId }
+            ],
+        }),
+        getProductReviews: builder.query({
+            query: productId => `/product/${productId}/reviews`,
+            providesTags: (result = [], error, productId) => [
+                { type: 'ProductReview', id: productId },
+                ...result.map(({ id }) => ({ type: 'ProductReview', id }))
+            ]
+        }),
+        createProductReview: builder.mutation({
+            query: ({ productId, rating, review }) => ({
+                url: `/product/${productId}/reviews`,
+                method: 'POST',
+                body: { rating, review }
+            }),
+            invalidatesTags: (result, error, { productId }) => [
+                { type: 'ProductReview', id: productId },
+                { type: 'Product', id: productId }
+            ]
         })
     })
 })
@@ -28,7 +48,9 @@ export const productsApiSlice = apiSlice.injectEndpoints({
 export const {
     useGetProductsQuery,
     useLazyGetProductsQuery,
-    useGetSingleProductQuery
+    useGetSingleProductQuery,
+    useGetProductReviewsQuery,
+    useCreateProductReviewMutation
 } = productsApiSlice
 
 export const selectProductsResult = productsApiSlice.endpoints.getProducts.select()

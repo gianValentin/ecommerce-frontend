@@ -4,6 +4,7 @@ import Galery from '@/components/pdp/Galery';
 import { useParams } from 'next/navigation';
 import Breadcrumb from '@/components/pdp/Breadcrumb';
 import Price from '@/components/pdp/Price';
+import ProductRatingSnapshot from '@/components/pdp/ProductRatingSnapshot';
 import Reviews from '@/components/pdp/Reviews';
 import Count from '@/components/pdp/Count';
 import Descriptions from '@/components/pdp/Descriptions';
@@ -161,9 +162,7 @@ export default function Pdp() {
             {/* Options */}
             <div className="mt-4 lg:row-span-3 lg:mt-0">
               <Price product={product} />
-
-              {/* Reviews */}
-              <Reviews product={product} />
+              <ProductRatingSnapshot product={product} />
 
               <form className="mt-10">
                 {/* Colors */}
@@ -210,6 +209,8 @@ export default function Pdp() {
                 </button>
                 {cartError && <p role="alert" className="mt-3 text-sm text-red-600">{cartError}</p>}
               </form>
+
+              <Reviews product={product} />
             </div>
 
             <div className="py-10 lg:col-span-2 lg:col-start-1 lg:border-r lg:border-gray-200 lg:pb-16 lg:pr-8 lg:pt-6">
