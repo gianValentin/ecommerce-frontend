@@ -71,7 +71,7 @@ export default function Reviews({ product }) {
   return (
     <section aria-label="Opiniones y envío de valoración" className="mt-6">
       <div id="product-reviews" className="mt-6 space-y-5">
-        <h4 className="text-base font-semibold text-gray-900">Opiniones de clientes</h4>
+        <h2 className="text-base font-semibold text-gray-900">Opiniones de clientes</h2>
         {isLoading && <p role="status" className="text-sm text-gray-500">Cargando valoraciones…</p>}
         {isError && <p role="alert" className="text-sm text-red-600">No se pudieron cargar las valoraciones.</p>}
         {!isLoading && !isError && reviews.length === 0 && (
@@ -113,7 +113,7 @@ export default function Reviews({ product }) {
         </div>
       ) : role === 'USER' ? (
         <form onSubmit={onSubmitReview} className="mt-6 space-y-4 border-t border-gray-200 pt-5">
-          <h4 className="font-semibold text-gray-900">Deja tu valoración</h4>
+          <h2 className="font-semibold text-gray-900">Deja tu valoración</h2>
           <fieldset>
             <legend className="mb-2 text-sm font-medium text-gray-700">Clasificación</legend>
             <div role="radiogroup" aria-label="Clasificación" className="flex items-center gap-1">

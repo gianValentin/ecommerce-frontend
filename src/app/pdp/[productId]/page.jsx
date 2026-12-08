@@ -181,8 +181,8 @@ export default function Pdp() {
                     {isUpdatingFavorite
                       ? 'Actualizando…'
                       : isFavorite
-                        ? '♥ En favoritos'
-                        : '♡ Guardar en favoritos'}
+                        ? '♥ favoritos'
+                        : '♡ favoritos'}
                   </button>
                 </div>
                 {favoriteError && <p role="alert" className="mt-2 text-sm text-red-600">{favoriteError}</p>}
