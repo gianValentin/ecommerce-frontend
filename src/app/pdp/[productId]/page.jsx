@@ -159,105 +159,108 @@ export default function Pdp() {
           {/* Breadcrumb */}
           <Breadcrumb product={product} />
 
-          {/* Image gallery */}
-          {galleryProduct?.images && <Galery product={galleryProduct} />}
+          <div className="mx-auto max-w-7xl px-4 pb-16 pt-8 sm:px-6 lg:px-8 lg:pb-24">
+            <div className="grid items-start gap-8 lg:grid-cols-[6fr_4fr] lg:gap-12">
+              <div>
+                {galleryProduct?.images && <Galery product={galleryProduct} />}
+              </div>
 
-          {/* Product info */}
-          <div className="mx-auto max-w-2xl px-4 pb-16 pt-10 sm:px-6 lg:grid lg:max-w-7xl lg:grid-cols-3 lg:grid-rows-[auto,auto,1fr] lg:gap-x-8 lg:px-8 lg:pb-24 lg:pt-16">
-            <div className="lg:col-span-2 lg:border-r lg:border-gray-200 lg:pr-8">
-              <h1 className="text-2xl font-bold tracking-tight text-gray-900 sm:text-3xl">{product.name}</h1>
-              <button
-                type="button"
-                onClick={onFavoriteClick}
-                disabled={isLoadingFavorites || isUpdatingFavorite}
-                aria-pressed={isFavorite}
-                aria-label={isFavorite ? 'Quitar de favoritos' : 'Guardar en favoritos'}
-                className="mt-4 rounded-md border border-gray-300 px-4 py-2 text-sm font-medium text-gray-700 hover:bg-gray-50 disabled:cursor-not-allowed disabled:opacity-60"
-              >
-                {isUpdatingFavorite
-                  ? 'Actualizando…'
-                  : isFavorite
-                    ? '♥ En favoritos'
-                    : '♡ Guardar en favoritos'}
-              </button>
-              {favoriteError && <p role="alert" className="mt-2 text-sm text-red-600">{favoriteError}</p>}
-              <StockAvailability availableStock={product.availableStock} className="mt-3" />
-            </div>
-
-            {/* Options */}
-            <div className="mt-4 lg:row-span-3 lg:mt-0">
-              <Price product={selectedProduct ?? product} />
-              <ProductRatingSnapshot product={product} />
-
-              <form className="mt-10">
-                <Colors
-                  colors={colors}
-                  selectedColor={selectedColor}
-                  onChange={(color) => {
-                    onSelectColor(color)
-                    setCartError('')
-                  }}
+              <section aria-label="Opciones de compra">
+                <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+                  <h1 className="text-2xl font-bold tracking-tight text-gray-900 sm:text-3xl">
+                    {product.name}
+                  </h1>
+                  <button
+                    type="button"
+                    onClick={onFavoriteClick}
+                    disabled={isLoadingFavorites || isUpdatingFavorite}
+                    aria-pressed={isFavorite}
+                    aria-label={isFavorite ? 'Quitar de favoritos' : 'Guardar en favoritos'}
+                    className="self-start rounded-md border border-gray-300 px-4 py-2 text-sm font-medium text-gray-700 hover:bg-gray-50 disabled:cursor-not-allowed disabled:opacity-60 sm:self-auto"
+                  >
+                    {isUpdatingFavorite
+                      ? 'Actualizando…'
+                      : isFavorite
+                        ? '♥ En favoritos'
+                        : '♡ Guardar en favoritos'}
+                  </button>
+                </div>
+                {favoriteError && <p role="alert" className="mt-2 text-sm text-red-600">{favoriteError}</p>}
+                <Price product={selectedProduct ?? product} />
+                <ProductRatingSnapshot product={product} />
+                <StockAvailability
+                  availableStock={quantityProduct?.availableStock}
+                  className="mt-4"
                 />
-                <Sizes
-                  sizes={sizes}
-                  selectedSize={selectedSize}
-                  onChange={(size) => {
-                    onSelectSize(size)
-                    setCartError('')
-                  }}
-                />
-                {hasVariants && variants.length === 0 && (
-                  <p role="alert" className="mt-4 text-sm text-red-600">
-                    No hay variantes disponibles para este producto.
-                  </p>
-                )}
 
-                {/* Count */}
-                <Count product={quantityProduct} />
-                {requestedAmountExceedsStock && (
-                  <p role="alert" className="mt-3 text-sm text-amber-700">
-                    Solo quedan {quantityProduct.availableStock} unidades disponibles.
-                  </p>
-                )}
+                <form className="mt-8">
+                  <Colors
+                    colors={colors}
+                    selectedColor={selectedColor}
+                    onChange={(color) => {
+                      onSelectColor(color)
+                      setCartError('')
+                    }}
+                  />
+                  <Sizes
+                    sizes={sizes}
+                    selectedSize={selectedSize}
+                    onChange={(size) => {
+                      onSelectSize(size)
+                      setCartError('')
+                    }}
+                  />
+                  {hasVariants && variants.length === 0 && (
+                    <p role="alert" className="mt-4 text-sm text-red-600">
+                      No hay variantes disponibles para este producto.
+                    </p>
+                  )}
 
-                <button
-                  type="button"
-                  disabled={isInitializingCart || isLoadingCart || variantSelectionRequired || productOutOfStock || requestedAmountExceedsStock}
-                  aria-busy={isInitializingCart || isLoadingCart}
-                  className="
-                    mt-10
-                    flex w-full
-                    items-center 
-                    justify-center
-                    rounded-md
-                    border
-                    border-transparent 
-                    bg-indigo-600 
-                    px-8 
-                    py-3 
-                    text-base 
-                    font-medium 
-                    text-white 
-                    hover:bg-indigo-700 
-                    focus:outline-none 
-                    focus:ring-2 
-                    focus:ring-indigo-500 
-                    focus:ring-offset-2"
-                  /* onClick={e => onAddToCartClick(product.code)} */
-                  onClick={e => onAddToCartClick((selectedProduct ?? product).code)}
-                >
-                  {isInitializingCart || isLoadingCart ? 'Agregando…' : 'Agregar'}
-                </button>
-                {cartError && <p role="alert" className="mt-3 text-sm text-red-600">{cartError}</p>}
-              </form>
+                  <Count product={quantityProduct} />
+                  {requestedAmountExceedsStock && (
+                    <p role="alert" className="mt-3 text-sm text-amber-700">
+                      Solo quedan {quantityProduct.availableStock} unidades disponibles.
+                    </p>
+                  )}
 
-              <Reviews product={product} />
+                  <button
+                    type="button"
+                    disabled={isInitializingCart || isLoadingCart || variantSelectionRequired || productOutOfStock || requestedAmountExceedsStock}
+                    aria-busy={isInitializingCart || isLoadingCart}
+                    className="
+                      mt-10
+                      flex w-full
+                      items-center
+                      justify-center
+                      rounded-md
+                      border
+                      border-transparent
+                      bg-indigo-600
+                      px-8
+                      py-3
+                      text-base
+                      font-medium
+                      text-white
+                      hover:bg-indigo-700
+                      focus:outline-none
+                      focus:ring-2
+                      focus:ring-indigo-500
+                      focus:ring-offset-2"
+                    onClick={() => onAddToCartClick((selectedProduct ?? product).code)}
+                  >
+                    {isInitializingCart || isLoadingCart ? 'Agregando…' : 'Agregar'}
+                  </button>
+                  {cartError && <p role="alert" className="mt-3 text-sm text-red-600">{cartError}</p>}
+                </form>
+              </section>
             </div>
 
-            <div className="py-10 lg:col-span-2 lg:col-start-1 lg:border-r lg:border-gray-200 lg:pb-16 lg:pr-8 lg:pt-6">
-              {/* Description and details */}
-              <Descriptions product={product} />
-            </div>
+            <section aria-label="Información del producto" className="mt-12 border-t border-gray-200 pt-8">
+              <div className="mt-8 ">
+                <Descriptions product={product} />
+                <Reviews product={product} />
+              </div>
+            </section>
           </div>
         </div>
       </div>

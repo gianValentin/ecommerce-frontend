@@ -15,7 +15,7 @@ const Galery = ({ product }) => {
   const selectedImage = images[selectedIndex];
 
   return (
-    <div className="mx-auto mt-6 max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div className="w-full">
       {images.length === 0 ? (
         <div
           role="img"

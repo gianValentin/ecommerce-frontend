@@ -71,7 +71,13 @@ jest.mock('@/components/pdp/Reviews', () => {
   return ProductReviewsMock
 })
 jest.mock('@/components/pdp/Count', () => () => null)
-jest.mock('@/components/pdp/Descriptions', () => () => null)
+jest.mock('@/components/pdp/Descriptions', () => {
+  function ProductDescriptionMock() {
+    return <div data-testid="product-description" />
+  }
+
+  return ProductDescriptionMock
+})
 
 describe('product detail cart flow', () => {
   const addToCart = jest.fn()
@@ -213,18 +219,26 @@ describe('product detail cart flow', () => {
     })
   })
 
-  it('shows the rating snapshot below the price and reviews below the add-to-cart button', () => {
+  it('shows the gallery beside purchase options and product details below them', () => {
     renderWithProviders(<Pdp />)
 
+    const gallery = screen.getByTestId('product-gallery')
     const price = screen.getByTestId('product-price')
     const snapshot = screen.getByTestId('product-rating-snapshot')
     const addButton = screen.getByRole('button', { name: 'Agregar' })
+    const productName = screen.getByRole('heading', { name: 'Producto de prueba' })
+    const favoriteButton = screen.getByRole('button', { name: 'Guardar en favoritos' })
     const reviews = screen.getByTestId('product-reviews')
+    const description = screen.getByTestId('product-description')
 
+    expect(gallery.compareDocumentPosition(price) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
     expect(price.compareDocumentPosition(snapshot) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
     expect(snapshot.compareDocumentPosition(addButton) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+    expect(addButton.compareDocumentPosition(productName) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+    expect(productName.compareDocumentPosition(favoriteButton) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
     expect(reviews).toHaveAttribute('data-product-id', 'product-1')
-    expect(addButton.compareDocumentPosition(reviews) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+    expect(favoriteButton.compareDocumentPosition(reviews) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+    expect(reviews.compareDocumentPosition(description) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
   })
 
   it('asks the user to sign in before saving a favorite', async () => {
