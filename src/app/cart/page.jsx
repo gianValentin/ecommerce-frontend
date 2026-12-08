@@ -94,8 +94,15 @@ export default function CartPage() {
                               <h2 className="font-semibold text-gray-900">
                                 {entry.product?.name ?? 'Producto'}
                               </h2>
-                              {entry.product?.color && (
-                                <p className="mt-1 text-sm text-gray-500">Color: {entry.product.color}</p>
+                            {(entry.variantColorSnapshot ?? entry.product?.variantColor) && (
+                              <p className="mt-1 text-sm text-gray-500">
+                                Color: {entry.variantColorSnapshot ?? entry.product.variantColor}
+                              </p>
+                            )}
+                            {(entry.variantSizeSnapshot ?? entry.product?.variantSize) && (
+                              <p className="mt-1 text-sm text-gray-500">
+                                Talla: {entry.variantSizeSnapshot ?? entry.product.variantSize}
+                              </p>
                               )}
                               <CartQuantityControl
                                 amount={quantityUpdater.getAmount(entry)}

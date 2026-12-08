@@ -31,7 +31,19 @@ jest.mock('@/redux/feature/user/userApiSlice', () => ({
   useGetSessionFavoritesQuery: jest.fn(),
 }))
 
-jest.mock('@/components/pdp/Galery', () => () => null)
+jest.mock('@/components/pdp/Galery', () => {
+  function ProductGalleryMock({ product }) {
+    return (
+      <div
+        data-testid="product-gallery"
+        data-image-url={product?.images?.[0]?.url}
+        data-product-id={product?.id}
+      />
+    )
+  }
+
+  return ProductGalleryMock
+})
 jest.mock('@/components/pdp/Breadcrumb', () => () => null)
 jest.mock('@/components/pdp/Price', () => {
   function ProductPriceMock() {
@@ -138,6 +150,67 @@ describe('product detail cart flow', () => {
 
     expect(screen.getByText('Solo quedan 2 unidades disponibles.')).toBeInTheDocument()
     expect(screen.getByRole('button', { name: 'Agregar' })).toBeDisabled()
+  })
+
+  it('adds the selected child product and enforces its own stock', async () => {
+    const user = userEvent.setup()
+    mockProduct = {
+      ...mockProduct,
+      images: [{ url: '/parent-image.jpg' }],
+      availableStock: 4,
+      variants: [
+        {
+          id: 11,
+          code: 'VAR01',
+          color: 'Negro',
+          colorHex: '#000000',
+          size: 'S',
+          availableStock: 0,
+          price: { price: 39.9 },
+        },
+        {
+          id: 12,
+          code: 'VAR02',
+          color: 'Negro',
+          colorHex: '#000000',
+          size: 'M',
+          availableStock: 4,
+          price: { price: 39.9 },
+          images: [{ id: 21, url: '/black-medium.jpg' }],
+        },
+        {
+          id: 13,
+          code: 'VAR03',
+          color: 'Azul',
+          colorHex: '#2563eb',
+          size: 'M',
+          availableStock: 2,
+          price: { price: 39.9 },
+        },
+      ],
+    }
+    addToCart.mockReturnValue({ unwrap: () => Promise.resolve({ id: 'cart-v1', entries: [] }) })
+    renderWithProviders(<Pdp />, {
+      preloadedState: {
+        cart: { amount: 1, cart: { id: 'cart-v1', entries: [] }, status: 'idle' },
+      },
+    })
+
+    expect(screen.getByRole('button', { name: 'Agregar' })).toBeDisabled()
+    await act(async () => user.click(screen.getByRole('radio', { name: 'Negro' })))
+    expect(screen.getByRole('radio', { name: 'Talla S' })).toBeDisabled()
+
+    await act(async () => user.click(screen.getByRole('radio', { name: 'Talla M' })))
+    expect(screen.getByRole('button', { name: 'Agregar' })).toBeEnabled()
+    expect(screen.getByTestId('product-gallery')).toHaveAttribute('data-image-url', '/black-medium.jpg')
+
+    await act(async () => user.click(screen.getByRole('button', { name: 'Agregar' })))
+
+    expect(addToCart).toHaveBeenCalledWith({
+      amount: 1,
+      productCode: 'VAR02',
+      cartId: 'cart-v1',
+    })
   })
 
   it('shows the rating snapshot below the price and reviews below the add-to-cart button', () => {

@@ -37,13 +37,24 @@ const OrderDetailEntries = ({ order }) => {
                 <div className="w-full flex flex-col justify-start items-start space-y-8">
                     <h3 className="text-xl xl:text-2xl font-semibold leading-6 text-gray-800">{entry?.product?.name}</h3>
                     <div className="flex justify-start items-start flex-col space-y-2">
-                        {/* <p className="text-sm leading-none text-gray-800"><span className=" text-gray-300">Style: </span> Italic Minimal Design</p>
-                        <p className="text-sm leading-none text-gray-800"><span className=" text-gray-300">Size: </span> Small</p>
-                        <p className="text-sm leading-none text-gray-800"><span className=" text-gray-300">Color: </span> Light Blue</p> */}
+                        {(entry.variantColorSnapshot ?? entry.product?.variantColor) && (
+                            <p className="text-sm leading-none text-gray-800">
+                                <span className="text-gray-500">Color: </span>
+                                {entry.variantColorSnapshot ?? entry.product.variantColor}
+                            </p>
+                        )}
+                        {(entry.variantSizeSnapshot ?? entry.product?.variantSize) && (
+                            <p className="text-sm leading-none text-gray-800">
+                                <span className="text-gray-500">Talla: </span>
+                                {entry.variantSizeSnapshot ?? entry.product.variantSize}
+                            </p>
+                        )}
                     </div>
                 </div>
                 <div className="flex justify-between space-x-8 items-start w-full">
-                    <p className="text-base xl:text-lg leading-6">{`S/. ${entry?.product?.price?.price ?? '—'}`} </p>
+                    <p className="text-base xl:text-lg leading-6">
+                        {`S/. ${entry?.unitPriceSnapshot ?? entry?.product?.price?.price ?? '—'}`}
+                    </p>
                     <p className="text-base xl:text-lg leading-6 text-gray-800">{entry?.amount ?? '—'}</p>
                     <p className="text-base xl:text-lg font-semibold leading-6 text-gray-800">{`S/. ${entry.total ?? '—'}`}</p>
                 </div>

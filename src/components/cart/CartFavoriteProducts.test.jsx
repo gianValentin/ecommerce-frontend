@@ -97,6 +97,58 @@ describe('CartFavoriteProducts', () => {
     expect(screen.getByRole('status')).toHaveTextContent('Producto favorito se agregó al carrito.')
   })
 
+  it('requires a variant and adds its SKU from the cart favorites section', async () => {
+    const user = userEvent.setup()
+    const productWithVariants = {
+      ...favorite,
+      availableStock: 5,
+      variants: [
+        {
+          id: 43,
+          code: 'VAR43',
+          color: 'Azul',
+          colorHex: '#2563eb',
+          size: 'M',
+          availableStock: 3,
+          price: { price: 39.9 },
+        },
+        {
+          id: 44,
+          code: 'VAR44',
+          color: 'Rojo',
+          colorHex: '#dc2626',
+          size: 'L',
+          availableStock: 2,
+          price: { price: 39.9 },
+        },
+      ],
+    }
+    useGetSessionFavoritesQuery.mockReturnValue({
+      data: [productWithVariants],
+      isLoading: false,
+      isError: false,
+    })
+    addToCart.mockReturnValue({
+      unwrap: () => Promise.resolve({ id: 'cart-1', entries: [] }),
+    })
+    renderWithProviders(<CartFavoriteProducts />, {
+      preloadedState: {
+        cart: { amount: 1, cart: { id: 'cart-1', entries: [] }, status: 'idle' },
+        user: { userSession: { id: 'user-1' }, status: 'idle' },
+      },
+    })
+
+    expect(screen.getByRole('button', { name: 'Elige color y talla' })).toBeDisabled()
+    await act(async () => user.click(screen.getByRole('radio', { name: 'Azul' })))
+    await act(async () => user.click(screen.getByRole('button', { name: 'Agregar al carrito' })))
+
+    expect(addToCart).toHaveBeenCalledWith({
+      amount: 1,
+      productCode: 'VAR43',
+      cartId: 'cart-1',
+    })
+  })
+
   it('initializes a cart before adding a favorite when no cart exists', async () => {
     const user = userEvent.setup()
     const newCart = { id: 'cart-created', entries: [] }

@@ -6,6 +6,8 @@ import Link from 'next/link'
 import { useDispatch, useSelector } from 'react-redux'
 import { OPEN_LOGIN } from '@/constans/status'
 import { setModalAuthStatus } from '@/redux/feature/auth/authSlice'
+import Colors from '@/components/pdp/Colors'
+import Sizes from '@/components/pdp/Sizes'
 import {
   NEW_CART_SESSION_ID,
   useAddToCartMutation,
@@ -14,11 +16,104 @@ import {
 import { replaceCart, selectCart } from '@/redux/feature/cart/cartSlice'
 import { selectUserSession } from '@/redux/feature/user/userSlice'
 import { useGetSessionFavoritesQuery } from '@/redux/feature/user/userApiSlice'
+import useProductVariantSelection from '@/hooks/useProductVariantSelection'
 
 function getCartQuantity(cart, productId) {
   return (cart?.entries ?? [])
     .filter((entry) => String(entry.product?.id) === String(productId))
     .reduce((quantity, entry) => quantity + Number(entry.amount ?? 0), 0)
+}
+
+function FavoriteProductCard({
+  product,
+  cart,
+  cartIsUpdating,
+  isInitializingCart,
+  addingProductId,
+  onAddToCart,
+}) {
+  const {
+    colors,
+    hasVariants,
+    onSelectColor,
+    onSelectSize,
+    requiresSelection,
+    selectedColor,
+    selectedProduct,
+    selectedSize,
+    sizes,
+    variants,
+  } = useProductVariantSelection(product)
+  const unavailableVariants = hasVariants && variants.length === 0
+  const quantityInCart = getCartQuantity(cart, selectedProduct?.id)
+  const outOfStock = selectedProduct
+    && Number.isFinite(selectedProduct.availableStock)
+    && quantityInCart >= selectedProduct.availableStock
+  const isAdding = String(addingProductId) === String(selectedProduct?.id)
+  const imageUrl = product.images?.find((image) => image?.url)?.url
+
+  return (
+    <li className="rounded-lg border border-gray-200 p-4">
+      <Link href={`/pdp/${product.id}`} className="group">
+        <div className="relative aspect-square overflow-hidden rounded-md bg-gray-100">
+          {imageUrl ? (
+            <Image
+              src={imageUrl}
+              alt={product.name}
+              fill
+              sizes="(max-width: 640px) 100vw, 33vw"
+              className="object-cover group-hover:opacity-80"
+            />
+          ) : (
+            <div className="flex h-full items-center justify-center text-sm text-gray-500">
+              Imagen no disponible
+            </div>
+          )}
+        </div>
+        <h3 className="mt-3 font-medium text-gray-900">{product.name}</h3>
+        <p className="mt-1 text-sm text-gray-700">
+          S/. {Number((selectedProduct ?? product).price?.price ?? 0).toFixed(2)}
+        </p>
+      </Link>
+      {hasVariants && variants.length > 0 && (
+        <div className="mt-4 space-y-4">
+          <Colors colors={colors} selectedColor={selectedColor} onChange={onSelectColor} />
+          <Sizes sizes={sizes} selectedSize={selectedSize} onChange={onSelectSize} />
+        </div>
+      )}
+      {unavailableVariants && (
+        <p className="mt-3 text-sm text-gray-500">No hay variantes disponibles.</p>
+      )}
+      <button
+        type="button"
+        onClick={() => onAddToCart(product, selectedProduct)}
+        disabled={
+          isInitializingCart
+          || addingProductId !== null
+          || cartIsUpdating
+          || requiresSelection
+          || unavailableVariants
+          || Boolean(outOfStock)
+        }
+        className="mt-4 w-full rounded-md bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-700 disabled:cursor-not-allowed disabled:opacity-50"
+      >
+        {isAdding
+          ? 'Agregando…'
+          : unavailableVariants
+            ? 'Sin variantes disponibles'
+            : requiresSelection
+              ? 'Elige color y talla'
+              : outOfStock
+                ? 'Sin stock disponible'
+                : 'Agregar al carrito'}
+      </button>
+      {quantityInCart > 0 && selectedProduct && (
+        <p className="mt-2 text-xs text-gray-500">
+          Ya tienes {quantityInCart} de esta variante en el carrito; al agregar se sumará una unidad.
+        </p>
+      )}
+    </li>
+  )
 }
 
 export default function CartFavoriteProducts({ cartIsUpdating = false }) {
@@ -58,22 +153,24 @@ export default function CartFavoriteProducts({ cartIsUpdating = false }) {
     return cartInitialization.current
   }
 
-  const onAddToCart = async (product) => {
+  const onAddToCart = async (product, selectedProduct) => {
     if (!userSession) {
       dispatch(setModalAuthStatus(OPEN_LOGIN))
       return
     }
 
     if (addingProductId !== null || cartIsUpdating) return
+    if (!selectedProduct) return
 
-    const currentQuantity = getCartQuantity(cart, product.id)
-    if (Number.isFinite(product.availableStock) && currentQuantity >= product.availableStock) {
+    const currentQuantity = getCartQuantity(cart, selectedProduct.id)
+    if (Number.isFinite(selectedProduct.availableStock)
+      && currentQuantity >= selectedProduct.availableStock) {
       setError(`${product.name} no tiene unidades disponibles para agregar.`)
       setFeedback('')
       return
     }
 
-    setAddingProductId(product.id)
+    setAddingProductId(selectedProduct.id)
     setError('')
     setFeedback('')
 
@@ -81,7 +178,7 @@ export default function CartFavoriteProducts({ cartIsUpdating = false }) {
       const activeCart = await getActiveCart()
       const updatedCart = await addToCart({
         amount: 1,
-        productCode: product.code,
+        productCode: selectedProduct.code,
         cartId: activeCart.id,
       }).unwrap()
       dispatch(replaceCart(updatedCart))
@@ -124,52 +221,17 @@ export default function CartFavoriteProducts({ cartIsUpdating = false }) {
           )}
           {favorites.length > 0 && (
             <ul className="mt-5 grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
-              {favorites.map((product) => {
-                const imageUrl = product.images?.find((image) => image?.url)?.url
-                const quantityInCart = getCartQuantity(cart, product.id)
-                const outOfStock = Number.isFinite(product.availableStock)
-                  && quantityInCart >= product.availableStock
-                const isAdding = String(addingProductId) === String(product.id)
-
-                return (
-                  <li key={product.id} className="rounded-lg border border-gray-200 p-4">
-                    <Link href={`/pdp/${product.id}`} className="group">
-                      <div className="relative aspect-square overflow-hidden rounded-md bg-gray-100">
-                        {imageUrl ? (
-                          <Image
-                            src={imageUrl}
-                            alt={product.name}
-                            fill
-                            sizes="(max-width: 640px) 100vw, 33vw"
-                            className="object-cover group-hover:opacity-80"
-                          />
-                        ) : (
-                          <div className="flex h-full items-center justify-center text-sm text-gray-500">
-                            Imagen no disponible
-                          </div>
-                        )}
-                      </div>
-                      <h3 className="mt-3 font-medium text-gray-900">{product.name}</h3>
-                      <p className="mt-1 text-sm text-gray-700">
-                        S/. {Number(product.price?.price ?? 0).toFixed(2)}
-                      </p>
-                    </Link>
-                    <button
-                      type="button"
-                      onClick={() => onAddToCart(product)}
-                      disabled={isInitializingCart || addingProductId !== null || cartIsUpdating || outOfStock}
-                      className="mt-4 w-full rounded-md bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-700 disabled:cursor-not-allowed disabled:opacity-50"
-                    >
-                      {isAdding ? 'Agregando…' : outOfStock ? 'Sin stock disponible' : 'Agregar al carrito'}
-                    </button>
-                    {quantityInCart > 0 && (
-                      <p className="mt-2 text-xs text-gray-500">
-                        Ya tienes {quantityInCart} en el carrito; al agregar se sumará una unidad.
-                      </p>
-                    )}
-                  </li>
-                )
-              })}
+              {favorites.map((product) => (
+                <FavoriteProductCard
+                  key={product.id}
+                  product={product}
+                  cart={cart}
+                  cartIsUpdating={cartIsUpdating}
+                  isInitializingCart={isInitializingCart}
+                  addingProductId={addingProductId}
+                  onAddToCart={onAddToCart}
+                />
+              ))}
             </ul>
           )}
           {feedback && <p role="status" className="mt-4 text-sm text-green-700">{feedback}</p>}

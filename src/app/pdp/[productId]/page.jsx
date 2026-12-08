@@ -22,6 +22,9 @@ import {
 } from '@/redux/feature/user/userApiSlice';
 import { setModalAuthStatus } from '@/redux/feature/auth/authSlice';
 import { OPEN_LOGIN } from '@/constans/status';
+import Colors from '@/components/pdp/Colors';
+import Sizes from '@/components/pdp/Sizes';
+import useProductVariantSelection from '@/hooks/useProductVariantSelection';
 
 export default function Pdp() {
   const params = useParams()
@@ -41,9 +44,27 @@ export default function Pdp() {
     isError,
     error
   } = useGetSingleProductQuery(params.productId);
-  const hasStockInformation = Number.isFinite(product?.availableStock)
-  const productOutOfStock = hasStockInformation && product.availableStock <= 0
-  const requestedAmountExceedsStock = hasStockInformation && amount > product.availableStock
+  const {
+    colors,
+    hasVariants,
+    onSelectColor,
+    onSelectSize,
+    requiresSelection: variantSelectionRequired,
+    selectedColor,
+    selectedProduct,
+    selectedSize,
+    sizes,
+    variants,
+  } = useProductVariantSelection(product)
+  const quantityProduct = selectedProduct ?? product
+  const galleryProduct = selectedProduct?.images?.length ? selectedProduct : product
+  const hasStockInformation = Number.isFinite(quantityProduct?.availableStock)
+  const productOutOfStock = !variantSelectionRequired
+    && hasStockInformation
+    && quantityProduct.availableStock <= 0
+  const requestedAmountExceedsStock = !variantSelectionRequired
+    && hasStockInformation
+    && amount > quantityProduct.availableStock
   const [addToCart, { isLoading: isLoadingCart }] = useAddToCartMutation()
   const [triggerGetSingleCart] = useLazyGetSingleCartQuery()
   const { data: favorites = [], isLoading: isLoadingFavorites } = useGetSessionFavoritesQuery(
@@ -81,12 +102,16 @@ export default function Pdp() {
       setCartError('No se encontró el código del producto.')
       return
     }
+    if (variantSelectionRequired) {
+      setCartError('Selecciona el color y la talla del producto.')
+      return
+    }
     if (productOutOfStock) {
       setCartError('Este producto está agotado.')
       return
     }
     if (requestedAmountExceedsStock) {
-      setCartError(`Solo quedan ${product.availableStock} unidades disponibles.`)
+      setCartError(`Solo quedan ${quantityProduct.availableStock} unidades disponibles.`)
       return
     }
 
@@ -135,7 +160,7 @@ export default function Pdp() {
           <Breadcrumb product={product} />
 
           {/* Image gallery */}
-          {product?.images && <Galery product={product} />}
+          {galleryProduct?.images && <Galery product={galleryProduct} />}
 
           {/* Product info */}
           <div className="mx-auto max-w-2xl px-4 pb-16 pt-10 sm:px-6 lg:grid lg:max-w-7xl lg:grid-cols-3 lg:grid-rows-[auto,auto,1fr] lg:gap-x-8 lg:px-8 lg:pb-24 lg:pt-16">
@@ -161,27 +186,43 @@ export default function Pdp() {
 
             {/* Options */}
             <div className="mt-4 lg:row-span-3 lg:mt-0">
-              <Price product={product} />
+              <Price product={selectedProduct ?? product} />
               <ProductRatingSnapshot product={product} />
 
               <form className="mt-10">
-                {/* Colors */}
-                {/* <Colors product={product} /> */}
-
-                {/* Sizes */}
-                {/* <Sizes product={product} /> */}
+                <Colors
+                  colors={colors}
+                  selectedColor={selectedColor}
+                  onChange={(color) => {
+                    onSelectColor(color)
+                    setCartError('')
+                  }}
+                />
+                <Sizes
+                  sizes={sizes}
+                  selectedSize={selectedSize}
+                  onChange={(size) => {
+                    onSelectSize(size)
+                    setCartError('')
+                  }}
+                />
+                {hasVariants && variants.length === 0 && (
+                  <p role="alert" className="mt-4 text-sm text-red-600">
+                    No hay variantes disponibles para este producto.
+                  </p>
+                )}
 
                 {/* Count */}
-                <Count product={product} />
+                <Count product={quantityProduct} />
                 {requestedAmountExceedsStock && (
                   <p role="alert" className="mt-3 text-sm text-amber-700">
-                    Solo quedan {product.availableStock} unidades disponibles.
+                    Solo quedan {quantityProduct.availableStock} unidades disponibles.
                   </p>
                 )}
 
                 <button
                   type="button"
-                  disabled={isInitializingCart || isLoadingCart || productOutOfStock || requestedAmountExceedsStock}
+                  disabled={isInitializingCart || isLoadingCart || variantSelectionRequired || productOutOfStock || requestedAmountExceedsStock}
                   aria-busy={isInitializingCart || isLoadingCart}
                   className="
                     mt-10
@@ -203,7 +244,7 @@ export default function Pdp() {
                     focus:ring-indigo-500 
                     focus:ring-offset-2"
                   /* onClick={e => onAddToCartClick(product.code)} */
-                  onClick={e => onAddToCartClick(product.code)}
+                  onClick={e => onAddToCartClick((selectedProduct ?? product).code)}
                 >
                   {isInitializingCart || isLoadingCart ? 'Agregando…' : 'Agregar'}
                 </button>

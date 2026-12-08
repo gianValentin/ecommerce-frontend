@@ -70,7 +70,16 @@ export default function MiniCart({ }) {
               </h3>
               <p className="ml-4">{`S/. ${entrie?.total ?? '00.00'}`}</p>
             </div>
-            <p className="mt-1 text-sm text-gray-500">{entrie.product?.color ?? 'Unico'}</p>
+            <p className="mt-1 text-sm text-gray-500">
+              {(entrie.variantColorSnapshot ?? entrie.product?.variantColor)
+                ? `Color: ${entrie.variantColorSnapshot ?? entrie.product.variantColor}`
+                : 'Unico'}
+            </p>
+            {(entrie.variantSizeSnapshot ?? entrie.product?.variantSize) && (
+              <p className="mt-1 text-sm text-gray-500">
+                Talla: {entrie.variantSizeSnapshot ?? entrie.product.variantSize}
+              </p>
+            )}
             {Number.isFinite(entrie.product?.availableStock) && entrie.product.availableStock <= 0 && (
               <p role="alert" className="mt-2 text-xs font-medium text-red-600">Agotado</p>
             )}

@@ -1,49 +1,33 @@
-import { RadioGroup } from '@headlessui/react'
-import React, { useState } from 'react'
+export default function Colors({ colors = [], selectedColor, onChange }) {
+  if (colors.length === 0) return null
 
-function classNames(...classes) {
-    return classes.filter(Boolean).join(' ')
+  return (
+    <fieldset>
+      <legend className="text-sm font-medium text-gray-900">Color</legend>
+      <div role="radiogroup" aria-label="Color" className="mt-3 flex flex-wrap gap-3">
+        {colors.map((color) => (
+          <button
+            key={color.name}
+            type="button"
+            role="radio"
+            aria-label={color.name}
+            aria-checked={selectedColor === color.name}
+            onClick={() => onChange(color.name)}
+            className={`inline-flex items-center gap-2 rounded-md border px-3 py-2 text-sm ${
+              selectedColor === color.name
+                ? 'border-indigo-600 ring-1 ring-indigo-600'
+                : 'border-gray-300'
+            }`}
+          >
+            <span
+              aria-hidden="true"
+              className="h-5 w-5 rounded-full border border-black/10"
+              style={{ backgroundColor: color.hex ?? '#e5e7eb' }}
+            />
+            {color.name}
+          </button>
+        ))}
+      </div>
+    </fieldset>
+  )
 }
-
-const Colors = ({ product }) => {
-    const [selectedColor, setSelectedColor] = useState(product.colors[0])
-
-    return (
-        <div>
-            <h3 className="text-sm font-medium text-gray-900">Color</h3>
-
-            <RadioGroup value={selectedColor} onChange={setSelectedColor} className="mt-4">
-                <RadioGroup.Label className="sr-only">Choose a color</RadioGroup.Label>
-                <div className="flex items-center space-x-3">
-                    {product.colors.map((color) => (
-                        <RadioGroup.Option
-                            key={color.name}
-                            value={color}
-                            className={({ active, checked }) =>
-                                classNames(
-                                    color.selectedClass,
-                                    active && checked ? 'ring ring-offset-1' : '',
-                                    !active && checked ? 'ring-2' : '',
-                                    'relative -m-0.5 flex cursor-pointer items-center justify-center rounded-full p-0.5 focus:outline-none'
-                                )
-                            }
-                        >
-                            <RadioGroup.Label as="span" className="sr-only">
-                                {color.name}
-                            </RadioGroup.Label>
-                            <span
-                                aria-hidden="true"
-                                className={classNames(
-                                    color.class,
-                                    'h-8 w-8 rounded-full border border-black border-opacity-10'
-                                )}
-                            />
-                        </RadioGroup.Option>
-                    ))}
-                </div>
-            </RadioGroup>
-        </div>
-    )
-}
-
-export default Colors
