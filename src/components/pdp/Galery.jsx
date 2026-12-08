@@ -13,6 +13,21 @@ const Galery = ({ product }) => {
     ? selection.index
     : 0;
   const selectedImage = images[selectedIndex];
+  const [zoomPosition, setZoomPosition] = useState(null);
+  const isZoomed = zoomPosition?.galleryKey === galleryKey;
+
+  const handleMouseEnter = () => {
+    setZoomPosition({ galleryKey, x: 50, y: 50 });
+  };
+
+  const handleMouseMove = (event) => {
+    const bounds = event.currentTarget.getBoundingClientRect();
+    if (!bounds.width || !bounds.height) return;
+
+    const x = Math.min(100, Math.max(0, ((event.clientX - bounds.left) / bounds.width) * 100));
+    const y = Math.min(100, Math.max(0, ((event.clientY - bounds.top) / bounds.height) * 100));
+    setZoomPosition({ galleryKey, x, y });
+  };
 
   return (
     <div className="w-full">
@@ -40,7 +55,10 @@ const Galery = ({ product }) => {
                     type="button"
                     aria-label={`Mostrar imagen ${index + 1}: ${imageLabel}`}
                     aria-pressed={isSelected}
-                    onClick={() => setSelection({ galleryKey, index })}
+                    onClick={() => {
+                      setSelection({ galleryKey, index });
+                      setZoomPosition(null);
+                    }}
                     className={`relative block aspect-square w-full overflow-hidden rounded-md bg-gray-100 ring-offset-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-600 ${
                       isSelected ? 'ring-2 ring-indigo-600' : 'ring-1 ring-gray-300'
                     }`}
@@ -58,13 +76,25 @@ const Galery = ({ product }) => {
               );
             })}
           </ul>
-          <div className="relative aspect-[4/3] overflow-hidden rounded-lg bg-gray-100">
+          <div
+            data-testid="product-main-image"
+            className={`relative aspect-[4/3] overflow-hidden rounded-lg bg-gray-100 ${
+              isZoomed ? 'cursor-zoom-out' : 'cursor-zoom-in'
+            }`}
+            onMouseEnter={handleMouseEnter}
+            onMouseMove={handleMouseMove}
+            onMouseLeave={() => setZoomPosition(null)}
+          >
             <Image
               src={selectedImage.url}
               alt={selectedImage.name ?? product?.name ?? 'Imagen del producto'}
               fill
               sizes="(max-width: 640px) calc(100vw - 100px), (max-width: 1024px) 70vw, 1000px"
-              className="object-cover object-center"
+              className="object-cover object-center transition-transform duration-100 ease-out"
+              style={{
+                transform: isZoomed ? 'scale(2)' : 'scale(1)',
+                transformOrigin: isZoomed ? `${zoomPosition.x}% ${zoomPosition.y}%` : 'center center',
+              }}
               priority
             />
           </div>

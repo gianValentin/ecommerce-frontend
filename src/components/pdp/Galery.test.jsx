@@ -29,6 +29,36 @@ describe('Galery', () => {
     expect(screen.getByRole('button', { name: 'Mostrar imagen 2: Lado' })).toHaveAttribute('aria-pressed', 'true')
   })
 
+  it('zooms the main image around the pointer and resets it when the pointer leaves', () => {
+    render(<Galery product={{ images: [{ url: '/one.png', name: 'Vista principal' }] }} />)
+
+    const mainImage = screen.getByTestId('product-main-image')
+    const image = screen.getByRole('img', { name: 'Vista principal' })
+    mainImage.getBoundingClientRect = jest.fn(() => ({
+      left: 10,
+      top: 20,
+      width: 200,
+      height: 100,
+      right: 210,
+      bottom: 120,
+    }))
+
+    fireEvent.mouseEnter(mainImage)
+    expect(image).toHaveStyle({ transform: 'scale(2)' })
+
+    fireEvent.mouseMove(mainImage, { clientX: 160, clientY: 45 })
+    expect(image).toHaveStyle({
+      transform: 'scale(2)',
+      transformOrigin: '75% 25%',
+    })
+
+    fireEvent.mouseLeave(mainImage)
+    expect(image).toHaveStyle({
+      transform: 'scale(1)',
+      transformOrigin: 'center center',
+    })
+  })
+
   it('resets the selected image when the displayed product changes', () => {
     const { rerender } = render(<Galery product={{
       id: 1,
