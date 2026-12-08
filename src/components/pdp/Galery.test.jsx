@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react'
+import { fireEvent, render, screen } from '@testing-library/react'
 import Galery from './Galery'
 
 jest.mock('next/image', () => ({
@@ -14,14 +14,35 @@ describe('Galery', () => {
     expect(screen.getByRole('img', { name: 'Vista principal' })).toHaveAttribute('src', '/one.png')
   })
 
-  it('renders only the available images when the product has fewer than four', () => {
+  it('shows the selected image and lets the user choose another from the vertical thumbnails', () => {
     render(<Galery product={{ images: [
       { url: '/one.png', name: 'Frente' },
       { url: '/two.png', name: 'Lado' },
     ] }} />)
 
-    expect(screen.getAllByRole('img')).toHaveLength(2)
+    expect(screen.getByRole('list', { name: 'Miniaturas del producto' })).toBeInTheDocument()
+    expect(screen.getByRole('img', { name: 'Frente' })).toHaveAttribute('src', '/one.png')
+
+    fireEvent.click(screen.getByRole('button', { name: 'Mostrar imagen 2: Lado' }))
+
     expect(screen.getByRole('img', { name: 'Lado' })).toHaveAttribute('src', '/two.png')
+    expect(screen.getByRole('button', { name: 'Mostrar imagen 2: Lado' })).toHaveAttribute('aria-pressed', 'true')
+  })
+
+  it('resets the selected image when the displayed product changes', () => {
+    const { rerender } = render(<Galery product={{
+      id: 1,
+      images: [
+        { url: '/one.png', name: 'Frente' },
+        { url: '/two.png', name: 'Lado' },
+      ],
+    }} />)
+    fireEvent.click(screen.getByRole('button', { name: 'Mostrar imagen 2: Lado' }))
+    expect(screen.getByRole('img', { name: 'Lado' })).toHaveAttribute('src', '/two.png')
+
+    rerender(<Galery product={{ id: 2, images: [{ url: '/variant.png', name: 'Variante' }] }} />)
+
+    expect(screen.getByRole('img', { name: 'Variante' })).toHaveAttribute('src', '/variant.png')
   })
 
   it('renders an accessible fallback when there are no product images', () => {
