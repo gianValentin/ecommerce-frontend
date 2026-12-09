@@ -15,6 +15,7 @@ import { removeUserSession, selectUserSession } from '@/redux/feature/user/userS
 import { useLogoutMutation } from '@/redux/feature/auth/authApiSlice';
 import CategoryDropdown from '@/components/category/CategoryDropdown';
 import CategoryAccordion from '@/components/category/CategoryAccordion';
+import ProductSearch from '@/components/product/ProductSearch';
 
 const menuItemProfile = [
     [
@@ -110,6 +111,9 @@ function Nav() {
                                 <div className="hidden sm:ml-6 sm:block">
                                     <CategoryDropdown />
                                 </div>
+                                <div className="hidden lg:ml-6 lg:block lg:w-72 xl:w-80">
+                                    <ProductSearch instanceId="desktop" />
+                                </div>
                             </div>
                             <div className="absolute inset-y-0 right-0 flex items-center pr-2 sm:static sm:inset-auto sm:ml-6 sm:pr-0">
                                 {/* Button Cart */}
@@ -147,6 +151,10 @@ function Nav() {
                                     </Transition>
                                 </Menu>
                             </div>
+                        </div>
+
+                        <div className="pb-3 lg:hidden">
+                            <ProductSearch instanceId="mobile" />
                         </div>
                     </div>
 

@@ -3,6 +3,7 @@ import Product from './page';
 import { useGetProductsPageQuery } from '@/redux/feature/product/productApiSlice';
 import useCatalogFilters from '@/hooks/useCatalogFilters';
 import useCatalogPage from '@/hooks/useCatalogPage';
+import useCatalogSearch from '@/hooks/useCatalogSearch';
 import useCatalogSort from '@/hooks/useCatalogSort';
 
 let mockParams = { categoryId: '7' };
@@ -34,6 +35,11 @@ jest.mock('@/hooks/useCatalogPage', () => ({
   PAGE_SIZE: 24,
 }));
 
+jest.mock('@/hooks/useCatalogSearch', () => ({
+  __esModule: true,
+  default: jest.fn(),
+}));
+
 jest.mock('@/hooks/useCatalogSort', () => ({
   __esModule: true,
   default: jest.fn(),
@@ -57,6 +63,7 @@ describe('product catalog page', () => {
     mockSetPage.mockClear();
     useCatalogFilters.mockReturnValue({ selectedFilters: [] });
     useCatalogPage.mockReturnValue({ page: 1, setPage: mockSetPage });
+    useCatalogSearch.mockReturnValue({ query: '' });
     useCatalogSort.mockReturnValue({ sort: 'newest' });
     useGetProductsPageQuery.mockReturnValue({
       data: emptyPage,
@@ -111,6 +118,60 @@ describe('product catalog page', () => {
       page: 0,
       size: 24,
     });
+  });
+
+  it('sends the search query to the pageable query', () => {
+    useCatalogFilters.mockReturnValue({ selectedFilters: ['color:negro'] });
+    useCatalogSearch.mockReturnValue({ query: 'zapatillas' });
+
+    render(<Product />);
+
+    expect(useGetProductsPageQuery).toHaveBeenCalledWith({
+      categoryId: '7',
+      filters: 'color:negro',
+      q: 'zapatillas',
+      sort: 'newest',
+      page: 0,
+      size: 24,
+    });
+  });
+
+  it('shows the search term in the empty state and result summary', () => {
+    useCatalogSearch.mockReturnValue({ query: 'zapatillas' });
+
+    render(<Product />);
+    expect(
+      screen.getByText('No hay productos que coincidan con “zapatillas”.'),
+    ).toBeInTheDocument();
+
+    useGetProductsPageQuery.mockReturnValue({
+      data: {
+        content: [
+          {
+            id: 1,
+            name: 'Zapatillas para correr',
+            images: [{ url: '/product.png', name: 'Zapatillas para correr' }],
+            price: { price: 74.99 },
+            availableStock: 3,
+            color: null,
+          },
+        ],
+        totalElements: 1,
+        totalPages: 1,
+        number: 0,
+        size: 24,
+      },
+      isLoading: false,
+      isFetching: false,
+      isSuccess: true,
+      isError: false,
+      error: undefined,
+    });
+
+    render(<Product />);
+    expect(
+      screen.getByText('Mostrando 1–1 de 1 productos para “zapatillas”'),
+    ).toBeInTheDocument();
   });
 
   it('omits the category parameter when all categories are selected', () => {

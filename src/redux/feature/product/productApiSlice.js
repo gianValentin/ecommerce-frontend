@@ -19,11 +19,12 @@ export const productsApiSlice = apiSlice.injectEndpoints({
             ]
         }),
         getProductsPage: builder.query({
-            query: ({ categoryId, filters, sort, page, size }) => ({
+            query: ({ categoryId, filters, q, sort, page, size }) => ({
                 url: '/product/pageable',
                 params: {
                     ...(categoryId != null ? { categoryId } : {}),
                     ...(filters ? { filters } : {}),
+                    ...(q ? { q } : {}),
                     ...(sort ? { sort } : {}),
                     page,
                     size,
@@ -34,6 +35,14 @@ export const productsApiSlice = apiSlice.injectEndpoints({
                 { type: 'Product', id: 'LIST' },
                 ...(result?.content?.map(product => ({ type: 'Product', id: product.id })) ?? [])
             ]
+        }),
+        searchProducts: builder.query({
+            query: ({ q, limit = 8 }) => ({
+                url: '/product/search',
+                params: { q, limit }
+            }),
+            keepPreviousData: true,
+            keepUnusedDataFor: 60,
         }),
         getSingleProduct: builder.query({
             query: productId => `/product/${productId}`,
@@ -65,6 +74,7 @@ export const productsApiSlice = apiSlice.injectEndpoints({
 export const {
     useGetProductsQuery,
     useGetProductsPageQuery,
+    useSearchProductsQuery,
     useLazyGetProductsQuery,
     useGetSingleProductQuery,
     useGetProductReviewsQuery,

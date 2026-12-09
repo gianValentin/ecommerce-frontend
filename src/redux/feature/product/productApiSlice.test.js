@@ -36,6 +36,7 @@ describe('product review API contracts', () => {
       endpoints().getProductsPage.query({
         categoryId: 7,
         filters: 'color:negro',
+        q: 'zapatillas',
         sort: 'price-asc',
         page: 1,
         size: 24,
@@ -45,10 +46,18 @@ describe('product review API contracts', () => {
       params: {
         categoryId: 7,
         filters: 'color:negro',
+        q: 'zapatillas',
         sort: 'price-asc',
         page: 1,
         size: 24,
       },
+    });
+  });
+
+  it('loads the product search preview with a limited result set', () => {
+    expect(endpoints().searchProducts.query({ q: 'SKU-013-N-40' })).toEqual({
+      url: '/product/search',
+      params: { q: 'SKU-013-N-40', limit: 8 },
     });
   });
 

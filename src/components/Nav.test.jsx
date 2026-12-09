@@ -34,6 +34,13 @@ jest.mock('@/components/category/CategoryAccordion', () => ({
   default: () => require('react').createElement('div', { 'data-testid': 'category-accordion' }),
 }))
 
+jest.mock('@/components/product/ProductSearch', () => ({
+  __esModule: true,
+  default: ({ instanceId }) => require('react').createElement('div', {
+    'data-testid': `product-search-${instanceId}`,
+  }),
+}))
+
 jest.mock('@headlessui/react', () => {
   const React = require('react')
   const Disclosure = ({ as: Element = 'div', children, ...props }) =>
@@ -73,6 +80,13 @@ describe('Nav profile navigation', () => {
     useLogoutMutation.mockReturnValue([mockLogout])
     usePathname.mockReturnValue('/')
     useRouter.mockReturnValue({ push: mockPush })
+  })
+
+  it('renders the product search for desktop and mobile navigation', () => {
+    renderWithProviders(<Nav />)
+
+    expect(screen.getByTestId('product-search-desktop')).toBeInTheDocument()
+    expect(screen.getByTestId('product-search-mobile')).toBeInTheDocument()
   })
 
   it('opens the profile page from the account menu', async () => {

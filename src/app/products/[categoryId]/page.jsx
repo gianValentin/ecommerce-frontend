@@ -9,6 +9,7 @@ import StockAvailability from "@/components/product/StockAvailability";
 import ProductPagination from "@/components/product/ProductPagination";
 import useCatalogFilters from "@/hooks/useCatalogFilters";
 import useCatalogPage, { PAGE_SIZE } from "@/hooks/useCatalogPage";
+import useCatalogSearch from "@/hooks/useCatalogSearch";
 import useCatalogSort from "@/hooks/useCatalogSort";
 
 const Product = () => {
@@ -16,9 +17,11 @@ const Product = () => {
     const { selectedFilters } = useCatalogFilters()
     const { sort } = useCatalogSort()
     const { page, setPage } = useCatalogPage()
+    const { query } = useCatalogSearch()
     const queryArg = {
         ...(params.categoryId !== ALL_CATEGORIES ? { categoryId: params.categoryId } : {}),
         ...(selectedFilters.length > 0 ? { filters: selectedFilters.join(',') } : {}),
+        ...(query ? { q: query } : {}),
         sort,
         page: page - 1,
         size: PAGE_SIZE,
@@ -56,9 +59,13 @@ const Product = () => {
     } else if (isSuccess) {
         content = products.length === 0 ? (
             <p className="text-sm text-gray-500">
-                {selectedFilters.length > 0
-                    ? 'No hay productos que coincidan con los filtros seleccionados.'
-                    : 'No hay productos disponibles en esta categoría.'}
+                {query
+                    ? selectedFilters.length > 0
+                        ? `No hay productos que coincidan con “${query}” y los filtros seleccionados.`
+                        : `No hay productos que coincidan con “${query}”.`
+                    : selectedFilters.length > 0
+                        ? 'No hay productos que coincidan con los filtros seleccionados.'
+                        : 'No hay productos disponibles en esta categoría.'}
             </p>
         ) : products.map((product) => (
             <Link href={`/pdp/${product.id}`} key={product.id}>
@@ -105,6 +112,7 @@ const Product = () => {
                 {isSuccess && totalElements > 0 && (
                     <p className="mt-8 text-sm text-gray-500" aria-live="polite">
                         Mostrando {startItem}–{endItem} de {totalElements} productos
+                        {query ? ` para “${query}”` : ''}
                     </p>
                 )}
 
