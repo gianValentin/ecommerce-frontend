@@ -2,7 +2,7 @@
 
 import { Fragment } from 'react';
 import { Disclosure, Menu, Transition } from '@headlessui/react';
-import { Bars3Icon, ShoppingCartIcon, UserIcon, XMarkIcon } from '@heroicons/react/24/outline';
+import { Bars3Icon, BellIcon, ShoppingCartIcon, UserIcon, XMarkIcon } from '@heroicons/react/24/outline';
 import logo from '../../public/logo.png';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -122,16 +122,6 @@ function Nav() {
                                     <span className="sr-only">View cart</span>
                                     <ShoppingCartIcon className="h-6 w-6" aria-hidden="true" />
                                 </button>
-
-                                {/* <button
-                                    type="button"
-                                    className="relative rounded-full bg-gray-800 p-1 text-gray-400 hover:text-white focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-gray-800"
-                                    onClick={e => setOpen(true)}
-                                >
-                                    <span className="absolute -inset-1.5" />
-                                    <span className="sr-only">View notifications</span>
-                                    <BellIcon className="h-6 w-6" aria-hidden="true" />
-                                </button> */}
 
                                 {/* Profile dropdown */}
                                 <Menu as="div" className="relative ml-3">
