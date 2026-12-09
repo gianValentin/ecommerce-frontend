@@ -5,9 +5,15 @@ import Image from "next/image";
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import StockAvailability from "@/components/product/StockAvailability";
+import useCatalogFilters from "@/hooks/useCatalogFilters";
 
 const Product = () => {
     const params = useParams()
+    const { selectedFilters } = useCatalogFilters()
+    const queryArg = {
+        ...(params.categoryId !== ALL_CATEGORIES ? { categoryId: params.categoryId } : {}),
+        ...(selectedFilters.length > 0 ? { filters: selectedFilters.join(',') } : {}),
+    }
 
     const {
         data: products,
@@ -15,14 +21,20 @@ const Product = () => {
         isSuccess,
         isError,
         error
-    } = useGetProductsQuery(params.categoryId !== ALL_CATEGORIES && { categoryId: params.categoryId });
+    } = useGetProductsQuery(queryArg);
 
     let content;
     if (isLoading) {
         content = <p>Cargando...</p>
     } else if (isSuccess) {
         const { ids, entities } = products
-        content = ids?.map((id) => (
+        content = ids.length === 0 ? (
+            <p className="text-sm text-gray-500">
+                {selectedFilters.length > 0
+                    ? 'No hay productos que coincidan con los filtros seleccionados.'
+                    : 'No hay productos disponibles en esta categoría.'}
+            </p>
+        ) : ids?.map((id) => (
             <Link href={`/pdp/${id}`} key={id}>
                 <div className="group relative">
                     <div className="aspect-h-1 aspect-w-1 w-full overflow-hidden rounded-md bg-gray-200 lg:aspect-none group-hover:opacity-75 lg:h-80">
@@ -49,7 +61,9 @@ const Product = () => {
             </Link>
         ))
     } else if (isError) {
-        content = <p>{error.error}</p>
+        content = <p className="text-sm text-red-600">
+            {error?.data?.message ?? error?.error ?? 'No se pudieron cargar los productos.'}
+        </p>
     }
 
 

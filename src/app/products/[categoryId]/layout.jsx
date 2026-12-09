@@ -7,15 +7,29 @@ import { ChevronDownIcon, FunnelIcon, MinusIcon, PlusIcon, Squares2X2Icon } from
 import ProductMobileFilter from '@/components/product/ProductMobileFilter';
 import ProductSortGrid from '@/components/product/ProductSortGrid';
 import ProductFilter from '@/components/product/ProductFilter';
+import { useGetFiltersQuery } from '@/redux/feature/filter/filterApiSlice';
+import useCatalogFilters from '@/hooks/useCatalogFilters';
 
 export default function Example({ children }) {
     const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false)
+    const { selectedFilters, toggleFilter, clearFilters } = useCatalogFilters()
+    const { data: filters = [], isLoading, isError, error } = useGetFiltersQuery()
+    const filterProps = {
+        filters,
+        selectedFilters,
+        onToggle: toggleFilter,
+        onClear: clearFilters,
+        isLoading,
+        isError,
+        error,
+    }
 
     return (
         <div className="bg-white">
             <div>
                 {/* Mobile filter dialog */}
                 <ProductMobileFilter
+                    {...filterProps}
                     mobileFiltersOpen={mobileFiltersOpen}
                     setMobileFiltersOpen={setMobileFiltersOpen} />
 
@@ -44,7 +58,7 @@ export default function Example({ children }) {
 
                         <div className="grid grid-cols-1 gap-x-8 gap-y-10 lg:grid-cols-4">
                             {/* Filters */}
-                            <ProductFilter />
+                            <ProductFilter {...filterProps} />
 
                             {/* Product grid */}
                             <div className="lg:col-span-3">{children}</div>
