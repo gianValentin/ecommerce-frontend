@@ -9,10 +9,12 @@ import ProductSortGrid from '@/components/product/ProductSortGrid';
 import ProductFilter from '@/components/product/ProductFilter';
 import { useGetFiltersQuery } from '@/redux/feature/filter/filterApiSlice';
 import useCatalogFilters from '@/hooks/useCatalogFilters';
+import useCatalogSort from '@/hooks/useCatalogSort';
 
 export default function Example({ children }) {
     const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false)
     const { selectedFilters, toggleFilter, clearFilters } = useCatalogFilters()
+    const { sort, setSort } = useCatalogSort()
     const { data: filters = [], isLoading, isError, error } = useGetFiltersQuery()
     const filterProps = {
         filters,
@@ -39,7 +41,7 @@ export default function Example({ children }) {
 
                         <div className="flex items-center">
                             {/* Sort */}
-                            <ProductSortGrid />
+                            <ProductSortGrid value={sort} onChange={setSort} />
                             <button
                                 type="button"
                                 className="-m-2 ml-4 p-2 text-gray-400 hover:text-gray-500 sm:ml-6 lg:hidden"

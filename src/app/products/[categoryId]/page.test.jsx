@@ -2,6 +2,7 @@ import { render, screen } from '@testing-library/react';
 import Product from './page';
 import { useGetProductsQuery } from '@/redux/feature/product/productApiSlice';
 import useCatalogFilters from '@/hooks/useCatalogFilters';
+import useCatalogSort from '@/hooks/useCatalogSort';
 
 let mockParams = { categoryId: '7' };
 
@@ -25,6 +26,11 @@ jest.mock('@/hooks/useCatalogFilters', () => ({
   default: jest.fn(),
 }));
 
+jest.mock('@/hooks/useCatalogSort', () => ({
+  __esModule: true,
+  default: jest.fn(),
+}));
+
 jest.mock('@/redux/feature/product/productApiSlice', () => ({
   useGetProductsQuery: jest.fn(),
 }));
@@ -33,6 +39,7 @@ describe('product catalog page', () => {
   beforeEach(() => {
     mockParams = { categoryId: '7' };
     useCatalogFilters.mockReturnValue({ selectedFilters: [] });
+    useCatalogSort.mockReturnValue({ sort: 'newest' });
     useGetProductsQuery.mockReturnValue({
       data: { ids: [], entities: {} },
       isLoading: false,
@@ -56,6 +63,28 @@ describe('product catalog page', () => {
     expect(
       screen.getByText('No hay productos que coincidan con los filtros seleccionados.'),
     ).toBeInTheDocument();
+  });
+
+  it('sends the selected sort to the product query', () => {
+    useCatalogSort.mockReturnValue({ sort: 'price-asc' });
+
+    render(<Product />);
+
+    expect(useGetProductsQuery).toHaveBeenCalledWith({
+      categoryId: '7',
+      sort: 'price-asc',
+    });
+  });
+
+  it('omits the sort parameter for the default newest order', () => {
+    useCatalogFilters.mockReturnValue({ selectedFilters: ['color:negro'] });
+
+    render(<Product />);
+
+    expect(useGetProductsQuery).toHaveBeenCalledWith({
+      categoryId: '7',
+      filters: 'color:negro',
+    });
   });
 
   it('omits the category parameter when all categories are selected', () => {

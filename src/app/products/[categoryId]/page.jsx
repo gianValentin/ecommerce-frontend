@@ -6,13 +6,16 @@ import Link from "next/link";
 import { useParams } from "next/navigation";
 import StockAvailability from "@/components/product/StockAvailability";
 import useCatalogFilters from "@/hooks/useCatalogFilters";
+import useCatalogSort from "@/hooks/useCatalogSort";
 
 const Product = () => {
     const params = useParams()
     const { selectedFilters } = useCatalogFilters()
+    const { sort } = useCatalogSort()
     const queryArg = {
         ...(params.categoryId !== ALL_CATEGORIES ? { categoryId: params.categoryId } : {}),
         ...(selectedFilters.length > 0 ? { filters: selectedFilters.join(',') } : {}),
+        ...(sort !== 'newest' ? { sort } : {}),
     }
 
     const {
