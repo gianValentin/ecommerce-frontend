@@ -1,12 +1,14 @@
-"use client";
-import CategoryNavigation from './CategoryNavigation';
+'use client';
 
-const ProductFilter = () => {
-    return (
-        <div className="hidden lg:block">
-            <CategoryNavigation />
-        </div>
-    );
-}
+import ProductFilters from './ProductFilters';
 
-export default ProductFilter
+const ProductFilter = () => (
+  <aside aria-label="Filtros" className="hidden lg:block">
+    <h2 className="text-sm font-semibold text-gray-900">Filtros</h2>
+    <div className="mt-6">
+      <ProductFilters />
+    </div>
+  </aside>
+);
+
+export default ProductFilter;

@@ -24,10 +24,20 @@ jest.mock('next/navigation', () => ({
   useRouter: jest.fn(),
 }))
 
+jest.mock('@/components/category/CategoryDropdown', () => ({
+  __esModule: true,
+  default: () => require('react').createElement('div', { 'data-testid': 'category-dropdown' }),
+}))
+
+jest.mock('@/components/category/CategoryAccordion', () => ({
+  __esModule: true,
+  default: () => require('react').createElement('div', { 'data-testid': 'category-accordion' }),
+}))
+
 jest.mock('@headlessui/react', () => {
   const React = require('react')
   const Disclosure = ({ as: Element = 'div', children, ...props }) =>
-    React.createElement(Element, props, typeof children === 'function' ? children({ open: false }) : children)
+    React.createElement(Element, props, typeof children === 'function' ? children({ open: false, close: () => {} }) : children)
   Disclosure.Button = ({ as: Element = 'button', children, ...props }) =>
     React.createElement(Element, props, children)
   Disclosure.Button.displayName = 'MockDisclosureButton'

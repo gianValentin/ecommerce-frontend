@@ -231,14 +231,14 @@ describe('product detail cart flow', () => {
     const reviews = screen.getByTestId('product-reviews')
     const description = screen.getByTestId('product-description')
 
-    expect(gallery.compareDocumentPosition(price) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+    expect(gallery.compareDocumentPosition(productName) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+    expect(productName.compareDocumentPosition(favoriteButton) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+    expect(favoriteButton.compareDocumentPosition(price) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
     expect(price.compareDocumentPosition(snapshot) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
     expect(snapshot.compareDocumentPosition(addButton) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
-    expect(addButton.compareDocumentPosition(productName) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
-    expect(productName.compareDocumentPosition(favoriteButton) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+    expect(addButton.compareDocumentPosition(description) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+    expect(description.compareDocumentPosition(reviews) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
     expect(reviews).toHaveAttribute('data-product-id', 'product-1')
-    expect(favoriteButton.compareDocumentPosition(reviews) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
-    expect(reviews.compareDocumentPosition(description) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
   })
 
   it('asks the user to sign in before saving a favorite', async () => {
