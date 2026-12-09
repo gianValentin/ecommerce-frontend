@@ -44,7 +44,7 @@ describe('useCatalogSort', () => {
     const params = new URLSearchParams(mockReplace.mock.calls[0][0].split('?')[1]);
     expect(params.get('sort')).toBe('price-asc');
     expect(params.get('filters')).toBe('color:negro');
-    expect(params.get('page')).toBe('2');
+    expect(params.has('page')).toBe(false);
     expect(mockReplace.mock.calls[0][1]).toEqual({ scroll: false });
   });
 

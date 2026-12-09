@@ -18,6 +18,23 @@ export const productsApiSlice = apiSlice.injectEndpoints({
                 ...(result ? result?.ids.map(id => ({ type: 'Product', id })) : [])
             ]
         }),
+        getProductsPage: builder.query({
+            query: ({ categoryId, filters, sort, page, size }) => ({
+                url: '/product/pageable',
+                params: {
+                    ...(categoryId != null ? { categoryId } : {}),
+                    ...(filters ? { filters } : {}),
+                    ...(sort ? { sort } : {}),
+                    page,
+                    size,
+                }
+            }),
+            keepPreviousData: true,
+            providesTags: (result) => [
+                { type: 'Product', id: 'LIST' },
+                ...(result?.content?.map(product => ({ type: 'Product', id: product.id })) ?? [])
+            ]
+        }),
         getSingleProduct: builder.query({
             query: productId => `/product/${productId}`,
             providesTags: (result, error, productId) => [
@@ -47,6 +64,7 @@ export const productsApiSlice = apiSlice.injectEndpoints({
 
 export const {
     useGetProductsQuery,
+    useGetProductsPageQuery,
     useLazyGetProductsQuery,
     useGetSingleProductQuery,
     useGetProductReviewsQuery,

@@ -67,6 +67,18 @@ describe('useCatalogFilters', () => {
     expect(mockReplace.mock.calls[0][0]).toBe('/products/7');
   });
 
+  it('removes the page parameter when the filters change', () => {
+    mockSearchParams = new URLSearchParams('page=3&sort=price-asc');
+
+    const { result } = renderHook(() => useCatalogFilters());
+    act(() => result.current.toggleFilter('color:negro'));
+
+    const params = new URLSearchParams(mockReplace.mock.calls[0][0].split('?')[1]);
+    expect(params.has('page')).toBe(false);
+    expect(params.get('sort')).toBe('price-asc');
+    expect(params.get('filters')).toBe('color:negro');
+  });
+
   it('clears all filters while preserving other parameters', () => {
     mockSearchParams = new URLSearchParams('filters=color:negro&sort=price');
 

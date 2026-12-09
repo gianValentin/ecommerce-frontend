@@ -31,6 +31,39 @@ import './productApiSlice'
 describe('product review API contracts', () => {
   const endpoints = () => getEndpointDefinitions()
 
+  it('loads paginated products with the readable sort and zero-based page', () => {
+    expect(
+      endpoints().getProductsPage.query({
+        categoryId: 7,
+        filters: 'color:negro',
+        sort: 'price-asc',
+        page: 1,
+        size: 24,
+      }),
+    ).toEqual({
+      url: '/product/pageable',
+      params: {
+        categoryId: 7,
+        filters: 'color:negro',
+        sort: 'price-asc',
+        page: 1,
+        size: 24,
+      },
+    });
+  });
+
+  it('provides product tags from the page content', () => {
+    expect(
+      endpoints().getProductsPage.providesTags({
+        content: [{ id: 7 }, { id: 8 }],
+      }),
+    ).toEqual([
+      { type: 'Product', id: 'LIST' },
+      { type: 'Product', id: 7 },
+      { type: 'Product', id: 8 },
+    ]);
+  });
+
   it('loads public reviews for a product', () => {
     expect(endpoints().getProductReviews.query(7)).toBe('/product/7/reviews')
   })

@@ -27,6 +27,7 @@ export default function useCatalogSort() {
     (nextSort) => {
       const normalizedSort = parseCatalogSort(nextSort);
       const params = new URLSearchParams(searchParams.toString());
+      params.delete('page');
 
       if (normalizedSort === DEFAULT_SORT) {
         params.delete(SORT_QUERY_PARAM);

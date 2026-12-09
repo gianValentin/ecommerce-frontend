@@ -31,6 +31,7 @@ export default function useCatalogFilters() {
   const updateFilters = useCallback(
     (nextFilters) => {
       const params = new URLSearchParams(searchParams.toString());
+      params.delete('page');
       if (nextFilters.length > 0) {
         params.set(FILTERS_QUERY_PARAM, nextFilters.join(','));
       } else {
