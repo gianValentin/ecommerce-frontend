@@ -1,5 +1,6 @@
 "use client";
 import Carousel from '@/components/Carousel';
+import BannerCarousel from '@/components/home/BannerCarousel';
 import Promotion from '@/components/Promotion';
 import { useGetCategoriesQuery } from '@/redux/feature/category/categoryApiSlice';
 import { selectAllProducts, useGetProductsQuery, useLazyGetProductsQuery } from '@/redux/feature/product/productApiSlice';
@@ -28,6 +29,7 @@ export default function Home(data) {
   return (
     <>
       <Promotion />
+      <BannerCarousel />
       {contentCarousels}
     </>
   )
