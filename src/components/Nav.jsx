@@ -91,8 +91,8 @@ function Nav() {
         <Disclosure as="nav" className="bg-ink-900">
             {({ open, close }) => (
                 <>
-                    <div className="mx-auto max-w-7xl px-2 sm:px-6 lg:px-8">
-                        <div className="relative flex h-16 items-center justify-between">
+                    <div className="w-full px-4 sm:px-6 lg:px-8">
+                        <div className="relative flex h-16 items-center justify-between xl:grid xl:grid-cols-[minmax(0,1fr)_50rem_minmax(0,1fr)]">
                             <div className="absolute inset-y-0 left-0 flex items-center sm:hidden">
                                 {/* Mobile menu button*/}
                                 <Disclosure.Button className="relative inline-flex items-center justify-center rounded-md p-2 text-sand-300 hover:bg-ink-800 hover:text-white focus:outline-none focus:ring-2 focus:ring-inset focus:ring-white">
@@ -105,7 +105,7 @@ function Nav() {
                                     )}
                                 </Disclosure.Button>
                             </div>
-                            <div className="flex flex-1 items-center justify-center sm:items-stretch sm:justify-start">
+                            <div className="flex min-w-0 flex-1 items-center justify-center sm:items-stretch sm:justify-start xl:justify-self-start">
                                 <div className="flex flex-shrink-0 items-center">
                                     <Link href={'/'}>
                                         <Image
@@ -136,14 +136,16 @@ function Nav() {
                                         ) : (
                                             <Bars3Icon className="h-5 w-5" aria-hidden="true" />
                                         )}
-                                        Catálogo
+                                        <span className="hidden sm:inline xl:hidden 2xl:inline">
+                                            Catálogo
+                                        </span>
                                     </button>
                                 </div>
-                                <div className="hidden lg:ml-6 lg:block lg:w-72 xl:w-80">
-                                    <ProductSearch instanceId="desktop" />
-                                </div>
                             </div>
-                            <div className="absolute inset-y-0 right-0 flex items-center pr-2 sm:static sm:inset-auto sm:ml-6 sm:pr-0">
+                            <div className="hidden xl:block xl:w-full xl:justify-self-center">
+                                <ProductSearch instanceId="desktop" />
+                            </div>
+                            <div className="absolute inset-y-0 right-0 flex items-center pr-2 sm:static sm:inset-auto sm:ml-6 sm:pr-0 xl:justify-self-end">
                                 {/* Button Cart */}
                                 <button
                                     type="button"
@@ -181,7 +183,7 @@ function Nav() {
                             </div>
                         </div>
 
-                        <div className="pb-3 lg:hidden">
+                        <div className="pb-3 xl:hidden">
                             <ProductSearch instanceId="mobile" />
                         </div>
                     </div>
