@@ -24,7 +24,7 @@ function RatingStars({ rating, label }) {
         <StarIcon
           key={star}
           aria-hidden="true"
-          className={`h-4 w-4 ${star <= rating ? 'text-amber-400' : 'text-gray-200'}`}
+          className={`h-4 w-4 ${star <= rating ? 'text-amber-400' : 'text-ink-300'}`}
         />
       ))}
     </span>
@@ -71,28 +71,28 @@ export default function Reviews({ product }) {
   return (
     <section aria-label="Opiniones y envío de valoración" className="mt-6">
       <div id="product-reviews" className="mt-6 space-y-5">
-        <h2 className="text-base font-semibold text-gray-900">Opiniones de clientes</h2>
-        {isLoading && <p role="status" className="text-sm text-gray-500">Cargando valoraciones…</p>}
+        <h2 className="text-base font-semibold text-ink-900">Opiniones de clientes</h2>
+        {isLoading && <p role="status" className="text-sm text-ink-500">Cargando valoraciones…</p>}
         {isError && <p role="alert" className="text-sm text-red-600">No se pudieron cargar las valoraciones.</p>}
         {!isLoading && !isError && reviews.length === 0 && (
-          <p className="text-sm text-gray-500">Este producto todavía no tiene valoraciones.</p>
+          <p className="text-sm text-ink-500">Este producto todavía no tiene valoraciones.</p>
         )}
         {reviews.length > 0 && (
-          <ul className="divide-y divide-gray-200">
+          <ul className="divide-y divide-sand-200">
             {reviews.map((item) => {
               const date = formatReviewDate(item.createAt)
               return (
                 <li key={item.id} className="py-4">
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <p className="font-medium text-gray-900">{item.username}</p>
+                    <p className="font-medium text-ink-900">{item.username}</p>
                     {date && (
-                      <time dateTime={item.createAt} className="text-xs text-gray-500">
+                      <time dateTime={item.createAt} className="text-xs text-ink-500">
                         {date}
                       </time>
                     )}
                   </div>
                   <RatingStars rating={item.rating} label={`${item.rating} de 5 estrellas`} />
-                  <p className="mt-2 whitespace-pre-wrap text-sm leading-6 text-gray-700">{item.review}</p>
+                  <p className="mt-2 whitespace-pre-wrap text-sm leading-6 text-ink-700">{item.review}</p>
                 </li>
               )
             })}
@@ -101,21 +101,21 @@ export default function Reviews({ product }) {
       </div>
 
       {!userSession ? (
-        <div className="mt-6 border-t border-gray-200 pt-5">
-          <p className="text-sm text-gray-600">Inicia sesión como cliente para valorar este producto.</p>
+        <div className="mt-6 border-t border-sand-200 pt-5">
+          <p className="text-sm text-ink-600">Inicia sesión como cliente para valorar este producto.</p>
           <button
             type="button"
             onClick={() => dispatch(setModalAuthStatus(OPEN_LOGIN))}
-            className="mt-2 text-sm font-medium text-indigo-600 hover:text-indigo-500"
+            className="mt-2 text-sm font-medium text-clay-700 hover:text-clay-600"
           >
             Iniciar sesión
           </button>
         </div>
       ) : role === 'USER' ? (
-        <form onSubmit={onSubmitReview} className="mt-6 space-y-4 border-t border-gray-200 pt-5">
-          <h2 className="font-semibold text-gray-900">Deja tu valoración</h2>
+        <form onSubmit={onSubmitReview} className="mt-6 space-y-4 border-t border-sand-200 pt-5">
+          <h2 className="font-semibold text-ink-900">Deja tu valoración</h2>
           <fieldset>
-            <legend className="mb-2 text-sm font-medium text-gray-700">Clasificación</legend>
+            <legend className="mb-2 text-sm font-medium text-ink-700">Clasificación</legend>
             <div role="radiogroup" aria-label="Clasificación" className="flex items-center gap-1">
               {[1, 2, 3, 4, 5].map((value) => (
                 <button
@@ -125,18 +125,18 @@ export default function Reviews({ product }) {
                   aria-label={`${value} ${value === 1 ? 'estrella' : 'estrellas'}`}
                   aria-checked={rating === value}
                   onClick={() => setRating(value)}
-                  className="rounded p-1 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                  className="rounded p-1 focus:outline-none focus:ring-2 focus:ring-clay-500"
                 >
                   <StarIcon
                     aria-hidden="true"
-                    className={`h-6 w-6 ${value <= rating ? 'text-amber-400' : 'text-gray-300'}`}
+                    className={`h-6 w-6 ${value <= rating ? 'text-amber-400' : 'text-ink-300'}`}
                   />
                 </button>
               ))}
             </div>
           </fieldset>
           <div>
-            <label htmlFor="product-review" className="mb-1 block text-sm font-medium text-gray-700">
+            <label htmlFor="product-review" className="mb-1 block text-sm font-medium text-ink-700">
               Reseña
             </label>
             <textarea
@@ -146,13 +146,13 @@ export default function Reviews({ product }) {
               required
               maxLength={2000}
               rows={4}
-              className="block w-full rounded-md border border-gray-300 px-3 py-2 text-sm shadow-sm focus:border-indigo-500 focus:outline-none focus:ring-1 focus:ring-indigo-500"
+              className="block w-full rounded-md border border-sand-300 px-3 py-2 text-sm shadow-sm focus:border-clay-500 focus:outline-none focus:ring-1 focus:ring-clay-500"
             />
           </div>
           <button
             type="submit"
             disabled={isSubmitting || !reviewText.trim()}
-            className="rounded-md bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-700 disabled:cursor-not-allowed disabled:opacity-50"
+            className="rounded-md bg-clay-600 px-4 py-2 text-sm font-semibold text-white hover:bg-clay-700 disabled:cursor-not-allowed disabled:opacity-50"
           >
             {isSubmitting ? 'Enviando…' : 'Enviar valoración'}
           </button>
@@ -160,7 +160,7 @@ export default function Reviews({ product }) {
           {errorMessage && <p role="alert" className="text-sm text-red-600">{errorMessage}</p>}
         </form>
       ) : (
-        <p className="mt-6 border-t border-gray-200 pt-5 text-sm text-gray-500">
+        <p className="mt-6 border-t border-sand-200 pt-5 text-sm text-ink-500">
           Solo los clientes con rol USER pueden valorar productos.
         </p>
       )}

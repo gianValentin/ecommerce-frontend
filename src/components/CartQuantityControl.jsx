@@ -19,11 +19,11 @@ export default function CartQuantityControl({
         aria-label={`Disminuir cantidad de ${productName}`}
         disabled={decrementDisabled}
         onClick={() => onChange(amount - 1)}
-        className="inline-flex h-8 w-8 items-center justify-center rounded border border-gray-300 text-gray-700 hover:bg-gray-100 disabled:cursor-not-allowed disabled:opacity-50"
+        className="inline-flex h-8 w-8 items-center justify-center rounded border border-sand-300 text-ink-700 hover:bg-sand-100 disabled:cursor-not-allowed disabled:opacity-50"
       >
         <span aria-hidden="true">−</span>
       </button>
-      <span className="min-w-20 text-center text-sm text-gray-600" aria-live="polite">
+      <span className="min-w-20 text-center text-sm text-ink-600" aria-live="polite">
         {label}: {amount}
       </span>
       <button
@@ -31,7 +31,7 @@ export default function CartQuantityControl({
         aria-label={`Aumentar cantidad de ${productName}`}
         disabled={incrementDisabled}
         onClick={() => onChange(amount + 1)}
-        className="inline-flex h-8 w-8 items-center justify-center rounded border border-gray-300 text-gray-700 hover:bg-gray-100 disabled:cursor-not-allowed disabled:opacity-50"
+        className="inline-flex h-8 w-8 items-center justify-center rounded border border-sand-300 text-ink-700 hover:bg-sand-100 disabled:cursor-not-allowed disabled:opacity-50"
       >
         <span aria-hidden="true">+</span>
       </button>

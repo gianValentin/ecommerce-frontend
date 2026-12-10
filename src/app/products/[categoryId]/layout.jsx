@@ -29,7 +29,7 @@ export default function Example({ children }) {
     }
 
     return (
-        <div className="bg-white">
+        <div className="bg-sand-50">
             <div>
                 {/* Mobile filter dialog */}
                 <ProductMobileFilter
@@ -38,16 +38,16 @@ export default function Example({ children }) {
                     setMobileFiltersOpen={setMobileFiltersOpen} />
 
                 <main className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-                    <div className="flex items-baseline justify-between border-b border-gray-200 pb-6 pt-24">
+                    <div className="flex items-baseline justify-between border-b border-sand-200 pb-6 pt-24">
                         <div className="min-w-0">
-                            <h1 className="text-4xl font-bold tracking-tight text-gray-900">
+                            <h1 className="text-4xl font-bold tracking-tight text-ink-900">
                                 {query ? `Resultados para “${query}”` : 'Lista de Productos'}
                             </h1>
                             {query && (
                                 <button
                                     type="button"
                                     onClick={clearSearch}
-                                    className="mt-2 text-sm font-medium text-indigo-600 hover:text-indigo-800"
+                                    className="mt-2 text-sm font-medium text-clay-700 hover:text-clay-800"
                                 >
                                     Limpiar búsqueda
                                 </button>
@@ -59,7 +59,7 @@ export default function Example({ children }) {
                             <ProductSortGrid value={sort} onChange={setSort} />
                             <button
                                 type="button"
-                                className="-m-2 ml-4 p-2 text-gray-400 hover:text-gray-500 sm:ml-6 lg:hidden"
+                                className="-m-2 ml-4 p-2 text-ink-400 hover:text-ink-500 sm:ml-6 lg:hidden"
                                 onClick={() => setMobileFiltersOpen(true)}
                             >
                                 <span className="sr-only">Filters</span>

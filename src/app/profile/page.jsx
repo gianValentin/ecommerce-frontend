@@ -34,14 +34,14 @@ function getDefaultAddress(user) {
 function AddressCard({ address }) {
   if (!address) {
     return (
-      <p className="mt-4 text-sm text-gray-500">
+      <p className="mt-4 text-sm text-ink-500">
         No hay una dirección predeterminada disponible en tu perfil.
       </p>
     );
   }
 
   if (typeof address === 'string') {
-    return <p className="mt-4 text-sm leading-6 text-gray-700">{address}</p>;
+    return <p className="mt-4 text-sm leading-6 text-ink-700">{address}</p>;
   }
 
   const addressLines = [
@@ -56,11 +56,11 @@ function AddressCard({ address }) {
   ].filter(Boolean);
 
   return addressLines.length > 0 ? (
-    <address className="mt-4 space-y-1 text-sm not-italic leading-6 text-gray-700">
+    <address className="mt-4 space-y-1 text-sm not-italic leading-6 text-ink-700">
       {addressLines.map((line, index) => <p key={`${line}-${index}`}>{line}</p>)}
     </address>
   ) : (
-    <p className="mt-4 text-sm text-gray-500">
+    <p className="mt-4 text-sm text-ink-500">
       No hay una dirección predeterminada disponible en tu perfil.
     </p>
   );
@@ -69,7 +69,7 @@ function AddressCard({ address }) {
 function Field({ id, label, type = 'text', value, onChange, autoComplete }) {
   return (
     <div>
-      <label htmlFor={id} className="block text-sm font-medium text-gray-700">
+      <label htmlFor={id} className="block text-sm font-medium text-ink-700">
         {label}
       </label>
       <input
@@ -80,7 +80,7 @@ function Field({ id, label, type = 'text', value, onChange, autoComplete }) {
         onChange={onChange}
         autoComplete={autoComplete}
         required
-        className="mt-1 block w-full rounded-md border border-gray-300 px-3 py-2 text-sm shadow-sm focus:border-indigo-500 focus:outline-none focus:ring-1 focus:ring-indigo-500"
+        className="mt-1 block w-full rounded-md border border-sand-300 px-3 py-2 text-sm shadow-sm focus:border-clay-500 focus:outline-none focus:ring-1 focus:ring-clay-500"
       />
     </div>
   );
@@ -146,11 +146,11 @@ export default function ProfilePage() {
   if (!userSession) {
     return (
       <main className="mx-auto max-w-3xl px-4 py-16 text-center sm:px-6 lg:px-8">
-        <h1 className="text-2xl font-bold text-gray-900">Inicia sesión para ver tu perfil</h1>
+        <h1 className="text-2xl font-bold text-ink-900">Inicia sesión para ver tu perfil</h1>
         <button
           type="button"
           onClick={() => dispatch(setModalAuthStatus(OPEN_LOGIN))}
-          className="mt-6 rounded-md bg-indigo-600 px-5 py-3 text-sm font-semibold text-white hover:bg-indigo-700"
+          className="mt-6 rounded-md bg-clay-600 px-5 py-3 text-sm font-semibold text-white hover:bg-clay-700"
         >
           Iniciar sesión
         </button>
@@ -159,11 +159,11 @@ export default function ProfilePage() {
   }
 
   return (
-    <main className="bg-white">
+    <main className="bg-sand-50">
       <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
-        <div className="border-b border-gray-200 pb-6">
-          <p className="text-sm font-medium text-indigo-600">Cuenta</p>
-          <h1 className="mt-2 text-3xl font-bold tracking-tight text-gray-900">Mi perfil</h1>
+        <div className="border-b border-sand-200 pb-6">
+          <p className="text-sm font-medium text-clay-700">Cuenta</p>
+          <h1 className="mt-2 text-3xl font-bold tracking-tight text-ink-900">Mi perfil</h1>
         </div>
 
         <div className="mt-8 grid gap-8 lg:grid-cols-[240px_minmax(0,1fr)]">
@@ -177,8 +177,8 @@ export default function ProfilePage() {
                   aria-current={activeSection === item.id ? 'page' : undefined}
                   className={`block w-full rounded-md px-3 py-2 text-left text-sm font-medium ${
                     activeSection === item.id
-                      ? 'bg-indigo-50 text-indigo-700'
-                      : 'text-gray-600 hover:bg-gray-50 hover:text-gray-900'
+                      ? 'bg-clay-50 text-clay-700'
+                      : 'text-ink-600 hover:bg-sand-100 hover:text-ink-900'
                   }`}
                 >
                   {item.label}
@@ -197,10 +197,10 @@ export default function ProfilePage() {
           <div className="min-w-0 space-y-8">
             {activeSection === 'profile' && (
               <>
-                <section className="rounded-lg border border-gray-200 p-5 sm:p-7">
-                  <div className="border-b border-gray-200 pb-5">
-                    <h2 className="text-lg font-semibold text-gray-900">Datos personales</h2>
-                    <p className="mt-1 text-sm text-gray-500">Actualiza la información de tu cuenta.</p>
+                <section className="rounded-lg border border-sand-200 p-5 sm:p-7">
+                  <div className="border-b border-sand-200 pb-5">
+                    <h2 className="text-lg font-semibold text-ink-900">Datos personales</h2>
+                    <p className="mt-1 text-sm text-ink-500">Actualiza la información de tu cuenta.</p>
                   </div>
                   <form onSubmit={onProfileSubmit} className="mt-6 space-y-5">
                     <div className="grid gap-5 sm:grid-cols-2">
@@ -229,7 +229,7 @@ export default function ProfilePage() {
                     />
                     <button
                       type="submit"
-                      className="rounded-md bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-700"
+                      className="rounded-md bg-clay-600 px-4 py-2 text-sm font-semibold text-white hover:bg-clay-700"
                     >
                       Guardar cambios
                     </button>
@@ -237,10 +237,10 @@ export default function ProfilePage() {
                   </form>
                 </section>
 
-                <section className="rounded-lg border border-gray-200 p-5 sm:p-7">
-                  <div className="border-b border-gray-200 pb-5">
-                    <h2 className="text-lg font-semibold text-gray-900">Cambiar contraseña</h2>
-                    <p className="mt-1 text-sm text-gray-500">Usa una contraseña segura que no utilices en otros sitios.</p>
+                <section className="rounded-lg border border-sand-200 p-5 sm:p-7">
+                  <div className="border-b border-sand-200 pb-5">
+                    <h2 className="text-lg font-semibold text-ink-900">Cambiar contraseña</h2>
+                    <p className="mt-1 text-sm text-ink-500">Usa una contraseña segura que no utilices en otros sitios.</p>
                   </div>
                   <form onSubmit={onPasswordSubmit} className="mt-6 space-y-5">
                     <Field
@@ -271,7 +271,7 @@ export default function ProfilePage() {
                     </div>
                     <button
                       type="submit"
-                      className="rounded-md bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-700"
+                      className="rounded-md bg-clay-600 px-4 py-2 text-sm font-semibold text-white hover:bg-clay-700"
                     >
                       Actualizar contraseña
                     </button>
@@ -279,16 +279,16 @@ export default function ProfilePage() {
                   </form>
                 </section>
 
-                <section className="rounded-lg border border-gray-200 p-5 sm:p-7">
+                <section className="rounded-lg border border-sand-200 p-5 sm:p-7">
                   <div className="flex flex-wrap items-start justify-between gap-3">
                     <div>
-                      <h2 className="text-lg font-semibold text-gray-900">Dirección predeterminada</h2>
-                      <p className="mt-1 text-sm text-gray-500">Dirección asociada a tu cuenta.</p>
+                      <h2 className="text-lg font-semibold text-ink-900">Dirección predeterminada</h2>
+                      <p className="mt-1 text-sm text-ink-500">Dirección asociada a tu cuenta.</p>
                     </div>
                     <button
                       type="button"
                       onClick={() => setActiveSection('addresses')}
-                      className="text-sm font-medium text-indigo-600 hover:text-indigo-500"
+                      className="text-sm font-medium text-clay-700 hover:text-clay-600"
                     >
                       Ver direcciones
                     </button>
@@ -311,9 +311,9 @@ export default function ProfilePage() {
             {activeSection === 'favorites' && <FavoriteProducts />}
 
             {activeSection === 'preferences' && (
-              <section className="rounded-lg border border-gray-200 p-5 sm:p-7">
-                <h2 className="text-lg font-semibold text-gray-900">Preferencias</h2>
-                <p className="mt-2 text-sm text-gray-500">Tus preferencias de cuenta aparecerán aquí.</p>
+              <section className="rounded-lg border border-sand-200 p-5 sm:p-7">
+                <h2 className="text-lg font-semibold text-ink-900">Preferencias</h2>
+                <p className="mt-2 text-sm text-ink-500">Tus preferencias de cuenta aparecerán aquí.</p>
               </section>
             )}
           </div>

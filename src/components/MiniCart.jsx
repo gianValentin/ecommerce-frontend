@@ -51,7 +51,7 @@ export default function MiniCart({ }) {
     valid && entries.map((entrie) => (
       <li key={entrie.id} className="flex py-6">
         {/* Image */}
-        <div className="h-24 w-24 flex-shrink-0 overflow-hidden rounded-md border border-gray-200">
+        <div className="h-24 w-24 flex-shrink-0 overflow-hidden rounded-md border border-sand-200">
           <Image
             src={entrie.product?.images[0]?.url ?? ''}
             alt={entrie.product?.images[0]?.name ?? 'product'}
@@ -64,19 +64,19 @@ export default function MiniCart({ }) {
         <div className="ml-4 flex flex-1 flex-col">
           {/* Features */}
           <div>
-            <div className="flex justify-between text-base font-medium text-gray-900">
+            <div className="flex justify-between text-base font-medium text-ink-900">
               <h3>
                 <a href={`#`}>{entrie.product.name}</a>
               </h3>
               <p className="ml-4">{`S/. ${entrie?.total ?? '00.00'}`}</p>
             </div>
-            <p className="mt-1 text-sm text-gray-500">
+            <p className="mt-1 text-sm text-ink-500">
               {(entrie.variantColorSnapshot ?? entrie.product?.variantColor)
                 ? `Color: ${entrie.variantColorSnapshot ?? entrie.product.variantColor}`
                 : 'Unico'}
             </p>
             {(entrie.variantSizeSnapshot ?? entrie.product?.variantSize) && (
-              <p className="mt-1 text-sm text-gray-500">
+              <p className="mt-1 text-sm text-ink-500">
                 Talla: {entrie.variantSizeSnapshot ?? entrie.product.variantSize}
               </p>
             )}
@@ -107,7 +107,7 @@ export default function MiniCart({ }) {
               <button
                 type="button"
                 disabled={isLoadingCart || quantityUpdater.hasPendingUpdate}
-                className="font-medium text-indigo-600 hover:text-indigo-500 disabled:cursor-not-allowed disabled:opacity-50"
+                className="font-medium text-clay-700 hover:text-clay-600 disabled:cursor-not-allowed disabled:opacity-50"
                 onClick={e => onRemoveEntryClick(entrie.id)}
               >
                 Remove
@@ -132,7 +132,7 @@ export default function MiniCart({ }) {
           leaveFrom="opacity-100"
           leaveTo="opacity-0"
         >
-          <div className="fixed inset-0 bg-gray-500 bg-opacity-75 transition-opacity" />
+          <div className="fixed inset-0 bg-ink-900 bg-opacity-60 transition-opacity" />
         </Transition.Child>
 
         <div className="fixed inset-0 overflow-hidden">
@@ -151,11 +151,11 @@ export default function MiniCart({ }) {
                   <div className="flex h-full flex-col overflow-y-scroll bg-white shadow-xl">
                     <div className="flex-1 overflow-y-auto px-4 py-6 sm:px-6">
                       <div className="flex items-start justify-between">
-                        <Dialog.Title className="text-lg font-medium text-gray-900">Carrito de compras</Dialog.Title>
+                        <Dialog.Title className="text-lg font-medium text-ink-900">Carrito de compras</Dialog.Title>
                         <div className="ml-3 flex h-7 items-center">
                           <button
                             type="button"
-                            className="relative -m-2 p-2 text-gray-400 hover:text-gray-500"
+                            className="relative -m-2 p-2 text-ink-400 hover:text-ink-500"
                             onClick={() => setOpen(false)}
                           >
                             <span className="absolute -inset-0.5" />
@@ -167,7 +167,7 @@ export default function MiniCart({ }) {
 
                       <div className="mt-8">
                         <div className="flow-root">
-                           <ul role="list" className="-my-6 divide-y divide-gray-200">
+                           <ul role="list" className="-my-6 divide-y divide-sand-200">
                              {listEntries(cart?.entries)}
                            </ul>
                            {quantityUpdater.error && <p role="alert" className="mt-4 text-sm text-red-600">{quantityUpdater.error}</p>}
@@ -175,27 +175,27 @@ export default function MiniCart({ }) {
                       </div>
                     </div>
 
-                    <div className="border-t border-gray-200 px-4 py-6 sm:px-6">
-                      <div className="flex justify-between text-base font-medium text-gray-900">
+                    <div className="border-t border-sand-200 px-4 py-6 sm:px-6">
+                      <div className="flex justify-between text-base font-medium text-ink-900">
                         <p>Subtotal</p>
                         <p>{`S/. ${cart?.subTotal ?? '00.00'}`}</p>
                       </div>
-                      <p className="mt-0.5 text-sm text-gray-500">Costo de envío y impuestos son calculados en el checkout.</p>
+                      <p className="mt-0.5 text-sm text-ink-500">Costo de envío y impuestos son calculados en el checkout.</p>
                       <div className="mt-6">
                         <button
                           type="button"
                           onClick={onButtonCheckoutClick}
-                          className="flex w-full items-center justify-center rounded-md border border-transparent bg-indigo-600 px-6 py-3 text-base font-medium text-white shadow-sm hover:bg-indigo-700"
+                          className="flex w-full items-center justify-center rounded-md border border-transparent bg-clay-600 px-6 py-3 text-base font-medium text-white shadow-sm hover:bg-clay-700"
                         >
                           Carro de compras
                         </button>
                       </div>
-                      <div className="mt-6 flex justify-center text-center text-sm text-gray-500">
+                      <div className="mt-6 flex justify-center text-center text-sm text-ink-500">
                         <p>
                           o {' '}
                           <button
                             type="button"
-                            className="font-medium text-indigo-600 hover:text-indigo-500"
+                            className="font-medium text-clay-700 hover:text-clay-600"
                             onClick={() => setOpen(false)}
                           >
                             Continuar comprando

@@ -15,12 +15,12 @@ export default function OrderDetailView({ orderId, onBack }) {
   } = useGetSingleOrderQuery(orderId)
 
   return (
-    <section className="rounded-lg border border-gray-200 p-5 sm:p-7">
+    <section className="rounded-lg border border-sand-200 p-5 sm:p-7">
       {onBack && (
         <button
           type="button"
           onClick={onBack}
-          className="mb-5 text-sm font-medium text-indigo-600 hover:text-indigo-500"
+          className="mb-5 text-sm font-medium text-clay-700 hover:text-clay-600"
         >
           Volver a mis pedidos
         </button>
@@ -36,11 +36,11 @@ export default function OrderDetailView({ orderId, onBack }) {
 
       {isSuccess && order && (
         <>
-          <div className="mb-6 border-b border-gray-200 pb-5">
-            <h2 className="text-xl font-semibold text-gray-900">
-              Pedido <span className="text-indigo-600">#{order.id?.substring(0, 8) ?? '—'}</span>
+          <div className="mb-6 border-b border-sand-200 pb-5">
+            <h2 className="text-xl font-semibold text-ink-900">
+              Pedido <span className="text-clay-700">#{order.id?.substring(0, 8) ?? '—'}</span>
             </h2>
-            <p className="mt-2 text-sm text-gray-600">
+            <p className="mt-2 text-sm text-ink-600">
               Fecha del pedido: {order.createAt ? new Date(order.createAt).toLocaleDateString() : 'No disponible'}
             </p>
           </div>

@@ -153,7 +153,7 @@ export default function Pdp() {
     content = <p>Cargando...</p>
   } else if (isSuccess) {
     content = (
-      <div className="bg-white">
+      <div className="bg-sand-50">
         <div className="pt-6">
 
           {/* Breadcrumb */}
@@ -167,7 +167,7 @@ export default function Pdp() {
 
               <section aria-label="Opciones de compra">
                 <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-                  <h1 className="text-2xl font-bold tracking-tight text-gray-900 sm:text-3xl">
+                  <h1 className="text-2xl font-bold tracking-tight text-ink-900 sm:text-3xl">
                     {product.name}
                   </h1>
                   <button
@@ -176,7 +176,7 @@ export default function Pdp() {
                     disabled={isLoadingFavorites || isUpdatingFavorite}
                     aria-pressed={isFavorite}
                     aria-label={isFavorite ? 'Quitar de favoritos' : 'Guardar en favoritos'}
-                    className="self-start rounded-md border border-gray-300 px-4 py-2 text-sm font-medium text-gray-700 hover:bg-gray-50 disabled:cursor-not-allowed disabled:opacity-60 sm:self-auto"
+                    className="self-start rounded-md border border-sand-300 px-4 py-2 text-sm font-medium text-ink-700 hover:bg-sand-100 disabled:cursor-not-allowed disabled:opacity-60 sm:self-auto"
                   >
                     {isUpdatingFavorite
                       ? 'Actualizando…'
@@ -235,16 +235,16 @@ export default function Pdp() {
                       rounded-md
                       border
                       border-transparent
-                      bg-indigo-600
+                      bg-clay-600
                       px-8
                       py-3
                       text-base
                       font-medium
                       text-white
-                      hover:bg-indigo-700
+                      hover:bg-clay-700
                       focus:outline-none
                       focus:ring-2
-                      focus:ring-indigo-500
+                      focus:ring-clay-500
                       focus:ring-offset-2"
                     onClick={() => onAddToCartClick((selectedProduct ?? product).code)}
                   >
@@ -255,7 +255,7 @@ export default function Pdp() {
               </section>
             </div>
 
-            <section aria-label="Información del producto" className="mt-12 border-t border-gray-200 pt-8">
+            <section aria-label="Información del producto" className="mt-12 border-t border-sand-200 pt-8">
               <div className="mt-8 ">
                 <Descriptions product={product} />
                 <Reviews product={product} />

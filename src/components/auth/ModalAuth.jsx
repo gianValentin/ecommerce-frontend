@@ -98,14 +98,14 @@ export default function ModalAuth() {
     return (
         <Layout>
             <div className="my-10 sm:mx-auto sm:w-full sm:max-w-sm">
-                <Dialog.Title as="h3" className="mb-4 text-center font-semibold leading-6 text-gray-900">
+                <Dialog.Title as="h3" className="mb-4 text-center font-semibold leading-6 text-ink-900">
                     {type === OPEN_LOGIN ? 'Iniciar Sesión' : 'Registro'}
                 </Dialog.Title>
                 <p ref={errRef} className={errMsg ? "text-center text-red-500 errmsg" : "offscreen"} aria-live="assertive">{errMsg}</p>
                 <form className="space-y-6" onSubmit={handleSubmit}>
 
                     <div>
-                        <label htmlFor="username" className="block text-sm font-medium leading-6 text-gray-900">
+                        <label htmlFor="username" className="block text-sm font-medium leading-6 text-ink-900">
                             Nombre de usuario
                         </label>
                         <div className="mt-2">
@@ -115,7 +115,7 @@ export default function ModalAuth() {
                                 type="username"
                                 autoComplete="off"
                                 required
-                                className="block w-full rounded-md border-0 py-1.5 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm sm:leading-6"
+                                className="block w-full rounded-md border-0 py-1.5 text-ink-900 shadow-sm ring-1 ring-inset ring-sand-300 placeholder:text-ink-400 focus:ring-2 focus:ring-inset focus:ring-clay-600 sm:text-sm sm:leading-6"
                                 ref={usernameRef}
                                 value={username}
                                 onChange={handleUsernameInput}
@@ -125,11 +125,11 @@ export default function ModalAuth() {
 
                     <div>
                         <div className="flex items-center justify-between">
-                            <label htmlFor="password" className="block text-sm font-medium leading-6 text-gray-900">
+                            <label htmlFor="password" className="block text-sm font-medium leading-6 text-ink-900">
                                 Contraseña
                             </label>
                             {/* <div className="text-sm">
-                                <a href="#" className="font-semibold text-indigo-600 hover:text-indigo-500">
+                                <a href="#" className="font-semibold text-clay-700 hover:text-clay-600">
                                     Forgot password?
                                 </a>
                             </div> */}
@@ -141,7 +141,7 @@ export default function ModalAuth() {
                                 type="password"
                                 autoComplete="current-password"
                                 required
-                                className="block w-full rounded-md border-0 py-1.5 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm sm:leading-6"
+                                className="block w-full rounded-md border-0 py-1.5 text-ink-900 shadow-sm ring-1 ring-inset ring-sand-300 placeholder:text-ink-400 focus:ring-2 focus:ring-inset focus:ring-clay-600 sm:text-sm sm:leading-6"
                                 value={password}
                                 onChange={handlePasswordInput}
                             />
@@ -149,7 +149,7 @@ export default function ModalAuth() {
                     </div>
 
                     {type === OPEN_REGISTER && <div>
-                        <label htmlFor="firstname" className="block text-sm font-medium leading-6 text-gray-900">
+                        <label htmlFor="firstname" className="block text-sm font-medium leading-6 text-ink-900">
                             Nombre completo
                         </label>
                         <div className="mt-2">
@@ -159,7 +159,7 @@ export default function ModalAuth() {
                                 type="firstname"
                                 autoComplete="off"
                                 required
-                                className="block w-full rounded-md border-0 py-1.5 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm sm:leading-6"
+                                className="block w-full rounded-md border-0 py-1.5 text-ink-900 shadow-sm ring-1 ring-inset ring-sand-300 placeholder:text-ink-400 focus:ring-2 focus:ring-inset focus:ring-clay-600 sm:text-sm sm:leading-6"
                                 value={firstname}
                                 onChange={handleFirstnameInput}
                             />
@@ -167,7 +167,7 @@ export default function ModalAuth() {
                     </div>}
 
                     {type === OPEN_REGISTER && <div>
-                        <label htmlFor="lastname" className="block text-sm font-medium leading-6 text-gray-900">
+                        <label htmlFor="lastname" className="block text-sm font-medium leading-6 text-ink-900">
                             Apellidos
                         </label>
                         <div className="mt-2">
@@ -177,7 +177,7 @@ export default function ModalAuth() {
                                 type="lastname"
                                 autoComplete="off"
                                 required
-                                className="block w-full rounded-md border-0 py-1.5 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm sm:leading-6"
+                                className="block w-full rounded-md border-0 py-1.5 text-ink-900 shadow-sm ring-1 ring-inset ring-sand-300 placeholder:text-ink-400 focus:ring-2 focus:ring-inset focus:ring-clay-600 sm:text-sm sm:leading-6"
                                 value={lastname}
                                 onChange={handleLastnameInput}
                             />
@@ -185,7 +185,7 @@ export default function ModalAuth() {
                     </div>}
 
                     {type === OPEN_REGISTER && <div>
-                        <label htmlFor="email" className="block text-sm font-medium leading-6 text-gray-900">
+                        <label htmlFor="email" className="block text-sm font-medium leading-6 text-ink-900">
                             Email
                         </label>
                         <div className="mt-2">
@@ -195,7 +195,7 @@ export default function ModalAuth() {
                                 type="email"
                                 autoComplete="off"
                                 required
-                                className="block w-full rounded-md border-0 py-1.5 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm sm:leading-6"
+                                className="block w-full rounded-md border-0 py-1.5 text-ink-900 shadow-sm ring-1 ring-inset ring-sand-300 placeholder:text-ink-400 focus:ring-2 focus:ring-inset focus:ring-clay-600 sm:text-sm sm:leading-6"
                                 value={email}
                                 onChange={handleEmailInput}
                             />
@@ -205,16 +205,16 @@ export default function ModalAuth() {
                     <div>
                         <button
                             type="submit"
-                            className="flex w-full justify-center rounded-md bg-indigo-600 px-3 py-1.5 text-sm font-semibold leading-6 text-white shadow-sm hover:bg-indigo-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"
+                            className="flex w-full justify-center rounded-md bg-clay-600 px-3 py-1.5 text-sm font-semibold leading-6 text-white shadow-sm hover:bg-clay-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-clay-600"
                         >
                             Ingresar
                         </button>
                     </div>
                 </form>
 
-                <p className="mt-10 text-center text-sm text-gray-500">
+                <p className="mt-10 text-center text-sm text-ink-500">
                     {type === OPEN_LOGIN ? 'no tienes cuenta? ' : 'tienes una cuenta? '}
-                    <a onClick={e => setType(type === OPEN_LOGIN ? OPEN_REGISTER : OPEN_LOGIN)} className="cursor-pointer font-semibold leading-6 text-indigo-600 hover:text-indigo-500">
+                    <a onClick={e => setType(type === OPEN_LOGIN ? OPEN_REGISTER : OPEN_LOGIN)} className="cursor-pointer font-semibold leading-6 text-clay-700 hover:text-clay-600">
                         {type === OPEN_LOGIN ? 'Registro' : 'Iniciar Sesión'}
                     </a>
                 </p>

@@ -3,31 +3,25 @@
 @tailwind utilities;
 
 :root {
-  --foreground-rgb: 0, 0, 0;
-  --background-start-rgb: 214, 219, 220;
-  --background-end-rgb: 255, 255, 255;
+  --foreground-rgb: 31, 34, 40;
+  --background-start-rgb: 245, 240, 228;
+  --background-end-rgb: 251, 248, 241;
 }
 
-/* @media (prefers-color-scheme: dark) {
-  :root {
-    --foreground-rgb: 255, 255, 255;
-    --background-start-rgb: 0, 0, 0;
-    --background-end-rgb: 0, 0, 0;
-  }
-} */
-
 body {
-  color: rgb(var(--foreground-rgb));
-  background: linear-gradient(
-      to bottom,
-      transparent,
-      rgb(var(--background-end-rgb))
-    )
-    rgb(var(--background-start-rgb));
+  @apply bg-sand-50 text-ink-900;
 
-    position: relative;
-    padding-bottom: 4em;
-    min-height: 100vh;
+  position: relative;
+  padding-bottom: 4em;
+  min-height: 100vh;
+}
+
+::selection {
+  @apply bg-clay-100 text-ink-900;
+}
+
+html {
+  accent-color: #A94728;
 }
 
 @layer base {

@@ -112,11 +112,11 @@ export default function AddressManager({ addresses = [], isLoading = false, load
   };
 
   return (
-    <section className="rounded-lg border border-gray-200 p-5 sm:p-7">
+    <section className="rounded-lg border border-sand-200 p-5 sm:p-7">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <h2 className="text-lg font-semibold text-gray-900">Direcciones</h2>
-          <p className="mt-1 text-sm text-gray-500">
+          <h2 className="text-lg font-semibold text-ink-900">Direcciones</h2>
+          <p className="mt-1 text-sm text-ink-500">
             Administra tus direcciones y elige cuál usar como predeterminada.
           </p>
         </div>
@@ -124,7 +124,7 @@ export default function AddressManager({ addresses = [], isLoading = false, load
           <button
             type="button"
             onClick={openNewAddressForm}
-            className="rounded-md bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-700"
+            className="rounded-md bg-clay-600 px-4 py-2 text-sm font-semibold text-white hover:bg-clay-700"
           >
             Agregar dirección
           </button>
@@ -136,26 +136,26 @@ export default function AddressManager({ addresses = [], isLoading = false, load
           No se pudieron cargar tus direcciones.
         </p>
       )}
-      {isLoading && <p className="mt-5 text-sm text-gray-500">Cargando direcciones…</p>}
+      {isLoading && <p className="mt-5 text-sm text-ink-500">Cargando direcciones…</p>}
       {!isLoading && !loadError && addresses.length === 0 && !formOpen && (
-        <p className="mt-5 text-sm text-gray-500">Todavía no tienes direcciones guardadas.</p>
+        <p className="mt-5 text-sm text-ink-500">Todavía no tienes direcciones guardadas.</p>
       )}
 
       {addresses.length > 0 && (
         <ul className="mt-6 space-y-4">
           {addresses.map((address) => (
-            <li key={address.id} className="rounded-md border border-gray-200 p-4">
+            <li key={address.id} className="rounded-md border border-sand-200 p-4">
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div>
                   <div className="flex flex-wrap items-center gap-2">
-                    <h3 className="font-medium text-gray-900">{address.addressName}</h3>
+                    <h3 className="font-medium text-ink-900">{address.addressName}</h3>
                     {address.isDefault && (
-                      <span className="rounded-full bg-indigo-50 px-2.5 py-1 text-xs font-medium text-indigo-700">
+                      <span className="rounded-full bg-clay-50 px-2.5 py-1 text-xs font-medium text-clay-700">
                         Predeterminada
                       </span>
                     )}
                   </div>
-                  <address className="mt-2 space-y-1 text-sm not-italic leading-6 text-gray-600">
+                  <address className="mt-2 space-y-1 text-sm not-italic leading-6 text-ink-600">
                     <p>{address.address}</p>
                     <p>{[address.district, address.province, address.department].filter(Boolean).join(', ')}</p>
                     {address.reference && <p>Referencia: {address.reference}</p>}
@@ -167,7 +167,7 @@ export default function AddressManager({ addresses = [], isLoading = false, load
                       type="button"
                       disabled={isMutating}
                       onClick={() => onSetDefault(address.id)}
-                      className="font-medium text-indigo-600 hover:text-indigo-500 disabled:opacity-50"
+                      className="font-medium text-clay-700 hover:text-clay-600 disabled:opacity-50"
                     >
                       Usar como predeterminada
                     </button>
@@ -176,13 +176,13 @@ export default function AddressManager({ addresses = [], isLoading = false, load
                     type="button"
                     disabled={isMutating}
                     onClick={() => openEditAddressForm(address)}
-                    className="font-medium text-gray-700 hover:text-gray-900 disabled:opacity-50"
+                    className="font-medium text-ink-700 hover:text-ink-900 disabled:opacity-50"
                   >
                     Editar
                   </button>
                   {confirmDeleteId === address.id ? (
                     <>
-                      <span className="text-gray-600">¿Eliminar?</span>
+                      <span className="text-ink-600">¿Eliminar?</span>
                       <button
                         type="button"
                         disabled={isMutating}
@@ -194,7 +194,7 @@ export default function AddressManager({ addresses = [], isLoading = false, load
                       <button
                         type="button"
                         onClick={() => setConfirmDeleteId(null)}
-                        className="text-gray-600"
+                        className="text-ink-600"
                       >
                         Cancelar
                       </button>
@@ -217,14 +217,14 @@ export default function AddressManager({ addresses = [], isLoading = false, load
       )}
 
       {formOpen && (
-        <form onSubmit={onSubmit} className="mt-6 space-y-4 rounded-md bg-gray-50 p-4">
-          <h3 className="font-semibold text-gray-900">
+        <form onSubmit={onSubmit} className="mt-6 space-y-4 rounded-md bg-sand-100 p-4">
+          <h3 className="font-semibold text-ink-900">
             {editingAddressId === null ? 'Nueva dirección' : 'Editar dirección'}
           </h3>
           <div className="grid gap-4 sm:grid-cols-2">
             {FIELDS.map(({ name, label, required = true }) => (
               <div key={name} className={name === 'address' || name === 'reference' ? 'sm:col-span-2' : ''}>
-                <label htmlFor={`address-${name}`} className="block text-sm font-medium text-gray-700">
+                <label htmlFor={`address-${name}`} className="block text-sm font-medium text-ink-700">
                   {label}
                 </label>
                 <input
@@ -234,7 +234,7 @@ export default function AddressManager({ addresses = [], isLoading = false, load
                   required={required}
                   maxLength={name === 'addressName' ? 80 : name === 'district' || name === 'province' || name === 'department' ? 100 : 255}
                   onChange={(event) => setForm({ ...form, [name]: event.target.value })}
-                  className="mt-1 block w-full rounded-md border border-gray-300 px-3 py-2 text-sm shadow-sm focus:border-indigo-500 focus:outline-none focus:ring-1 focus:ring-indigo-500"
+                  className="mt-1 block w-full rounded-md border border-sand-300 px-3 py-2 text-sm shadow-sm focus:border-clay-500 focus:outline-none focus:ring-1 focus:ring-clay-500"
                 />
               </div>
             ))}
@@ -243,7 +243,7 @@ export default function AddressManager({ addresses = [], isLoading = false, load
             <button
               type="submit"
               disabled={isMutating}
-              className="rounded-md bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-700 disabled:opacity-50"
+              className="rounded-md bg-clay-600 px-4 py-2 text-sm font-semibold text-white hover:bg-clay-700 disabled:opacity-50"
             >
               {isMutating ? 'Guardando…' : 'Guardar dirección'}
             </button>
@@ -251,7 +251,7 @@ export default function AddressManager({ addresses = [], isLoading = false, load
               type="button"
               disabled={isMutating}
               onClick={closeForm}
-              className="rounded-md border border-gray-300 px-4 py-2 text-sm font-medium text-gray-700"
+              className="rounded-md border border-sand-300 px-4 py-2 text-sm font-medium text-ink-700"
             >
               Cancelar
             </button>

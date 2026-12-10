@@ -120,14 +120,14 @@ function ShippingMethods() {
   return (
     <section className="mt-8" aria-labelledby="shipping-methods-heading">
       <h2 id="shipping-methods-heading" className="text-lg font-medium">Métodos de envío</h2>
-      {isLoadingMethods && <p className="mt-3 text-sm text-gray-500">Cargando métodos disponibles…</p>}
+      {isLoadingMethods && <p className="mt-3 text-sm text-ink-500">Cargando métodos disponibles…</p>}
       {methodsError && (
         <p role="alert" className="mt-3 text-sm text-red-600">
           No se pudieron cargar los métodos de envío.
         </p>
       )}
       {!isLoadingMethods && !methodsError && methods.length === 0 && (
-        <p className="mt-3 text-sm text-gray-500">No hay métodos de envío disponibles.</p>
+        <p className="mt-3 text-sm text-ink-500">No hay métodos de envío disponibles.</p>
       )}
 
       {methods.length > 0 && (
@@ -138,7 +138,7 @@ function ShippingMethods() {
               key={method.id}
               htmlFor={`shipping-method-${method.id}`}
               className={`flex cursor-pointer items-center justify-between gap-4 rounded-lg border p-4 ${
-                selectedMethodId === method.id ? 'border-gray-800 bg-gray-50' : 'border-gray-300'
+                selectedMethodId === method.id ? 'border-clay-600 bg-clay-50' : 'border-sand-300'
               }`}
             >
               <span className="flex items-start gap-3">
@@ -150,13 +150,13 @@ function ShippingMethods() {
                   checked={selectedMethodId === method.id}
                   disabled={isBusy}
                   onChange={() => onMethodChange(method)}
-                  className="mt-1 accent-indigo-600"
+                  className="mt-1 accent-clay-600"
                 />
                 <span>
                   <span className="block font-semibold">{method.name}</span>
-                  <span className="block text-sm text-slate-500">{method.estimatedDelivery}</span>
+                  <span className="block text-sm text-ink-500">{method.estimatedDelivery}</span>
                   {method.type !== 'DELIVERY' && (
-                    <span className="block text-xs text-slate-500">No requiere dirección de entrega</span>
+                    <span className="block text-xs text-ink-500">No requiere dirección de entrega</span>
                   )}
                 </span>
               </span>
@@ -169,9 +169,9 @@ function ShippingMethods() {
       )}
 
       {selectedMethod?.type === 'DELIVERY' && (
-        <div className="mt-6 rounded-lg border border-gray-200 p-4">
-          <h3 className="font-medium text-gray-900">Dirección de entrega</h3>
-          {isLoadingAddresses && <p className="mt-3 text-sm text-gray-500">Cargando tus direcciones…</p>}
+        <div className="mt-6 rounded-lg border border-sand-200 p-4">
+          <h3 className="font-medium text-ink-900">Dirección de entrega</h3>
+          {isLoadingAddresses && <p className="mt-3 text-sm text-ink-500">Cargando tus direcciones…</p>}
           {addressesError && (
             <p role="alert" className="mt-3 text-sm text-red-600">
               No se pudieron cargar tus direcciones.
@@ -184,7 +184,7 @@ function ShippingMethods() {
                 <label
                   key={address.id}
                   htmlFor={`shipping-address-${address.id}`}
-                  className="flex cursor-pointer gap-3 rounded-md border border-gray-200 p-3"
+                  className="flex cursor-pointer gap-3 rounded-md border border-sand-200 p-3"
                 >
                   <input
                     id={`shipping-address-${address.id}`}
@@ -194,15 +194,15 @@ function ShippingMethods() {
                     checked={selectedAddressId === String(address.id)}
                     disabled={isBusy}
                     onChange={() => onAddressChange(String(address.id))}
-                    className="mt-1 accent-indigo-600"
+                    className="mt-1 accent-clay-600"
                   />
                   <span className="text-sm">
-                    <span className="block font-medium text-gray-900">{address.addressName}</span>
-                    <span className="block text-gray-600">{address.address}</span>
-                    <span className="block text-gray-500">
+                    <span className="block font-medium text-ink-900">{address.addressName}</span>
+                    <span className="block text-ink-600">{address.address}</span>
+                    <span className="block text-ink-500">
                       {[address.district, address.province, address.department].filter(Boolean).join(', ')}
                     </span>
-                    {address.reference && <span className="block text-gray-500">Referencia: {address.reference}</span>}
+                    {address.reference && <span className="block text-ink-500">Referencia: {address.reference}</span>}
                   </span>
                 </label>
               ))}
@@ -210,13 +210,13 @@ function ShippingMethods() {
           )}
           {!isLoadingAddresses && !addressesError && addresses.length === 0 && (
             <form onSubmit={onCreateAddress} className="mt-4 space-y-4">
-              <p className="text-sm text-gray-600">
+              <p className="text-sm text-ink-600">
                 Aún no tienes direcciones guardadas. Agrega una para continuar con la entrega.
               </p>
               <div className="grid gap-3 sm:grid-cols-2">
                 {ADDRESS_FIELDS.map(({ name, label, maxLength, required = true }) => (
                   <div key={name} className={name === 'address' || name === 'reference' ? 'sm:col-span-2' : ''}>
-                    <label htmlFor={`checkout-address-${name}`} className="block text-sm font-medium text-gray-700">
+                    <label htmlFor={`checkout-address-${name}`} className="block text-sm font-medium text-ink-700">
                       {label}
                     </label>
                     <input
@@ -226,7 +226,7 @@ function ShippingMethods() {
                       maxLength={maxLength}
                       value={addressForm[name]}
                       onChange={(event) => setAddressForm({ ...addressForm, [name]: event.target.value })}
-                      className="mt-1 block w-full rounded-md border border-gray-300 px-3 py-2 text-sm focus:border-indigo-500 focus:outline-none focus:ring-1 focus:ring-indigo-500"
+                      className="mt-1 block w-full rounded-md border border-sand-300 px-3 py-2 text-sm focus:border-clay-500 focus:outline-none focus:ring-1 focus:ring-clay-500"
                     />
                   </div>
                 ))}
@@ -234,7 +234,7 @@ function ShippingMethods() {
               <button
                 type="submit"
                 disabled={isBusy}
-                className="rounded-md bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-700 disabled:opacity-50"
+                className="rounded-md bg-clay-600 px-4 py-2 text-sm font-semibold text-white hover:bg-clay-700 disabled:opacity-50"
               >
                 {isBusy ? 'Guardando…' : 'Guardar dirección y continuar'}
               </button>
@@ -243,7 +243,7 @@ function ShippingMethods() {
         </div>
       )}
 
-      {isBusy && <p role="status" className="mt-3 text-sm text-gray-500">Guardando selección…</p>}
+      {isBusy && <p role="status" className="mt-3 text-sm text-ink-500">Guardando selección…</p>}
       {feedback && (
         <p
           role={feedback.type === 'error' ? 'alert' : 'status'}

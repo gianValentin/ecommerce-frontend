@@ -21,13 +21,13 @@ const ProductSortGrid = ({ value = 'newest', onChange = () => {} }) => {
         <Menu as="div" className="relative inline-block text-left">
             <div>
                 <Menu.Button
-                    className="group inline-flex items-center justify-center text-sm font-medium text-gray-700 hover:text-gray-900"
+                    className="group inline-flex items-center justify-center text-sm font-medium text-ink-700 hover:text-ink-900"
                     aria-label={`Ordenar por: ${currentOption.label}`}
                 >
                     <span className="hidden sm:inline">Ordenar:</span>
                     <span className="ml-1 sm:ml-2">{currentOption.label}</span>
                     <ChevronDownIcon
-                        className="-mr-1 ml-1 h-5 w-5 flex-shrink-0 text-gray-400 group-hover:text-gray-500"
+                        className="-mr-1 ml-1 h-5 w-5 flex-shrink-0 text-ink-400 group-hover:text-ink-500"
                         aria-hidden="true"
                     />
                 </Menu.Button>
@@ -54,8 +54,8 @@ const ProductSortGrid = ({ value = 'newest', onChange = () => {} }) => {
                                     }}
                                     aria-current={option.value === value ? 'true' : undefined}
                                     className={classNames(
-                                        option.value === value ? 'font-medium text-gray-900' : 'text-gray-500',
-                                        active ? 'bg-gray-100' : '',
+                                        option.value === value ? 'font-medium text-ink-900' : 'text-ink-500',
+                                        active ? 'bg-sand-100' : '',
                                         'block w-full px-4 py-2 text-left text-sm'
                                     )}
                                 >

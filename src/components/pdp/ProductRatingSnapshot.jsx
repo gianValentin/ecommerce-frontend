@@ -24,14 +24,14 @@ export default function ProductRatingSnapshot({ product }) {
             <StarIcon
               key={star}
               aria-hidden="true"
-              className={`h-4 w-4 ${star <= roundedAverage ? 'text-amber-400' : 'text-gray-200'}`}
+              className={`h-4 w-4 ${star <= roundedAverage ? 'text-amber-400' : 'text-ink-300'}`}
             />
           ))}
         </span>
-        <p className="text-sm font-medium text-gray-700">{average.toFixed(2)} de 5</p>
+        <p className="text-sm font-medium text-ink-700">{average.toFixed(2)} de 5</p>
         <a
           href="#product-reviews"
-          className="text-sm font-medium text-indigo-600 hover:text-indigo-500"
+          className="text-sm font-medium text-clay-700 hover:text-clay-600"
         >
           {reviews.length} {reviews.length === 1 ? 'valoración' : 'valoraciones'}
         </a>

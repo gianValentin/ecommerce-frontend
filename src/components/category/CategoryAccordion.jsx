@@ -20,15 +20,15 @@ export default function CategoryAccordion({ onSelect }) {
         aria-current={allSelected ? 'page' : undefined}
         className={`block rounded-md px-3 py-2 text-base font-medium ${
           allSelected
-            ? 'bg-gray-900 text-white'
-            : 'text-gray-300 hover:bg-gray-700 hover:text-white'
+            ? 'bg-ink-800 text-white'
+            : 'text-sand-200 hover:bg-ink-800 hover:text-white'
         }`}
       >
         Todas las categorías
       </Link>
 
       {isLoading && (
-        <p role="status" className="px-3 py-2 text-sm text-gray-400">
+        <p role="status" className="px-3 py-2 text-sm text-sand-300">
           Cargando categorías…
         </p>
       )}

@@ -22,14 +22,14 @@ const Count = ({ product }) => {
 
     return (
         <div className="mt-10">
-            <h3 className="text-sm font-medium text-gray-900">Cantidad</h3>
+            <h3 className="text-sm font-medium text-ink-900">Cantidad</h3>
             <div className="flex flex-row h-10 w-full rounded-lg relative bg-transparent mt-4">
                 <button
                     type="button"
                     aria-label="Reducir cantidad"
                     data-action="decrement"
                     disabled={counter <= 1 || maxAmount === 0}
-                    className="basis-1/6 rounded-md border-2 border-gray-200 bg-white text-gray-900 hover:bg-gray-50 h-full w-20 rounded-l cursor-pointer outline-none disabled:cursor-not-allowed disabled:opacity-50"
+                    className="basis-1/6 rounded-md border-2 border-sand-200 bg-white text-ink-900 hover:bg-sand-100 h-full w-20 rounded-l cursor-pointer outline-none disabled:cursor-not-allowed disabled:opacity-50"
                     onClick={() => setCounter((current) => Math.max(1, current - 1))}
                 >
                     <span className="m-auto text-2xl font-thin">−</span>
@@ -39,7 +39,7 @@ const Count = ({ product }) => {
                     aria-label="Cantidad"
                     min={maxAmount === 0 ? 0 : 1}
                     max={maxAmount}
-                    className="basis-1/6 focus:outline-none text-center w-full bg-white text-gray-900 md:text-basecursor-default flex items-center outline-none"
+                    className="basis-1/6 focus:outline-none text-center w-full bg-white text-ink-900 md:text-basecursor-default flex items-center outline-none"
                     name="custom-input-number"
                     value={counter}
                     readOnly
@@ -49,14 +49,14 @@ const Count = ({ product }) => {
                     aria-label="Aumentar cantidad"
                     data-action="increment"
                     disabled={counter >= maxAmount || maxAmount === 0}
-                    className="basis-1/6 rounded-md border-2 border-gray-200 bg-white text-gray-900 hover:bg-gray-50 h-full w-20 rounded-r cursor-pointer disabled:cursor-not-allowed disabled:opacity-50"
+                    className="basis-1/6 rounded-md border-2 border-sand-200 bg-white text-ink-900 hover:bg-sand-100 h-full w-20 rounded-r cursor-pointer disabled:cursor-not-allowed disabled:opacity-50"
                     onClick={() => setCounter((current) => Math.min(maxAmount, current + 1))}
                 >
                     <span className="m-auto text-2xl font-thin">+</span>
                 </button>
             </div>
             {hasStockInformation && (
-                <p className="mt-2 text-sm text-gray-500" role="status">
+                <p className="mt-2 text-sm text-ink-500" role="status">
                     {maxAmount === 0
                         ? 'Producto agotado.'
                         : `${product.availableStock} ${product.availableStock === 1 ? 'unidad disponible' : 'unidades disponibles'}.`}

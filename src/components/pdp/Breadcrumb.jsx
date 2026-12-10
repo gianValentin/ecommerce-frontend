@@ -23,7 +23,7 @@ function BreadcrumbSeparator() {
       viewBox="0 0 16 20"
       fill="currentColor"
       aria-hidden="true"
-      className="h-5 w-4 shrink-0 text-gray-300"
+      className="h-5 w-4 shrink-0 text-ink-300"
     >
       <path d="M5.697 4.34L8.98 16.532h1.327L7.025 4.341H5.697z" />
     </svg>
@@ -50,7 +50,7 @@ const Breadcrumb = ({ product }) => {
     <nav aria-label="Ruta de navegación">
       <ol className="mx-auto flex max-w-2xl flex-wrap items-center gap-x-2 px-4 sm:px-6 lg:max-w-7xl lg:px-8">
         <li key="catalog" className="flex items-center gap-x-2">
-          <Link href={`/products/${ALL_CATEGORIES}`} className="text-sm font-medium text-gray-900 hover:text-indigo-600">
+          <Link href={`/products/${ALL_CATEGORIES}`} className="text-sm font-medium text-ink-900 hover:text-clay-700">
             Catálogo
           </Link>
           <BreadcrumbSeparator />
@@ -60,17 +60,17 @@ const Breadcrumb = ({ product }) => {
             {item.id != null ? (
               <Link
                 href={`/products/${item.id}`}
-                className="text-sm font-medium text-gray-900 hover:text-indigo-600"
+                className="text-sm font-medium text-ink-900 hover:text-clay-700"
               >
                 {item.name}
               </Link>
             ) : (
-              <span className="text-sm font-medium text-gray-900">{item.name}</span>
+              <span className="text-sm font-medium text-ink-900">{item.name}</span>
             )}
             <BreadcrumbSeparator />
           </li>
         ))}
-        <li key="current-page" aria-current="page" className="text-sm font-medium text-gray-500">
+        <li key="current-page" aria-current="page" className="text-sm font-medium text-ink-500">
           {product.name}
         </li>
       </ol>

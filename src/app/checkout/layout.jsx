@@ -14,17 +14,17 @@ export default function Layout({ children }) {
     let content;
     if (!userSession) {
         content = (
-            <div className='bg-white'>
+            <div className='bg-sand-50'>
                 <div className="mx-auto max-w-2xl py-3 sm:py-6 lg:max-w-7xl grid lg:grid-cols-2">
                     <div className="pt-8">
                         <p className="text-xl font-medium">Inicia session para realizar el checkout</p>
-                        <p className="text-gray-400">
+                        <p className="text-ink-400">
                             {'Puedes '}
-                            <a onClick={e => dispatch(setModalAuthStatus(OPEN_LOGIN))} className="cursor-pointer font-semibold leading-6 text-indigo-600 hover:text-indigo-500">
+                            <a onClick={e => dispatch(setModalAuthStatus(OPEN_LOGIN))} className="cursor-pointer font-semibold leading-6 text-clay-700 hover:text-clay-600">
                                 {'Iniciar Sesión'}
                             </a>
                             {' o '}
-                            <a onClick={e => dispatch(setModalAuthStatus(OPEN_REGISTER))} className="cursor-pointer font-semibold leading-6 text-indigo-600 hover:text-indigo-500">
+                            <a onClick={e => dispatch(setModalAuthStatus(OPEN_REGISTER))} className="cursor-pointer font-semibold leading-6 text-clay-700 hover:text-clay-600">
                                 {'Registrarte'}
                             </a>
                             {' desde aquí.'}
@@ -34,17 +34,17 @@ export default function Layout({ children }) {
             </div >)
     } else if (!cart || !cart?.entries.length > 0) {
         content = (
-            <div className='bg-white'>
+            <div className='bg-sand-50'>
                 <div className="mx-auto max-w-2xl py-3 sm:py-6 lg:max-w-7xl grid lg:grid-cols-2">
                     <div className="pt-8">
                         <p className="text-xl font-medium">No tienes productos en tu carrito de compra</p>
-                        <p className="text-gray-400">Para proceder con el checkout necesitas almenos 1 producto en el carrito de compras.</p>
+                        <p className="text-ink-400">Para proceder con el checkout necesitas almenos 1 producto en el carrito de compras.</p>
                     </div>
                 </div>
             </div>)
     } else {
         content = (
-            <div className='bg-white'>
+            <div className='bg-sand-50'>
                 <div className="mx-auto max-w-2xl py-3 sm:py-6 lg:max-w-7xl grid lg:grid-cols-2">
                     {children}
                 </div>

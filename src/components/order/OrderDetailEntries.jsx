@@ -23,7 +23,7 @@ const OrderDetailEntries = ({ order }) => {
                 />
             </>
         ) : (
-            <div className="flex aspect-square items-center justify-center rounded bg-gray-200 text-xs text-gray-500">
+            <div className="flex aspect-square items-center justify-center rounded bg-sand-200 text-xs text-ink-500">
                 Sin imagen
             </div>
         )
@@ -33,19 +33,19 @@ const OrderDetailEntries = ({ order }) => {
             <div className="pb-4 md:pb-8 w-full md:w-40">
                 {imageContent}
             </div>
-            <div className="border-b border-gray-200 md:flex-row flex-col flex justify-between items-start w-full pb-8 space-y-4 md:space-y-0">
+            <div className="border-b border-sand-200 md:flex-row flex-col flex justify-between items-start w-full pb-8 space-y-4 md:space-y-0">
                 <div className="w-full flex flex-col justify-start items-start space-y-8">
-                    <h3 className="text-xl xl:text-2xl font-semibold leading-6 text-gray-800">{entry?.product?.name}</h3>
+                    <h3 className="text-xl xl:text-2xl font-semibold leading-6 text-ink-700">{entry?.product?.name}</h3>
                     <div className="flex justify-start items-start flex-col space-y-2">
                         {(entry.variantColorSnapshot ?? entry.product?.variantColor) && (
-                            <p className="text-sm leading-none text-gray-800">
-                                <span className="text-gray-500">Color: </span>
+                            <p className="text-sm leading-none text-ink-700">
+                                <span className="text-ink-500">Color: </span>
                                 {entry.variantColorSnapshot ?? entry.product.variantColor}
                             </p>
                         )}
                         {(entry.variantSizeSnapshot ?? entry.product?.variantSize) && (
-                            <p className="text-sm leading-none text-gray-800">
-                                <span className="text-gray-500">Talla: </span>
+                            <p className="text-sm leading-none text-ink-700">
+                                <span className="text-ink-500">Talla: </span>
                                 {entry.variantSizeSnapshot ?? entry.product.variantSize}
                             </p>
                         )}
@@ -55,8 +55,8 @@ const OrderDetailEntries = ({ order }) => {
                     <p className="text-base xl:text-lg leading-6">
                         {`S/. ${entry?.unitPriceSnapshot ?? entry?.product?.price?.price ?? '—'}`}
                     </p>
-                    <p className="text-base xl:text-lg leading-6 text-gray-800">{entry?.amount ?? '—'}</p>
-                    <p className="text-base xl:text-lg font-semibold leading-6 text-gray-800">{`S/. ${entry.total ?? '—'}`}</p>
+                    <p className="text-base xl:text-lg leading-6 text-ink-700">{entry?.amount ?? '—'}</p>
+                    <p className="text-base xl:text-lg font-semibold leading-6 text-ink-700">{`S/. ${entry.total ?? '—'}`}</p>
                 </div>
             </div>
         </div>
@@ -64,10 +64,10 @@ const OrderDetailEntries = ({ order }) => {
     })
 
     return (
-        <div className="flex flex-col justify-start items-start bg-gray-50 px-4 py-4 md:py-6 md:p-6 xl:p-8 w-full">
-            <p className="text-lg md:text-xl font-semibold leading-6 xl:leading-5 text-gray-800">Productos</p>
+        <div className="flex flex-col justify-start items-start bg-sand-100 px-4 py-4 md:py-6 md:p-6 xl:p-8 w-full">
+            <p className="text-lg md:text-xl font-semibold leading-6 xl:leading-5 text-ink-700">Productos</p>
             {entries.length ? listEntries : (
-                <p className="mt-4 text-sm text-gray-500">No hay productos registrados para este pedido.</p>
+                <p className="mt-4 text-sm text-ink-500">No hay productos registrados para este pedido.</p>
             )}
         </div>
     )

@@ -35,7 +35,7 @@ const Galery = ({ product }) => {
         <div
           role="img"
           aria-label="Imagen no disponible"
-          className="flex aspect-[4/3] items-center justify-center rounded-lg bg-gray-100 text-sm text-gray-500"
+          className="flex aspect-[4/3] items-center justify-center rounded-lg bg-sand-200 text-sm text-ink-500"
         >
           Imagen no disponible
         </div>
@@ -59,8 +59,8 @@ const Galery = ({ product }) => {
                       setSelection({ galleryKey, index });
                       setZoomPosition(null);
                     }}
-                    className={`relative block aspect-square w-full overflow-hidden rounded-md bg-gray-100 ring-offset-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-600 ${
-                      isSelected ? 'ring-2 ring-indigo-600' : 'ring-1 ring-gray-300'
+                    className={`relative block aspect-square w-full overflow-hidden rounded-md bg-sand-200 ring-offset-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-clay-600 ${
+                      isSelected ? 'ring-2 ring-clay-600' : 'ring-1 ring-sand-300'
                     }`}
                   >
                     <Image
@@ -78,7 +78,7 @@ const Galery = ({ product }) => {
           </ul>
           <div
             data-testid="product-main-image"
-            className={`relative aspect-[4/3] overflow-hidden rounded-lg bg-gray-100 ${
+            className={`relative aspect-[4/3] overflow-hidden rounded-lg bg-sand-200 ${
               isZoomed ? 'cursor-zoom-out' : 'cursor-zoom-in'
             }`}
             onMouseEnter={handleMouseEnter}

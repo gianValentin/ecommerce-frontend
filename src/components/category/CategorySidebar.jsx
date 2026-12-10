@@ -27,7 +27,7 @@ export default function CategorySidebar({ open, onClose }) {
           leaveFrom="opacity-100"
           leaveTo="opacity-0"
         >
-          <div className="fixed inset-0 bg-gray-500 bg-opacity-75 transition-opacity" />
+          <div className="fixed inset-0 bg-ink-900 bg-opacity-60 transition-opacity" />
         </Transition.Child>
 
         <div className="fixed inset-0 overflow-hidden">
@@ -46,13 +46,13 @@ export default function CategorySidebar({ open, onClose }) {
                   <div className="flex h-full flex-col overflow-y-scroll bg-white shadow-xl">
                     <div className="flex-1 overflow-y-auto px-4 py-6 sm:px-6">
                       <div className="flex items-start justify-between">
-                        <Dialog.Title className="text-lg font-medium text-gray-900">
+                        <Dialog.Title className="text-lg font-medium text-ink-900">
                           Categorías
                         </Dialog.Title>
                         <div className="ml-3 flex h-7 items-center">
                           <button
                             type="button"
-                            className="relative -m-2 p-2 text-gray-400 hover:text-gray-500"
+                            className="relative -m-2 p-2 text-ink-400 hover:text-ink-500"
                             onClick={onClose}
                             aria-label="Cerrar catálogo"
                           >
@@ -69,15 +69,15 @@ export default function CategorySidebar({ open, onClose }) {
                           aria-current={allSelected ? 'page' : undefined}
                           className={`mb-1 block rounded px-3 py-2 text-sm ${
                             allSelected
-                              ? 'bg-indigo-50 font-semibold text-indigo-700'
-                              : 'text-gray-700 hover:bg-gray-50 hover:text-indigo-600'
+                              ? 'bg-clay-50 font-semibold text-clay-700'
+                              : 'text-ink-700 hover:bg-sand-100 hover:text-clay-700'
                           }`}
                         >
                           Todas las categorías
                         </Link>
 
                         {isLoading && (
-                          <p role="status" className="px-3 py-2 text-sm text-gray-500">
+                          <p role="status" className="px-3 py-2 text-sm text-ink-500">
                             Cargando categorías…
                           </p>
                         )}

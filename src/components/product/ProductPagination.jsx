@@ -27,13 +27,13 @@ export default function ProductPagination({
   const items = getPageItems(page, totalPages);
 
   return (
-    <nav aria-label="Paginación de productos" className="mt-12 border-t border-gray-200 pt-6">
+    <nav aria-label="Paginación de productos" className="mt-12 border-t border-sand-200 pt-6">
       <div className="flex items-center justify-between gap-4">
         <button
           type="button"
           onClick={() => onPageChange(page - 1)}
           disabled={disabled || page <= 1}
-          className="rounded-md border border-gray-300 px-3 py-2 text-sm font-medium text-gray-700 hover:bg-gray-50 disabled:cursor-not-allowed disabled:opacity-50"
+          className="rounded-md border border-sand-300 px-3 py-2 text-sm font-medium text-ink-700 hover:bg-sand-100 disabled:cursor-not-allowed disabled:opacity-50"
         >
           Anterior
         </button>
@@ -41,7 +41,7 @@ export default function ProductPagination({
         <ul className="flex items-center gap-1">
           {items.map((item, index) =>
             item === 'ellipsis' ? (
-              <li key={`ellipsis-${index}`} className="px-2 text-sm text-gray-400" aria-hidden="true">
+              <li key={`ellipsis-${index}`} className="px-2 text-sm text-ink-400" aria-hidden="true">
                 …
               </li>
             ) : (
@@ -54,8 +54,8 @@ export default function ProductPagination({
                   aria-current={item === page ? 'page' : undefined}
                   className={`min-w-9 rounded-md px-2 py-2 text-sm font-medium disabled:cursor-not-allowed disabled:opacity-50 ${
                     item === page
-                      ? 'bg-indigo-600 text-white'
-                      : 'text-gray-700 hover:bg-gray-50'
+                      ? 'bg-clay-600 text-white'
+                      : 'text-ink-700 hover:bg-sand-100'
                   }`}
                 >
                   {item}
@@ -69,7 +69,7 @@ export default function ProductPagination({
           type="button"
           onClick={() => onPageChange(page + 1)}
           disabled={disabled || page >= totalPages}
-          className="rounded-md border border-gray-300 px-3 py-2 text-sm font-medium text-gray-700 hover:bg-gray-50 disabled:cursor-not-allowed disabled:opacity-50"
+          className="rounded-md border border-sand-300 px-3 py-2 text-sm font-medium text-ink-700 hover:bg-sand-100 disabled:cursor-not-allowed disabled:opacity-50"
         >
           Siguiente
         </button>

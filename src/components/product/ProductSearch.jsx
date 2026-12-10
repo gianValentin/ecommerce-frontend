@@ -141,7 +141,7 @@ export default function ProductSearch({ instanceId = 'product-search' }) {
       </label>
       <div className="relative">
         <MagnifyingGlassIcon
-          className="pointer-events-none absolute left-3 top-1/2 h-5 w-5 -translate-y-1/2 text-gray-400"
+          className="pointer-events-none absolute left-3 top-1/2 h-5 w-5 -translate-y-1/2 text-sand-300"
           aria-hidden="true"
         />
         <input
@@ -166,14 +166,14 @@ export default function ProductSearch({ instanceId = 'product-search' }) {
           }}
           onFocus={() => setIsOpen(true)}
           onKeyDown={handleKeyDown}
-          className="w-full rounded-md border-0 bg-gray-700 py-2 pl-10 pr-10 text-sm text-white placeholder:text-gray-400 focus:bg-gray-900 focus:outline-none focus:ring-2 focus:ring-white"
+          className="w-full rounded-md border-0 bg-ink-800 py-2 pl-10 pr-10 text-sm text-white placeholder:text-sand-300 focus:bg-ink-900 focus:outline-none focus:ring-2 focus:ring-white"
         />
         {query && (
           <button
             type="button"
             aria-label="Limpiar búsqueda"
             onClick={clearSearch}
-            className="absolute right-2 top-1/2 -translate-y-1/2 rounded p-1 text-gray-400 hover:text-white focus:outline-none focus:ring-2 focus:ring-white"
+            className="absolute right-2 top-1/2 -translate-y-1/2 rounded p-1 text-sand-300 hover:text-white focus:outline-none focus:ring-2 focus:ring-white"
           >
             <XMarkIcon className="h-4 w-4" aria-hidden="true" />
           </button>
@@ -192,13 +192,13 @@ export default function ProductSearch({ instanceId = 'product-search' }) {
           className="absolute left-0 right-0 z-50 mt-2 max-h-96 overflow-y-auto rounded-md bg-white py-1 shadow-lg ring-1 ring-black ring-opacity-5"
         >
           {!hasSearchTerm && (
-            <p className="px-3 py-2 text-sm text-gray-500">
+            <p className="px-3 py-2 text-sm text-ink-500">
               Escribe al menos 2 caracteres.
             </p>
           )}
 
           {showLoading && items.length === 0 && (
-            <p role="status" className="px-3 py-2 text-sm text-gray-500">
+            <p role="status" className="px-3 py-2 text-sm text-ink-500">
               Buscando…
             </p>
           )}
@@ -210,7 +210,7 @@ export default function ProductSearch({ instanceId = 'product-search' }) {
           )}
 
           {hasSearchTerm && !showLoading && !isError && items.length === 0 && (
-            <p className="px-3 py-2 text-sm text-gray-500">
+            <p className="px-3 py-2 text-sm text-ink-500">
               No encontramos productos para “{debouncedQuery}”.
             </p>
           )}
@@ -225,10 +225,10 @@ export default function ProductSearch({ instanceId = 'product-search' }) {
               onClick={clearSearch}
               onMouseEnter={() => setActiveIndex(index)}
               className={`flex items-center gap-3 px-3 py-2 ${
-                index === activeIndex ? 'bg-indigo-50' : 'hover:bg-gray-50'
+                index === activeIndex ? 'bg-clay-50' : 'hover:bg-sand-100'
               }`}
             >
-              <span className="flex h-10 w-10 flex-none items-center justify-center overflow-hidden rounded bg-gray-100">
+              <span className="flex h-10 w-10 flex-none items-center justify-center overflow-hidden rounded bg-sand-200">
                 {product.imageUrl ? (
                   <Image
                     src={product.imageUrl}
@@ -238,19 +238,19 @@ export default function ProductSearch({ instanceId = 'product-search' }) {
                     className="h-10 w-10 object-cover"
                   />
                 ) : (
-                  <PhotoIcon className="h-5 w-5 text-gray-400" aria-hidden="true" />
+                  <PhotoIcon className="h-5 w-5 text-ink-400" aria-hidden="true" />
                 )}
               </span>
               <span className="min-w-0 flex-1">
-                <span className="block truncate text-sm font-medium text-gray-900">
+                <span className="block truncate text-sm font-medium text-ink-900">
                   {product.name}
                 </span>
-                <span className="block truncate text-xs text-gray-500">
+                <span className="block truncate text-xs text-ink-500">
                   {variantLabel(product)}
                 </span>
               </span>
               {product.price != null && (
-                <span className="flex-none text-sm font-semibold text-gray-900">
+                <span className="flex-none text-sm font-semibold text-ink-900">
                   {`S/. ${product.price}`}
                 </span>
               )}
@@ -261,7 +261,7 @@ export default function ProductSearch({ instanceId = 'product-search' }) {
             <button
               type="button"
               onClick={navigateToCatalog}
-              className="mt-1 block w-full border-t border-gray-100 px-3 py-2 text-left text-sm font-medium text-indigo-600 hover:bg-indigo-50"
+              className="mt-1 block w-full border-t border-sand-200 px-3 py-2 text-left text-sm font-medium text-clay-700 hover:bg-clay-50"
             >
               {`Ver todos los resultados (${total})`}
             </button>

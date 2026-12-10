@@ -79,7 +79,7 @@ function Nav() {
             {({ active }) => (
                 <a
                     onClick={e => onMenuItemProfileClick(item.option)}
-                    className={classNames(active ? 'bg-gray-100' : '', 'block px-4 py-2 text-sm text-gray-700 cursor-pointer')}
+                    className={classNames(active ? 'bg-sand-100' : '', 'block px-4 py-2 text-sm text-ink-700 cursor-pointer')}
                 >
                     {item.name}
                 </a>
@@ -88,14 +88,14 @@ function Nav() {
     )
 
     return (
-        <Disclosure as="nav" className="bg-gray-800">
+        <Disclosure as="nav" className="bg-ink-900">
             {({ open, close }) => (
                 <>
                     <div className="mx-auto max-w-7xl px-2 sm:px-6 lg:px-8">
                         <div className="relative flex h-16 items-center justify-between">
                             <div className="absolute inset-y-0 left-0 flex items-center sm:hidden">
                                 {/* Mobile menu button*/}
-                                <Disclosure.Button className="relative inline-flex items-center justify-center rounded-md p-2 text-gray-400 hover:bg-gray-700 hover:text-white focus:outline-none focus:ring-2 focus:ring-inset focus:ring-white">
+                                <Disclosure.Button className="relative inline-flex items-center justify-center rounded-md p-2 text-sand-300 hover:bg-ink-800 hover:text-white focus:outline-none focus:ring-2 focus:ring-inset focus:ring-white">
                                     <span className="absolute -inset-0.5" />
                                     <span className="sr-only">Open main menu</span>
                                     {open ? (
@@ -127,8 +127,8 @@ function Nav() {
                                         }}
                                         className={`inline-flex items-center gap-2 rounded-md px-3 py-2 text-sm font-medium focus:outline-none focus-visible:ring-2 focus-visible:ring-white ${
                                             isCatalogActive || isCatalogOpen
-                                                ? 'bg-gray-900 text-white'
-                                                : 'text-gray-300 hover:bg-gray-700 hover:text-white'
+                                                ? 'bg-ink-800 text-white'
+                                                : 'text-sand-200 hover:bg-ink-800 hover:text-white'
                                         }`}
                                     >
                                         {isCatalogOpen ? (
@@ -147,7 +147,7 @@ function Nav() {
                                 {/* Button Cart */}
                                 <button
                                     type="button"
-                                    className="relative rounded-full bg-gray-800 p-1 text-gray-400 hover:text-white focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-gray-800"
+                                    className="relative rounded-full bg-ink-900 p-1 text-sand-300 hover:text-white focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-ink-900"
                                     onClick={e => openCart(true)}
                                 >
                                     <span className="absolute -inset-1.5" />
@@ -158,7 +158,7 @@ function Nav() {
                                 {/* Profile dropdown */}
                                 <Menu as="div" className="relative ml-3">
                                     <div>
-                                        <Menu.Button className="relative flex rounded-full text-sm focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-gray-800 text-gray-400 hover:text-white">
+                                        <Menu.Button className="relative flex rounded-full text-sm focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-ink-900 text-sand-300 hover:text-white">
                                             <span className="absolute -inset-1.5" />
                                             <span className="sr-only">Open user menu</span>
                                             <UserIcon className="h-6 w-6" aria-hidden="true" />

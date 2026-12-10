@@ -4,14 +4,14 @@ import Link from "next/link";
 
 export default function Promotion() {
     return (
-      <div className="relative overflow-hidden bg-white">
+      <div className="relative overflow-hidden bg-sand-50">
         <div className="pb-80 pt-16 sm:pb-40 sm:pt-24 lg:pb-48 lg:pt-40">
           <div className="relative mx-auto max-w-7xl px-4 sm:static sm:px-6 lg:px-8">
             <div className="sm:max-w-lg">
-              <h1 className="text-4xl font-bold tracking-tight text-gray-900 sm:text-6xl">
-                Urbano & Clásico
+              <h1 className="text-4xl font-bold tracking-tight text-ink-900 sm:text-6xl">
+                Tienda & Catálogo
               </h1>
-              <p className="mt-4 text-xl text-gray-500">
+              <p className="mt-4 text-xl text-ink-500">
                 Este componente esta diseñado para promover productos desde la pagina de inicio del ecommerce.
               </p>
             </div>
@@ -27,7 +27,7 @@ export default function Promotion() {
                       <div className="grid flex-shrink-0 grid-cols-1 gap-y-6 lg:gap-y-8">
                         <div className="h-64 w-44 overflow-hidden rounded-lg sm:opacity-0 lg:opacity-100">
                           <Image
-                            src="https://tailwindui.com/img/ecommerce-images/home-page-03-hero-image-tile-01.jpg"
+                            src="/editorial/editorial-1.jpeg"
                             alt=""
                             className="h-full w-full object-cover object-center"
                             width={500}
@@ -36,36 +36,7 @@ export default function Promotion() {
                         </div>
                         <div className="h-64 w-44 overflow-hidden rounded-lg">
                           <Image
-                            src="https://tailwindui.com/img/ecommerce-images/home-page-03-hero-image-tile-02.jpg"
-                            alt=""
-                            className="h-full w-full object-cover object-center"
-                            width={500}
-                            height={500}
-                          />
-                        </div>
-                      </div>
-                      <div className="grid flex-shrink-0 grid-cols-1 gap-y-6 lg:gap-y-8">
-                        <div className="h-64 w-44 overflow-hidden rounded-lg">
-                          <Image
-                            src="https://tailwindui.com/img/ecommerce-images/home-page-03-hero-image-tile-03.jpg"
-                            alt=""
-                            className="h-full w-full object-cover object-center"
-                            width={500}
-                            height={500}
-                          />
-                        </div>
-                        <div className="h-64 w-44 overflow-hidden rounded-lg">
-                          <Image
-                            src="https://tailwindui.com/img/ecommerce-images/home-page-03-hero-image-tile-04.jpg"
-                            alt=""
-                            className="h-full w-full object-cover object-center"
-                            width={500}
-                            height={500}
-                          />
-                        </div>
-                        <div className="h-64 w-44 overflow-hidden rounded-lg">
-                          <Image
-                            src="https://tailwindui.com/img/ecommerce-images/home-page-03-hero-image-tile-05.jpg"
+                            src="/editorial/editorial-2.jpeg"
                             alt=""
                             className="h-full w-full object-cover object-center"
                             width={500}
@@ -76,7 +47,7 @@ export default function Promotion() {
                       <div className="grid flex-shrink-0 grid-cols-1 gap-y-6 lg:gap-y-8">
                         <div className="h-64 w-44 overflow-hidden rounded-lg">
                           <Image
-                            src="https://tailwindui.com/img/ecommerce-images/home-page-03-hero-image-tile-06.jpg"
+                            src="/editorial/editorial-3.jpeg"
                             alt=""
                             className="h-full w-full object-cover object-center"
                             width={500}
@@ -85,7 +56,36 @@ export default function Promotion() {
                         </div>
                         <div className="h-64 w-44 overflow-hidden rounded-lg">
                           <Image
-                            src="https://tailwindui.com/img/ecommerce-images/home-page-03-hero-image-tile-07.jpg"
+                            src="/editorial/editorial-4.jpeg"
+                            alt=""
+                            className="h-full w-full object-cover object-center"
+                            width={500}
+                            height={500}
+                          />
+                        </div>
+                        <div className="h-64 w-44 overflow-hidden rounded-lg">
+                          <Image
+                            src="/editorial/editorial-5.jpeg"
+                            alt=""
+                            className="h-full w-full object-cover object-center"
+                            width={500}
+                            height={500}
+                          />
+                        </div>
+                      </div>
+                      <div className="grid flex-shrink-0 grid-cols-1 gap-y-6 lg:gap-y-8">
+                        <div className="h-64 w-44 overflow-hidden rounded-lg">
+                          <Image
+                            src="/editorial/editorial-6.jpeg"
+                            alt=""
+                            className="h-full w-full object-cover object-center"
+                            width={500}
+                            height={500}
+                          />
+                        </div>
+                        <div className="h-64 w-44 overflow-hidden rounded-lg">
+                          <Image
+                            src="/editorial/editorial-5.jpeg"
                             alt=""
                             className="h-full w-full object-cover object-center"
                             width={500}
@@ -99,9 +99,9 @@ export default function Promotion() {
   
                 <Link
                   href={`/products/${ALL_CATEGORIES}`}
-                  className="inline-block rounded-md border border-transparent bg-indigo-600 px-8 py-3 text-center font-medium text-white hover:bg-indigo-700"
+                  className="inline-block rounded-md border border-transparent bg-clay-600 px-8 py-3 text-center font-medium text-white hover:bg-clay-700"
                 >
-                  Ir A Colección
+                  Ir al catálogo
                 </Link>
               </div>
             </div>

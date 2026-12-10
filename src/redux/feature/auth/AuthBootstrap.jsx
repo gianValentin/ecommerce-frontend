@@ -79,7 +79,7 @@ export default function AuthBootstrap({ children }) {
   }, [dispatch, loadCart, loadSessionUser, logout, refreshSession]);
 
   if (!isReady) {
-    return <div role="status" className="p-6 text-center text-sm text-gray-500">Cargando sesión…</div>;
+    return <div role="status" className="p-6 text-center text-sm text-ink-500">Cargando sesión…</div>;
   }
 
   return children;

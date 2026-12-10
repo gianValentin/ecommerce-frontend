@@ -17,7 +17,7 @@ const OrderSummary = () => {
             />
             <div className="flex w-full flex-col px-4 py-4">
                 <span className="font-semibold">{entry.product.name}</span>
-                <span className="float-right text-gray-400">42EU - 8.5US</span>
+                <span className="float-right text-ink-400">42EU - 8.5US</span>
                 <p className="text-lg font-bold">{`S/. ${entry?.total ?? '00.00'}`}</p>
             </div>
         </div>
@@ -26,7 +26,7 @@ const OrderSummary = () => {
     return (
         <>
             <p className="text-xl font-medium">Resumen del pedido</p>
-            <p className="text-gray-400">revisa tus artículos y seleccione un método de envío adecuado.</p>
+            <p className="text-ink-400">revisa tus artículos y seleccione un método de envío adecuado.</p>
             <div className="mt-8 space-y-3 rounded-lg border bg-white px-2 py-4 sm:px-6">
                 {entries}
             </div>

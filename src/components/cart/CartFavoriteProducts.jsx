@@ -53,9 +53,9 @@ function FavoriteProductCard({
   const imageUrl = product.images?.find((image) => image?.url)?.url
 
   return (
-    <li className="rounded-lg border border-gray-200 p-4">
+    <li className="rounded-lg border border-sand-200 p-4">
       <Link href={`/pdp/${product.id}`} className="group">
-        <div className="relative aspect-square overflow-hidden rounded-md bg-gray-100">
+        <div className="relative aspect-square overflow-hidden rounded-md bg-sand-200">
           {imageUrl ? (
             <Image
               src={imageUrl}
@@ -65,13 +65,13 @@ function FavoriteProductCard({
               className="object-cover group-hover:opacity-80"
             />
           ) : (
-            <div className="flex h-full items-center justify-center text-sm text-gray-500">
+            <div className="flex h-full items-center justify-center text-sm text-ink-500">
               Imagen no disponible
             </div>
           )}
         </div>
-        <h3 className="mt-3 font-medium text-gray-900">{product.name}</h3>
-        <p className="mt-1 text-sm text-gray-700">
+        <h3 className="mt-3 font-medium text-ink-900">{product.name}</h3>
+        <p className="mt-1 text-sm text-ink-700">
           S/. {Number((selectedProduct ?? product).price?.price ?? 0).toFixed(2)}
         </p>
       </Link>
@@ -82,7 +82,7 @@ function FavoriteProductCard({
         </div>
       )}
       {unavailableVariants && (
-        <p className="mt-3 text-sm text-gray-500">No hay variantes disponibles.</p>
+        <p className="mt-3 text-sm text-ink-500">No hay variantes disponibles.</p>
       )}
       <button
         type="button"
@@ -95,7 +95,7 @@ function FavoriteProductCard({
           || unavailableVariants
           || Boolean(outOfStock)
         }
-        className="mt-4 w-full rounded-md bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-700 disabled:cursor-not-allowed disabled:opacity-50"
+        className="mt-4 w-full rounded-md bg-clay-600 px-4 py-2 text-sm font-semibold text-white hover:bg-clay-700 disabled:cursor-not-allowed disabled:opacity-50"
       >
         {isAdding
           ? 'Agregando…'
@@ -108,7 +108,7 @@ function FavoriteProductCard({
                 : 'Agregar al carrito'}
       </button>
       {quantityInCart > 0 && selectedProduct && (
-        <p className="mt-2 text-xs text-gray-500">
+        <p className="mt-2 text-xs text-ink-500">
           Ya tienes {quantityInCart} de esta variante en el carrito; al agregar se sumará una unidad.
         </p>
       )}
@@ -195,29 +195,29 @@ export default function CartFavoriteProducts({ cartIsUpdating = false }) {
   return (
     <section
       aria-label="Productos favoritos"
-      className="mt-10 border-t border-gray-200 pt-8"
+      className="mt-10 border-t border-sand-200 pt-8"
     >
-      <h2 className="text-xl font-semibold text-gray-900">Tus productos favoritos</h2>
+      <h2 className="text-xl font-semibold text-ink-900">Tus productos favoritos</h2>
 
       {!userSession ? (
         <div className="mt-3">
-          <p className="text-sm text-gray-600">Inicia sesión para ver tus productos favoritos y agregarlos al carrito.</p>
+          <p className="text-sm text-ink-600">Inicia sesión para ver tus productos favoritos y agregarlos al carrito.</p>
           <button
             type="button"
             onClick={() => dispatch(setModalAuthStatus(OPEN_LOGIN))}
-            className="mt-3 text-sm font-medium text-indigo-600 hover:text-indigo-500"
+            className="mt-3 text-sm font-medium text-clay-700 hover:text-clay-600"
           >
             Iniciar sesión
           </button>
         </div>
       ) : (
         <>
-          {isLoadingFavorites && <p role="status" className="mt-3 text-sm text-gray-500">Cargando favoritos…</p>}
+          {isLoadingFavorites && <p role="status" className="mt-3 text-sm text-ink-500">Cargando favoritos…</p>}
           {hasFavoritesError && (
             <p role="alert" className="mt-3 text-sm text-red-600">No se pudieron cargar tus favoritos.</p>
           )}
           {!isLoadingFavorites && !hasFavoritesError && favorites.length === 0 && (
-            <p className="mt-3 text-sm text-gray-500">Todavía no tienes productos favoritos.</p>
+            <p className="mt-3 text-sm text-ink-500">Todavía no tienes productos favoritos.</p>
           )}
           {favorites.length > 0 && (
             <ul className="mt-5 grid gap-5 sm:grid-cols-2 xl:grid-cols-3">

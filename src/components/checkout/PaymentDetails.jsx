@@ -89,7 +89,7 @@ const PaymentDetails = () => {
     return (
         <>
             <p className="text-xl font-medium">Detalles de pago</p>
-            <p className="text-gray-400">Complete su pedido proporcionando sus datos de pago.</p>
+            <p className="text-ink-400">Complete su pedido proporcionando sus datos de pago.</p>
             <p className="text-sm text-yellow-500">Puedes completar el formulario con cualquier dato de prueba, no es requerido ningun dato valido para esta Demo.</p>
             <form className="" onSubmit={onPlaceorderSubmit}>
                 <label htmlFor="email" className="mt-4 mb-2 block text-sm font-medium">Email</label>
@@ -101,10 +101,10 @@ const PaymentDetails = () => {
                         type="email"
                         id="email"
                         name="email"
-                        className="w-full rounded-md border border-gray-200 px-4 py-3 pl-11 text-sm shadow-sm outline-none focus:z-10 focus:border-blue-500 focus:ring-blue-500"
+                        className="w-full rounded-md border border-sand-200 px-4 py-3 pl-11 text-sm shadow-sm outline-none focus:z-10 focus:border-clay-500 focus:ring-clay-500"
                         placeholder="your.email@gmail.com" />
                     <div className="pointer-events-none absolute inset-y-0 left-0 inline-flex items-center px-3">
-                        <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
+                        <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4 text-ink-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
                             <path strokeLinecap="round" strokeLinejoin="round" d="M16 12a4 4 0 10-8 0 4 4 0 008 0zm0 0v1.5a2.5 2.5 0 005 0V12a9 9 0 10-9 9m4.5-1.206a8.959 8.959 0 01-4.5 1.207" />
                         </svg>
                     </div>
@@ -118,10 +118,10 @@ const PaymentDetails = () => {
                         type="text"
                         id="card-holder"
                         name="card-holder"
-                        className="w-full rounded-md border border-gray-200 px-4 py-3 pl-11 text-sm shadow-sm outline-none focus:z-10 focus:border-blue-500 focus:ring-blue-500"
+                        className="w-full rounded-md border border-sand-200 px-4 py-3 pl-11 text-sm shadow-sm outline-none focus:z-10 focus:border-clay-500 focus:ring-clay-500"
                         placeholder="nombres" />
                     <div className="pointer-events-none absolute inset-y-0 left-0 inline-flex items-center px-3">
-                        <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
+                        <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4 text-ink-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
                             <path strokeLinecap="round" strokeLinejoin="round" d="M15 9h3.75M15 12h3.75M15 15h3.75M4.5 19.5h15a2.25 2.25 0 002.25-2.25V6.75A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25v10.5A2.25 2.25 0 004.5 19.5zm6-10.125a1.875 1.875 0 11-3.75 0 1.875 1.875 0 013.75 0zm1.294 6.336a6.721 6.721 0 01-3.17.789 6.721 6.721 0 01-3.168-.789 3.376 3.376 0 016.338 0z" />
                         </svg>
                     </div>
@@ -136,10 +136,10 @@ const PaymentDetails = () => {
                             type="text"
                             id="card-no"
                             name="card-no"
-                            className="w-full rounded-md border border-gray-200 px-2 py-3 pl-11 text-sm shadow-sm outline-none focus:z-10 focus:border-blue-500 focus:ring-blue-500"
+                            className="w-full rounded-md border border-sand-200 px-2 py-3 pl-11 text-sm shadow-sm outline-none focus:z-10 focus:border-clay-500 focus:ring-clay-500"
                             placeholder="xxxx-xxxx-xxxx-xxxx" />
                         <div className="pointer-events-none absolute inset-y-0 left-0 inline-flex items-center px-3">
-                            <svg className="h-4 w-4 text-gray-400" xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+                            <svg className="h-4 w-4 text-ink-400" xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
                                 <path d="M11 5.5a.5.5 0 0 1 .5-.5h2a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1-.5-.5v-1z" />
                                 <path d="M2 2a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H2zm13 2v5H1V4a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1zm-1 9H2a1 1 0 0 1-1-1v-1h14v1a1 1 0 0 1-1 1z" />
                             </svg>
@@ -151,7 +151,7 @@ const PaymentDetails = () => {
                         required
                         type="text"
                         name="credit-expiry"
-                        className="w-full rounded-md border border-gray-200 px-2 py-3 text-sm shadow-sm outline-none focus:z-10 focus:border-blue-500 focus:ring-blue-500"
+                        className="w-full rounded-md border border-sand-200 px-2 py-3 text-sm shadow-sm outline-none focus:z-10 focus:border-clay-500 focus:ring-clay-500"
                         placeholder="MM/YY" />
                     <input
                         value={cvc}
@@ -159,15 +159,15 @@ const PaymentDetails = () => {
                         required
                         type="text"
                         name="credit-cvc"
-                        className="w-1/6 flex-shrink-0 rounded-md border border-gray-200 px-2 py-3 text-sm shadow-sm outline-none focus:z-10 focus:border-blue-500 focus:ring-blue-500"
+                        className="w-1/6 flex-shrink-0 rounded-md border border-sand-200 px-2 py-3 text-sm shadow-sm outline-none focus:z-10 focus:border-clay-500 focus:ring-clay-500"
                         placeholder="CVC" />
                 </div>
-                <section aria-label="Resumen de entrega" className="mt-5 rounded-md bg-gray-50 p-4">
-                    <p className="text-sm font-medium text-gray-900">
+                <section aria-label="Resumen de entrega" className="mt-5 rounded-md bg-sand-100 p-4">
+                    <p className="text-sm font-medium text-ink-900">
                         {cart?.shippingMethodName ?? 'Selecciona un método de envío'}
                     </p>
                     {cart?.shippingMethodType === 'DELIVERY' && cart?.shippingAddressId && (
-                        <address className="mt-2 text-sm not-italic leading-6 text-gray-600">
+                        <address className="mt-2 text-sm not-italic leading-6 text-ink-600">
                             <p>{cart.shippingAddressName}</p>
                             <p>{cart.shippingAddress}</p>
                             <p>{[cart.shippingDistrict, cart.shippingProvince, cart.shippingDepartment].filter(Boolean).join(', ')}</p>
@@ -183,33 +183,33 @@ const PaymentDetails = () => {
 
                 <div className="mt-6 border-t border-b py-2">
                     <div className="flex items-center justify-between">
-                        <p className="text-sm font-medium text-gray-900">Subtotal</p>
-                        <p className="font-semibold text-gray-900">{`S/. ${cart?.subTotal ?? '00.00'}`}</p>
+                        <p className="text-sm font-medium text-ink-900">Subtotal</p>
+                        <p className="font-semibold text-ink-900">{`S/. ${cart?.subTotal ?? '00.00'}`}</p>
                     </div>
                     <div className="flex items-center justify-between">
-                        <p className="text-sm font-medium text-gray-900">Envío</p>
-                        <p className="font-semibold text-gray-900">
+                        <p className="text-sm font-medium text-ink-900">Envío</p>
+                        <p className="font-semibold text-ink-900">
                             {Number(cart?.shippingCost ?? 0) === 0 ? 'Gratis' : `S/. ${Number(cart.shippingCost).toFixed(2)}`}
                         </p>
                     </div>
                 </div>
                 <div className="mt-6 flex items-center justify-between">
-                    <p className="text-sm font-medium text-gray-900">Total</p>
-                    <p className="text-2xl font-semibold text-gray-900">{`S/. ${cart?.total ?? '00.00'}`}</p>
+                    <p className="text-sm font-medium text-ink-900">Total</p>
+                    <p className="text-2xl font-semibold text-ink-900">{`S/. ${cart?.total ?? '00.00'}`}</p>
                 </div>
                 <p ref={errRef} role={errMsg ? "alert" : undefined} className={errMsg ? "text-center text-red-500 errmsg" : "offscreen"} aria-live="assertive">{errMsg}</p>
                 {stockConflict && (
                     <button
                         type="button"
                         onClick={() => router.push('/cart')}
-                        className="mt-2 w-full text-center text-sm font-medium text-indigo-600 hover:text-indigo-500"
+                        className="mt-2 w-full text-center text-sm font-medium text-clay-700 hover:text-clay-600"
                     >
                         Revisar carrito
                     </button>
                 )}
                 <button
                     disabled={!isShippingConfigured}
-                    className="mt-4 mb-8 w-full rounded-md bg-indigo-600 px-6 py-3 font-medium text-white hover:bg-indigo-700 disabled:cursor-not-allowed disabled:opacity-50"
+                    className="mt-4 mb-8 w-full rounded-md bg-clay-600 px-6 py-3 font-medium text-white hover:bg-clay-700 disabled:cursor-not-allowed disabled:opacity-50"
                 >
                     Realizar Pedido
                 </button>

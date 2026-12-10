@@ -12,7 +12,7 @@ function Checkout() {
                 <ShippingMethods />
             </div>
 
-            <div className="mt-10 bg-gray-50 px-4 pt-8 lg:mt-0">
+            <div className="mt-10 bg-sand-100 px-4 pt-8 lg:mt-0">
                 <PaymentDetails />
             </div>
         </>

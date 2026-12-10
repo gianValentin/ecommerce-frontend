@@ -23,38 +23,38 @@ const OrdersList = ({ onSelectOrder }) => {
                 <button
                     type="button"
                     onClick={() => onSelectOrder(order.id)}
-                    className="text-sm font-semibold text-indigo-600 hover:text-indigo-500"
+                    className="text-sm font-semibold text-clay-700 hover:text-clay-600"
                     aria-label={`Detalle del pedido ${shortOrderId}`}
                 >
                     Detalle
                 </button>
             ) : (
-                <Link href={`/orders/${order.id}`} className="text-sm font-semibold text-indigo-600 hover:text-indigo-500">
+                <Link href={`/orders/${order.id}`} className="text-sm font-semibold text-clay-700 hover:text-clay-600">
                     Detalle
                 </Link>
             )
 
             return (
-                <article key={order.id} className="flex w-full flex-col items-start justify-between gap-5 border-b border-gray-200 py-5 first:pt-0 last:border-b-0 last:pb-0 sm:flex-row sm:items-center">
+                <article key={order.id} className="flex w-full flex-col items-start justify-between gap-5 border-b border-sand-200 py-5 first:pt-0 last:border-b-0 last:pb-0 sm:flex-row sm:items-center">
                     <div className="min-w-0">
-                        <h3 className="text-lg font-semibold text-gray-800">
-                            Pedido <span className="text-indigo-600">#{shortOrderId}</span>
+                        <h3 className="text-lg font-semibold text-ink-700">
+                            Pedido <span className="text-clay-700">#{shortOrderId}</span>
                         </h3>
-                        <p className="mt-2 text-sm text-gray-600">
+                        <p className="mt-2 text-sm text-ink-600">
                             Fecha: {order.createAt ? new Date(order.createAt).toLocaleDateString() : 'No disponible'}
                         </p>
                     </div>
                     <div className="flex w-full items-center justify-between gap-4 sm:w-auto sm:justify-end">
-                        <p className="text-sm text-gray-600">
+                        <p className="text-sm text-ink-600">
                             {order.entries?.length ?? 0} productos
                         </p>
-                        <p className="text-sm font-semibold text-gray-800">{`S/. ${order.total ?? order.subTotal ?? '0.00'}`}</p>
+                        <p className="text-sm font-semibold text-ink-700">{`S/. ${order.total ?? order.subTotal ?? '0.00'}`}</p>
                         {detailAction}
                     </div>
                 </article>
             )
         }) : (
-            <p className="py-4 text-sm text-gray-500">Aún no tienes pedidos.</p>
+            <p className="py-4 text-sm text-ink-500">Aún no tienes pedidos.</p>
         )
     } else if (isError) {
         listContent = (
@@ -65,7 +65,7 @@ const OrdersList = ({ onSelectOrder }) => {
     }
 
     return (
-        <div className="w-full rounded-md bg-gray-50 px-4 py-4 md:p-6">
+        <div className="w-full rounded-md bg-sand-100 px-4 py-4 md:p-6">
             {listContent}
         </div>
     )
