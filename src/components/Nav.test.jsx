@@ -24,9 +24,12 @@ jest.mock('next/navigation', () => ({
   useRouter: jest.fn(),
 }))
 
-jest.mock('@/components/category/CategoryDropdown', () => ({
+jest.mock('@/components/category/CategorySidebar', () => ({
   __esModule: true,
-  default: () => require('react').createElement('div', { 'data-testid': 'category-dropdown' }),
+  default: ({ open }) => require('react').createElement('div', {
+    'data-testid': 'category-sidebar',
+    'data-open': open ? 'true' : 'false',
+  }),
 }))
 
 jest.mock('@/components/category/CategoryAccordion', () => ({
@@ -87,6 +90,37 @@ describe('Nav profile navigation', () => {
 
     expect(screen.getByTestId('product-search-desktop')).toBeInTheDocument()
     expect(screen.getByTestId('product-search-mobile')).toBeInTheDocument()
+  })
+
+  it('opens the catalog sidebar and shows the demonstrative close icon', async () => {
+    const user = userEvent.setup()
+    renderWithProviders(<Nav />)
+
+    const closedButton = screen.getByRole('button', { name: 'Abrir catálogo' })
+    expect(closedButton).toHaveAttribute('aria-expanded', 'false')
+    expect(screen.getByTestId('category-sidebar')).toHaveAttribute('data-open', 'false')
+
+    await act(async () => {
+      await user.click(closedButton)
+    })
+
+    const openButton = screen.getByRole('button', { name: 'Catálogo abierto' })
+    expect(openButton).toHaveAttribute('aria-expanded', 'true')
+    expect(openButton).toHaveAttribute('aria-disabled', 'true')
+    expect(screen.getByTestId('category-sidebar')).toHaveAttribute('data-open', 'true')
+
+    await act(async () => {
+      await user.click(openButton)
+    })
+
+    expect(screen.getByRole('button', { name: 'Catálogo abierto' })).toBeInTheDocument()
+    expect(screen.getByTestId('category-sidebar')).toHaveAttribute('data-open', 'true')
+  })
+
+  it('keeps the mobile category menu alongside the catalog sidebar', () => {
+    renderWithProviders(<Nav />)
+
+    expect(screen.getByTestId('category-accordion')).toBeInTheDocument()
   })
 
   it('opens the profile page from the account menu', async () => {

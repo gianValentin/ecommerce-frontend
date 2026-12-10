@@ -1,6 +1,6 @@
 "use client";
 
-import { Fragment } from 'react';
+import { Fragment, useEffect, useState } from 'react';
 import { Disclosure, Menu, Transition } from '@headlessui/react';
 import { Bars3Icon, BellIcon, ShoppingCartIcon, UserIcon, XMarkIcon } from '@heroicons/react/24/outline';
 import logo from '../../public/logo.png';
@@ -8,12 +8,12 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { useDispatch, useSelector } from 'react-redux';
 import { removeCart, setStatusCart } from '@/redux/feature/cart/cartSlice';
-import { useRouter } from 'next/navigation';
+import { usePathname, useRouter } from 'next/navigation';
 import { logOut, setModalAuthStatus } from '@/redux/feature/auth/authSlice';
 import { LOGOUT, OPEN_LOGIN, OPEN_REGISTER, OPTION_ORDER, OPTION_PROFILE } from '@/constans/status';
 import { removeUserSession, selectUserSession } from '@/redux/feature/user/userSlice';
 import { useLogoutMutation } from '@/redux/feature/auth/authApiSlice';
-import CategoryDropdown from '@/components/category/CategoryDropdown';
+import CategorySidebar from '@/components/category/CategorySidebar';
 import CategoryAccordion from '@/components/category/CategoryAccordion';
 import ProductSearch from '@/components/product/ProductSearch';
 
@@ -36,10 +36,17 @@ function classNames(...classes) {
 function Nav() {
     const dispatch = useDispatch()
     const router = useRouter()
+    const pathname = usePathname()
 
     const [logout] = useLogoutMutation()
+    const [isCatalogOpen, setIsCatalogOpen] = useState(false)
 
     const userSession = useSelector(selectUserSession)
+    const isCatalogActive = Boolean(pathname?.startsWith('/products'))
+
+    useEffect(() => {
+        setIsCatalogOpen(false)
+    }, [pathname])
 
     const openCart = (open) => {
         if (open) {
@@ -109,7 +116,28 @@ function Nav() {
                                     </Link>
                                 </div>
                                 <div className="hidden sm:ml-6 sm:block">
-                                    <CategoryDropdown />
+                                    <button
+                                        type="button"
+                                        aria-expanded={isCatalogOpen}
+                                        aria-controls="catalog-sidebar"
+                                        aria-label={isCatalogOpen ? 'Catálogo abierto' : 'Abrir catálogo'}
+                                        aria-disabled={isCatalogOpen}
+                                        onClick={() => {
+                                            if (!isCatalogOpen) setIsCatalogOpen(true)
+                                        }}
+                                        className={`inline-flex items-center gap-2 rounded-md px-3 py-2 text-sm font-medium focus:outline-none focus-visible:ring-2 focus-visible:ring-white ${
+                                            isCatalogActive || isCatalogOpen
+                                                ? 'bg-gray-900 text-white'
+                                                : 'text-gray-300 hover:bg-gray-700 hover:text-white'
+                                        }`}
+                                    >
+                                        {isCatalogOpen ? (
+                                            <XMarkIcon className="h-5 w-5" aria-hidden="true" />
+                                        ) : (
+                                            <Bars3Icon className="h-5 w-5" aria-hidden="true" />
+                                        )}
+                                        Catálogo
+                                    </button>
                                 </div>
                                 <div className="hidden lg:ml-6 lg:block lg:w-72 xl:w-80">
                                     <ProductSearch instanceId="desktop" />
@@ -157,6 +185,11 @@ function Nav() {
                             <ProductSearch instanceId="mobile" />
                         </div>
                     </div>
+
+                    <CategorySidebar
+                        open={isCatalogOpen}
+                        onClose={() => setIsCatalogOpen(false)}
+                    />
 
                     <Disclosure.Panel className="sm:hidden">
                         <div className="space-y-1 px-2 pb-3 pt-2">

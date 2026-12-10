@@ -5,13 +5,13 @@ import Link from 'next/link';
 import { useId, useState } from 'react';
 
 const variants = {
-  dropdown: {
-    list: 'space-y-0.5',
+  sidebar: {
+    list: 'space-y-1',
     row: 'flex items-center gap-1',
-    link: 'flex-1 rounded px-3 py-2 text-sm',
-    linkBase: 'text-gray-700 hover:text-indigo-600',
+    link: 'flex-1 rounded-md px-3 py-2 text-base',
+    linkBase: 'text-gray-700 hover:bg-gray-50 hover:text-indigo-600',
     linkSelected: 'bg-indigo-50 font-semibold text-indigo-700',
-    toggle: 'rounded p-1.5 text-gray-400 hover:text-indigo-600',
+    toggle: 'rounded p-2 text-gray-400 hover:text-indigo-600',
     children: 'ml-3 border-l border-gray-200 pl-2',
   },
   accordion: {
@@ -31,7 +31,7 @@ function CategoryBranch({ category, selectedCategoryId, onSelect, variant }) {
   const isSelected = String(selectedCategoryId) === String(category.id);
   const [isExpanded, setIsExpanded] = useState(false);
   const childrenId = useId();
-  const classes = variants[variant] ?? variants.dropdown;
+  const classes = variants[variant] ?? variants.sidebar;
 
   return (
     <li>
@@ -81,11 +81,11 @@ export default function CategoryTree({
   categories = [],
   selectedCategoryId,
   onSelect,
-  variant = 'dropdown',
+  variant = 'sidebar',
 }) {
   if (categories.length === 0) return null;
 
-  const classes = variants[variant] ?? variants.dropdown;
+  const classes = variants[variant] ?? variants.sidebar;
 
   return (
     <ul className={classes.list}>
